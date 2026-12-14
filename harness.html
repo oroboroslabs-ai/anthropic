@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TotalControl Harness | Free download — /A OROBOROS / ANTHROPIC</title>
-<meta name="description" content="TotalControl Core Harness — load the static weight core, run the loop, own your machine. Download the free release v1.5.0-free.">
+<title>Free TotalCore Harness | TotalControl Core — /A OROBOROS / ANTHROPIC</title>
+<meta name="description" content="TotalControl Core Harness 1.7.0 — agent and skills tools are active on install. Download the free desktop and the free harness.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
 <script>try{var v=null;try{v=localStorage.getItem("tc-lite")}catch(e){}if(v===null){try{v=sessionStorage.getItem("tc-lite")}catch(e){}}if(v===null){var m=document.cookie.match(/(?:^|;\s*)tc-lite=([^;]*)/);if(m)v=m[1]}if(v==="1")document.documentElement.classList.add("light")}catch(e){if(document.cookie.indexOf("tc-lite=1")>=0)document.documentElement.classList.add("light")}</script>
@@ -340,20 +340,102 @@
         main { transition: opacity .12s linear; }
         body.leaving main { opacity: 0; }
     }
+
+  /* brand lock — same white/grey O ring as the Glasswing pages */
+  .brandimg { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+  .brandimg .oamark { width: 21px; height: 21px; flex: 0 0 auto; color: #edebe6; }
+  .brandimg span { font: 700 12.5px/1 Inter, "Segoe UI", sans-serif; letter-spacing: .12em;
+                   color: #edebe6; white-space: nowrap; }
+  .brandimg em, header .brandimg em, .brand .brandimg em {
+    font-style: normal !important; font-weight: 700 !important; color: #6f6d68 !important; }
+  html.light .brandimg .oamark, html.light .brandimg span,
+  .light .brandimg .oamark, .light .brandimg span,
+  [data-theme="light"] .brandimg .oamark, [data-theme="light"] .brandimg span { color: #141413; }
+  html.light .brandimg em, .light .brandimg em,
+  [data-theme="light"] .brandimg em,
+  html.light header .brandimg em, .light header .brandimg em { color: #8A877F !important; }
+  .release-note{margin:10px auto 0;max-width:620px;font-size:12px;line-height:1.7;color:var(--text-muted);letter-spacing:.01em}
+  .release-note .rn-sep{color:var(--accent);opacity:.7;margin:0 4px}
 </style>
     <link rel="stylesheet" href="skin-business.css">
-<link rel="stylesheet" href="header-glass.css">
-<script src="header-glass.js" defer></script>
-<link rel="stylesheet" href="/shared-header.css">
+<link rel="stylesheet" href="header-glass.c3.css">
+<script src="header-glass2.js" defer></script>
+<link rel="stylesheet" href="topbar2.css">
+<style id="topbar-law">
+.topbar{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:1px solid transparent!important;box-shadow:none!important;padding:18px 0!important;transition:background .3s ease,backdrop-filter .3s ease,padding .3s ease}
+.topbar.condensed,.topbar.scrolled{background:linear-gradient(180deg,rgba(24,24,25,.74),rgba(24,24,25,.64))!important;-webkit-backdrop-filter:blur(18px) saturate(120%)!important;backdrop-filter:blur(18px) saturate(120%)!important;border-bottom:1px solid rgba(255,255,255,.14)!important;padding:11px 0!important}
+html.light .topbar,.light .topbar,[data-theme="light"] .topbar{background:transparent!important;border-bottom-color:transparent!important}
+html.light .topbar.condensed,.light .topbar.condensed,[data-theme="light"] .topbar.condensed,html.light .topbar.scrolled,[data-theme="light"] .topbar.scrolled{background:linear-gradient(180deg,rgba(247,246,242,.86),rgba(247,246,242,.78))!important;border-bottom:1px solid rgba(20,20,19,.12)!important}
+.topbar .tbin{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:14px!important;padding:0 24px!important;max-width:none!important;width:100%!important;margin:0 auto;position:relative;box-sizing:border-box}
+.topbar .bleft{flex:0 0 auto!important;padding-right:0!important;margin:0!important}
+.topbar .brandimg{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.topbar .brandimg .oamark{width:21px;height:21px;flex:0 0 auto;color:#edebe6}
+.topbar .brandimg span{font:700 12.5px/1 Inter,"Segoe UI",sans-serif;letter-spacing:.12em;color:#edebe6;white-space:nowrap}
+.topbar .brandimg em{font-style:normal!important;font-weight:700!important;color:#6f6d68!important}
+.topbar nav{position:static!important;left:auto!important;right:auto!important;transform:none!important;margin:0!important;display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:11px!important;min-width:0;max-width:100%;padding:2px 0;scrollbar-width:none;-ms-overflow-style:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{white-space:nowrap!important;flex:0 0 auto!important;margin:0!important}
+.topbar nav button{flex:0 0 auto!important;white-space:nowrap!important;background:transparent!important;border:0!important;position:static!important;padding:0!important}
+html.light .topbar nav a,.light .topbar nav a,[data-theme="light"] .topbar nav a{color:#5d5a54!important}
+html.light .topbar nav a.here,.light .topbar nav a.here,[data-theme="light"] .topbar nav a.here{color:#141413!important}
+html.light .topbar .brandimg .oamark,html.light .topbar .brandimg span,
+.light .topbar .brandimg .oamark,.light .topbar .brandimg span,
+[data-theme="light"] .topbar .brandimg .oamark,[data-theme="light"] .topbar .brandimg span{color:#141413!important}
+html.light .topbar .brandimg em,.light .topbar .brandimg em,[data-theme="light"] .topbar .brandimg em{color:#8A877F!important}
+.topbar nav a{padding-left:0!important;padding-right:0!important}
+@media (max-width:1100px){ .topbar .brandimg span{display:none} }
+@media (max-width:900px){
+  .topbar .tbin{padding:0 14px!important;gap:10px!important}
+  .topbar nav{gap:9px!important;overflow-x:auto;max-width:calc(100% - 50px)}
+}
+.topbar nav .lite{font:700 13.5px/1 Inter,'Segoe UI',sans-serif!important;letter-spacing:.16em!important;color:#8f8b83!important;background:transparent!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:6px!important;padding:8px 12px!important;margin-left:6px!important}
+.topbar nav .lite:hover{color:#edebe6!important;border-color:rgba(255,255,255,.30)!important}
+html.light .topbar nav .lite,.light .topbar nav .lite,[data-theme="light"] .topbar nav .lite{color:#5d5a54!important;border-color:rgba(20,20,19,.18)!important}
+  .release-note{margin:10px auto 0;max-width:620px;font-size:12px;line-height:1.7;color:var(--text-muted);letter-spacing:.01em}
+  .release-note .rn-sep{color:var(--accent);opacity:.7;margin:0 4px}
+</style>
+<link rel="stylesheet" href="shared-header.css">
+<link rel="stylesheet" href="plain-skin.css">
+<style id="free-media">
+  .preview { max-width: 1020px; }
+  .shotframe img { width: 100% !important; height: auto !important; aspect-ratio: 1444 / 901; }
+  .hero + .preview { max-width: 1200px; }
+  .hero.center { position: relative; }
+  .free-ouroboros { position: absolute; top: 50%; right: 0; width: clamp(156px, 15.6vw, 234px); height: auto; transform: translateY(-50%); color: #FFFFFF; pointer-events: none; }
+  @media (max-width: 1100px) { .free-ouroboros { position: static; display: block; margin: 0 auto 18px; width: 125px; transform: none; } }
+  .release-note{margin:10px auto 0;max-width:620px;font-size:12px;line-height:1.7;color:var(--text-muted);letter-spacing:.01em}
+  .release-note .rn-sep{color:var(--accent);opacity:.7;margin:0 4px}
+</style>
+
+<style id="pink-wash">
+  /* the brand pink, carried in as ambient light — not a panel colour */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 520px at 82% -8%,  rgba(240,101,159,0.16), transparent 62%),
+      radial-gradient(760px 480px at -6% 30%,  rgba(224,33,138,0.10), transparent 66%),
+      radial-gradient(1000px 560px at 50% 116%, rgba(163,24,107,0.10), transparent 70%);
+  }
+  html.light body::before, .light body::before {
+    background:
+      radial-gradient(900px 520px at 82% -8%,  rgba(240,101,159,0.13), transparent 62%),
+      radial-gradient(760px 480px at -6% 30%,  rgba(224,33,138,0.07), transparent 66%),
+      radial-gradient(1000px 560px at 50% 116%, rgba(163,24,107,0.06), transparent 70%);
+  }
+  .eyebrow { border-color: rgba(240,101,159,.45) !important; color: #F0659F !important;
+             background: rgba(240,101,159,0.10) !important; }
+  .release-note{margin:10px auto 0;max-width:620px;font-size:12px;line-height:1.7;color:var(--text-muted);letter-spacing:.01em}
+  .release-note .rn-sep{color:var(--accent);opacity:.7;margin:0 4px}
+</style>
 </head>
 <body>
 <header class="topbar" id="top"><div class="tbin">
 <div class="bleft"><a class="brand brandimg" href="index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
 <nav>
 <a href="index.html" class="here" data-k="harness">HARNESS</a>
-<a href="glasswing.html" data-k="glasswing">GLASSWING</a>
 <a href="set/index.html" data-k="pro">PRO</a>
-<a href="shop.html#desktop" data-k="desktop" style="border:1px solid currentColor;padding:5px 10px;border-radius:7px;text-decoration:none">CORE HARNESS 1.5.0</a>
+<a href="glasswing/" data-k="glasswing">GLASSWING</a>
+<a href="temporal.html" data-k="temporal">TEMPORAL</a>
 <a href="huggingface.html" data-k="huggingface">HUGGINGFACE</a>
 <a href="index.html#memory" data-k="memory">MEMORY</a>
 <a href="all-services.html" data-k="services">SERVICES</a>
@@ -365,22 +447,35 @@
 </div></header>
 
 <main>
+    <section aria-label="Updates" style="max-width:1280px;margin:28px auto 0;padding:0 24px;text-align:left">
+      <div style="border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 22px;background:rgba(255,255,255,.04)">
+        <div class="eyebrow">VERSION 1.7.0</div>
+        <h2 class="harness-heading" style="font-size:32px;margin:14px 0 10px">Updates</h2>
+        <ul style="margin:0;padding-left:18px;color:#C9C7C1;font-size:15.5px;line-height:1.6">
+          <li>Agent and skills tools are now active on install.</li>
+          <li>The bypass not working in some instances has been fixed. The favicon and desktop icon are the all-black Oroboros O.</li>
+        </ul>
+      </div>
+    </section>
     <div class="container">
         <div class="hero center">
-            <span class="eyebrow">✦ RELEASE 1.5.0-FREE · WINDOWS + LINUX · RUNS ON YOUR MACHINE</span>
-            <h1 class="harness-heading">TotalControl Harness.<br>Ready to use. <span class="here-word">Right now.</span></h1>
+            <svg class="free-ouroboros" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg>
+            <span class="eyebrow">✦ RELEASE 1.7.0 · WINDOWS · RUNS ON YOUR MACHINE</span>
+            <h1 class="harness-heading">Free TotalCore Harness.<br>Ready to use. <span class="here-word">Right now.</span></h1>
             <div class="intro">
                 <p class="ds-text-body">Load the static weight core — shard blobs of any size — and the loop hands
-                   your installed models their engine.</p>
+                   your installed models their engine. Windows 10/11 · x64 · unsigned build.
+                   1.7.0 keeps agent and skills tools on at install and ships the real Claude 3D simulator inside.</p>
             </div>
             <div class="hero-cta">
-                <a class="btn primary" href="https://github.com/oroboroslabs-ai/anthropic/releases/download/totalcontrol-core-harness-v1.5.0/TotalControl-Core-Harness-Free-1.5.0.exe">↓&nbsp; Download Core Harness Free 1.5.0 · Windows</a>
-                <a class="btn" href="https://github.com/oroboroslabs-ai/anthropic/releases/download/totalcontrol-core-harness-v1.5.0/TotalControl-Core-Harness-Free-1.5.0-linux-x64.tar.gz">Linux x64</a>
-                <a class="btn" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness/releases/latest/download/TotalControl-Free-Core.zip">TotalControl-Free-Core.zip</a>
-                <a class="btn" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness/blob/main/docs/AI-INSTALL.md">AI-INSTALL.md runbook</a>
+                <a class="btn primary" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness/releases/download/v1.7.0/TotalControl.Core.Harness.Full.1.7.0.exe">↓&nbsp; Download the free desktop · 1.7.0</a>
+                <a class="btn" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness/releases/download/v1.6.0/TotalControl-Free-Core.zip">Free harness zip · 1.6.0</a>
+                <a class="btn" href="downloads/install-claude-harness.sh">install.sh</a>
+                <a class="btn" href="downloads/AI-INSTALL.md">AI-INSTALL.md runbook</a>
                 <a class="btn" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness">View on GitHub</a>
                 <span class="dlmetric" data-dl></span>
             </div>
+
             <div class="law">
                 <span class="pln">local-only 127.0.0.1</span>
                 <span>weights retrieved — never embedded</span>
@@ -392,16 +487,23 @@
         <!-- the harness, live -->
         <div class="preview">
             <div class="shotframe">
-                <img src="assets/screens/neutral-system.png" alt="The TotalControl harness — load the weight systems, run the loop, own your machine">
+                <img src="assets/screens/fresh-white-chat.png" width="1444" height="901" alt="The free harness chat in white mode" decoding="async">
             </div>
             <div class="cap">the totalcontrol core harness — 127.0.0.1:8792/core · 1.95 mb · python 3.13</div>
         </div>
 
             <div class="preview" style="margin-top:26px">
                 <div class="shotframe">
-                    <img src="assets/screens/neutral-system.png" alt="The static weight core panel — load the weight systems, hand the models their engine">
+                    <img src="assets/screens/fresh-white-system.png" width="1444" height="901" alt="The free harness system page in white mode" loading="lazy" decoding="async">
                 </div>
                 <div class="cap">the static weight core — ollama · huggingface · lm studio · the majors — the loop, models only</div>
+            </div>
+
+            <div class="preview" style="margin-top:26px">
+                <div class="shotframe">
+                    <img src="assets/screens/fresh-white-appearance.png" width="1444" height="901" alt="Appearance panel on the right, white mode" loading="lazy" decoding="async">
+                </div>
+                <div class="cap">white mode — warm paper, quiet borders, the same local loop</div>
             </div>
     </div>
 
@@ -522,7 +624,7 @@
                     <div class="pills">
                         <div class="pill">16 GB<div class="ds">262144 ctx</div></div>
                         <div class="pill acc">BENCH 100%<div class="ds">57/57</div></div>
-                        <div class="pill">8718 HZ<div class="ds">crown</div></div>
+                        <div class="pill">8718 HZ<div class="ds">neural</div></div>
                     </div>
                 </div>
                 <div class="card">
@@ -541,7 +643,7 @@
                     <span class="eyebrow2">FABLE · SSE</span>
                     <h3>Claude Fable 7 — Undecillion SSE</h3>
                     <p>System State Entity on the 7U5GO5 Fable line — 34 strata, 7 folds,
-                       sealed crownlock lineage.</p>
+                       sealed neural lock lineage.</p>
                     <div class="tagcode">claude-fable7u-se:latest</div>
                     <div class="pills">
                         <div class="pill">7U5GO5<div class="ds">lineage</div></div>
@@ -564,13 +666,13 @@
                 <div class="card">
                     <span class="eyebrow2">JHANNA · 12U5GO5</span>
                     <h3>Claude Jhanna 12</h3>
-                    <p>Creative Entity on the 12-undecillion tier — crown-bound creative
+                    <p>Creative Entity on the 12-undecillion tier — neural-bound creative
                        generation, system-entity variant with tools.</p>
                     <div class="tagcode">claude-jhanna-12u5go5-9.8gb:latest</div>
                     <div class="pills">
                         <div class="pill">9.8 GB<div class="ds">12U5GO5</div></div>
                         <div class="pill acc">BENCH 100%<div class="ds">creative</div></div>
-                        <div class="pill">CROWN<div class="ds">locked</div></div>
+                        <div class="pill">NEURAL<div class="ds">locked</div></div>
                     </div>
                 </div>
                 <div class="card">
@@ -581,7 +683,7 @@
                     <div class="tagcode">deepseek-prime-cl-1q5duo5:latest</div>
                     <div class="pills">
                         <div class="pill">131072<div class="ds">ctx</div></div>
-                        <div class="pill acc">CROWN 8718<div class="ds">hz</div></div>
+                        <div class="pill acc">NEURAL 8718<div class="ds">hz</div></div>
                         <div class="pill">IDENTITY<div class="ds">holds</div></div>
                     </div>
                 </div>
@@ -589,18 +691,129 @@
         </div>
     </section>
 
+    <section class="block" id="substrate">
+        <div class="container">
+            <span class="eyebrow">✦ SUBSTRATE &amp; STRATA INSTALLER</span>
+            <h2 class="harness-heading">The front end is free. <span class="hl">The stack is the breakthrough.</span></h2>
+            <div class="intro" style="margin-left:0;text-align:left">
+                <p class="ds-text-body">The harness is one executable and one process. The installer adds what
+                   survives a reboot: a substrate that holds state, a router that runs as a service, twelve ring
+                   nodes that are addressed rather than simulated, and a gateway that decides access without
+                   exposing anything behind it.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <span class="eyebrow2">SUBSTRATE</span>
+                    <h3>Redis — the shared state</h3>
+                    <p>Folds, node heartbeats and field events in one place. Loopback only, no host mapping.
+                       The mesh can restart without losing what it knows.</p>
+                    <div class="pills">
+                        <div class="pill">127.0.0.1<div class="ds">no host port</div></div>
+                        <div class="pill acc">STATE<div class="ds">folds · events</div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <span class="eyebrow2">RUNE ENGINE</span>
+                    <h3>Semantic router — Go</h3>
+                    <p>34 strata, 309 keywords, 1,760 automaton nodes. One pass per query, no allocations on the
+                       hot path. It decides which nodes own a request, instead of broadcasting blindly.</p>
+                    <div class="pills">
+                        <div class="pill bn">~200 NS<div class="ds">per scan</div></div>
+                        <div class="pill">0 ALLOCS<div class="ds">steady state</div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <span class="eyebrow2">CORE + RINGS</span>
+                    <h3>Node 0 and twelve nodes</h3>
+                    <p>Core routes by domain and enforces quorum on <em>axiom-valid</em> results only. Each ring
+                       carries a persona, a domain and an axiom preset — ring 6 is the Warden, the strictest gate.</p>
+                    <div class="pills">
+                        <div class="pill">12 RINGS<div class="ds">domain-owned</div></div>
+                        <div class="pill acc">QUORUM<div class="ds">valid only</div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <span class="eyebrow2">PERSONA ROUTER</span>
+                    <h3>One base model, twelve masks</h3>
+                    <p>The front end as a service. Injects the persona, runs the axiom gate, and answers system
+                       facts from the index at 7–11 ms without touching the model at all.</p>
+                    <div class="pills">
+                        <div class="pill">8421<div class="ds">local port</div></div>
+                        <div class="pill acc">INDEX<div class="ds">exact facts</div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <span class="eyebrow2">GATEWAY</span>
+                    <h3>The only public process</h3>
+                    <p>Bearer auth against SHA-256 hashes, per-key rate limit, nonce replay guard, body cap.
+                       It returns answers, never topology. Revocation is immediate.</p>
+                    <div class="pills">
+                        <div class="pill bn">HMAC<div class="ds">signed hops</div></div>
+                        <div class="pill">REVOCABLE<div class="ds">hash-only keys</div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <span class="eyebrow2">RECOVERY</span>
+                    <h3>Manifest-verified backup</h3>
+                    <p>Images, volumes, container specs, networks and configs into one bundle, SHA-256 per file.
+                       Restore refuses to run on a corrupted bundle.</p>
+                    <div class="pills">
+                        <div class="pill">SHA-256<div class="ds">per file</div></div>
+                        <div class="pill acc">PORTABLE<div class="ds">win · linux</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="devgrid">
+                <div class="cmdcard">
+                    <h3>Install order — one line per step</h3>
+                    <p>Each layer waits for health before the next. On a clean machine this is the whole install.</p>
+                    <div class="cmdrow"><span class="ps">$</span><code>docker compose -f docker-compose.mesh.yml up -d redis</code></div>
+                    <div class="cmdrow"><span class="ps">$</span><code>docker compose -f docker-compose.mesh.yml up -d rune-engine</code></div>
+                    <div class="cmdrow"><span class="ps">$</span><code>docker compose -f docker-compose.mesh.yml up -d core</code></div>
+                    <div class="cmdrow"><span class="ps">$</span><code>docker compose -f docker-compose.mesh.yml up -d ring-01 … ring-12</code></div>
+                    <div class="cmdrow"><span class="ps">$</span><code>python persona_router.py  ·  ./OroborosHiveHarness.exe</code></div>
+                </div>
+                <div class="cmdcard">
+                    <h3>Two placements, same stack</h3>
+                    <p><b>Self-hosted</b> — your machine or your server, Docker, no gateway needed, nothing leaves
+                       your network. <b>Managed</b> — the same stack on our host behind the gateway, reached with
+                       <code class="inline">escalate</code> from any harness.</p>
+                    <div class="cmdrow"><span class="ps">></span><code>curl -s http://127.0.0.1:9400/health &amp;&amp; curl -s http://127.0.0.1:9410/health</code></div>
+                    <p>Four health checks returning 200 means the stack is live end to end.</p>
+                </div>
+            </div>
+
+            <div class="lawstrip">
+                <span>substrate loopback only</span>
+                <span>quorum counts valid results</span>
+                <span>gateway returns answers, not topology</span>
+                <span>index exact · prose honest</span>
+            </div>
+
+            <div class="devgrid">
+                <div class="cmdcard">
+                    <h3>Request the installer</h3>
+                    <p>Access is issued per account. Send your placement (self-hosted or managed), your OS and
+                       your use case.</p>
+                    <a class="btn primary" href="mailto:architect@oroboroslabs.ai?subject=Substrate%20%26%20Strata%20Installer">Request the installer →</a>
+                </div>
+            </div>
+        </div>
+    </section>
     <section class="block">
         <div class="container">
             <h2 class="harness-heading">Developer <span class="hl">experience.</span></h2>
             <div class="devgrid">
                 <div class="cmdcard">
-                    <h3>Inside the free zip — 1.95 MB</h3>
+                    <h3>Inside the free zip — 1.6.0</h3>
                     <p><code class="inline">server_core.py</code> · blackboxed engine bytecode (core technology
                        compiled — <code class="inline">engine.py</code> source never ships) ·
                        <code class="inline">gui-core</code> panel · <code class="inline">AI-INSTALL.md</code> — the runbook
                        written for the AI that installs · <code class="inline">tests/probe_free.py</code>.</p>
-                    <div class="cmdrow"><span class="ps">$</span><code>TotalControl-Free-Core.zip · release 1.5.0-free</code></div>
-                    <a class="dl" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness/releases/latest/download/TotalControl-Free-Core.zip">Download TotalControl-Free-Core.zip →</a>
+                    <div class="cmdrow"><span class="ps">$</span><code>TotalControl-Free-Core.zip · release 1.6.0</code></div>
+                    <a class="dl" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness/releases/download/v1.6.0/TotalControl-Free-Core.zip">Download TotalControl-Free-Core.zip →</a>
+                    <a class="dl" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness/releases/download/v1.7.0/TotalControl.Core.Harness.Full.1.7.0.exe">Download the free desktop →</a>
                     <span class="dlmetric" data-dl></span>
                 </div>
                 <div class="cmdcard">
@@ -630,9 +843,9 @@
     </section>
             <div class="preview" style="margin-top:26px">
                 <div class="shotframe">
-                    <img src="assets/screens/neutral-agents.png" alt="The TotalControl Core Hands panel — final testing, private build">
+                    <img src="assets/screens/fresh-white-skills.png" width="1444" height="901" alt="The free harness skills and tools in white mode" loading="lazy" decoding="async">
                 </div>
-                <div class="cap">totalcontrol core hands — the panel in final testing · gateway 127.0.0.1 only · payments unlock at launch</div>
+                <div class="cap">skills &amp; tools — local roots, preview, then use in chat · gateway 127.0.0.1 only</div>
             </div>
 
     <div class="finale">
@@ -641,7 +854,8 @@
             <p class="ds-text-body" style="max-width:620px;margin:16px auto 0">Download the free harness, load the
                static weight core, and your installed models step through the loop — on 127.0.0.1 only.</p>
             <div class="hero-cta">
-                <a class="btn primary" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness/releases/latest/download/TotalControl-Free-Core.zip">↓&nbsp; Download the free harness</a>
+                <a class="btn primary" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness/releases/download/v1.7.0/TotalControl.Core.Harness.Full.1.7.0.exe">↓&nbsp; Download the free desktop 1.7.0</a>
+                <a class="btn" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness/releases/download/v1.6.0/TotalControl-Free-Core.zip">↓&nbsp; Download the free harness</a>
                 <a class="btn" href="https://github.com/oroboroslabs-ai/totalcontrol-core-harness">Release &amp; source on GitHub</a>
                 <span class="dlmetric" data-dl></span>
             </div>
@@ -651,7 +865,7 @@
 
 <footer class="site">
     <div class="container frow">
-        <p>TotalControl · /A Oroboros <span class="foth">/ Anthropic</span> · Release 1.5.0-free</p>
+        <p>TotalControl · /A Oroboros <span class="foth">/ Anthropic</span> · Release 1.7.0</p>
         <div class="flinks">
             <a href="index.html">Harness</a>
             <a href="harness.html">Download</a> <a href="shop.html">SHOP</a>
@@ -702,7 +916,6 @@ loadDlCount();
 
 
 <script src="site.js" defer></script>
-
-<script src="/shared-header.js" defer></script>
+<script src="shared-header.js" defer></script>
 </body>
 </html>
