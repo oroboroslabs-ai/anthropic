@@ -119,3 +119,25 @@ footer.site .frow > p:last-child { flex: 1 1 260px; text-align: right; }
 html:not(.light) .ep-badge.artifact { color: #8FF0CC; }
 html:not(.light) .ep-badge.partial  { color: #F0C879; }
 html:not(.light) .ep-badge.declared { color: #F0A38F; }
+
+/* Topbar: explicit shell colours so anchors never fall back to link blue */
+.topbar .brand,
+.topbar .brand .oamark { color: #141413; }
+.topbar nav a { color: #6B6961; }
+.topbar nav a:hover { color: #141413; }
+.topbar nav a.here { color: var(--accent); }
+.topbar .tright .lite { color: #6B6961; background: transparent; border: 1px solid #E2DFD8; }
+.topbar .tright .lite:hover { color: #141413; border-color: #CFCCC4; }
+html:not(.light) .topbar .brand,
+html:not(.light) .topbar .brand .oamark { color: #EDEBE6; }
+html:not(.light) .topbar nav a { color: #A3A19B; }
+html:not(.light) .topbar nav a:hover { color: #EDEBE6; }
+html:not(.light) .topbar nav a.here { color: var(--accent); }
+html:not(.light) .topbar .tright .lite { color: #A3A19B; border-color: #2B2C2D; }
+html:not(.light) .topbar .tright .lite:hover { color: #EDEBE6; border-color: #3A3B3C; }
+
+/* Content and footer links: accent or ink, never default blue */
+.ep-sec a, .ep-doc a { color: var(--accent); text-decoration: none; }
+.ep-sec a:hover, .ep-doc a:hover { text-decoration: underline; }
+footer.site .flinks a { color: var(--text-secondary); text-decoration: none; }
+footer.site .flinks a:hover { color: var(--text-primary); }
