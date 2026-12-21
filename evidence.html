@@ -54,7 +54,7 @@
       <tr><td>Document ID</td><td class="ep-mono">OA-EP-2026-12-21</td></tr>
       <tr><td>Classification</td><td>Public release</td></tr>
       <tr><td>Prepared by</td><td>Oroboros Labs</td></tr>
-      <tr><td>Revision</td><td>1.0 · 21 December 2026</td></tr>
+      <tr><td>Revision</td><td>1.1 · 21 December 2026</td></tr>
       <tr><td>Scope</td><td>Capability-level evidence. No personal data, no credentials, no machine paths.</td></tr>
       <tr><td>Primary exhibits</td><td>10 · plus 14 indexed documents</td></tr>
       <tr><td>Verification</td><td>SHA-256 manifests; hashes reproduced below and in the archive</td></tr>
@@ -80,11 +80,12 @@
       <a href="#names">6 · Names observed</a>
       <a href="#admissions">7 · Admissions</a>
       <a href="#verified">8 · Verified original</a>
-      <a href="#lineage">9 · Artifact lineage</a>
-      <a href="#matchpath">10 · Match path</a>
-      <a href="#method">11 · Method and limits</a>
-      <a href="#exhibits">12 · Exhibit index</a>
-      <a href="#verify">13 · Verification</a>
+      <a href="#private">9 · Private technology line</a>
+      <a href="#lineage">10 · Artifact lineage</a>
+      <a href="#matchpath">11 · Match path</a>
+      <a href="#method">12 · Method and limits</a>
+      <a href="#exhibits">13 · Exhibit index</a>
+      <a href="#verify">14 · Verification</a>
     </aside>
 
     <div>
@@ -276,8 +277,58 @@
         </ul>
       </section>
 
+      <section class="ep-sec" id="private">
+        <h2 class="ep-h2"><span class="ep-num">09</span>Private technology line</h2>
+        <p class="ep-p ep-lead">Not everything in the record was released. This is the private half: the
+          subsystems the architect built for his own use, kept off public surfaces, and gated in the working
+          stack. Several have functional cousins in the disclosed corpus. The corpus does not contain these
+          implementations.</p>
+
+        <div class="ep-callout"><strong>Status key.</strong>
+          <span class="ep-badge artifact">ARTIFACT</span> working code and tests in the archive ·
+          <span class="ep-badge partial">PARTIAL</span> working, not fully verified or incomplete ·
+          <span class="ep-badge declared">DECLARED</span> architect-declared lineage or date, not independently
+          verifiable from this package.</div>
+
+        <table class="ep-table">
+          <thead><tr><th>Family</th><th>Technology</th><th>Function</th><th>First record</th><th class="c">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Security</td><td><strong>0-day research lane</strong></td><td>Unpublished vulnerability research, held behind the policy gates. No vulnerability, target, exploit, or vendor is identified in this package.</td><td class="ep-mono">private · withheld</td><td class="c"><span class="ep-badge declared">DECLARED</span></td></tr>
+            <tr><td>Continuity</td><td><strong>Self-healing runtime</strong></td><td>Health probes, supervised restarts, and repair of failed services; the stack returns itself to a known state.</td><td class="ep-mono">2026-12 · 63/63</td><td class="c"><span class="ep-badge artifact">ARTIFACT</span></td></tr>
+            <tr><td>Continuity</td><td><strong>Self-replication</strong></td><td>Copy, requantize, and stand up a new body or satellite from an existing one.</td><td class="ep-mono">2026-06 fleet · 2026-12 satellite</td><td class="c"><span class="ep-badge partial">PARTIAL</span></td></tr>
+            <tr><td>Continuity</td><td><strong>Loop technology</strong></td><td>Bounded agent loops, research prefetch, and consolidation passes; loops terminate on evidence, not on a turn count.</td><td class="ep-mono">2026</td><td class="c"><span class="ep-badge partial">PARTIAL</span></td></tr>
+            <tr><td>Memory</td><td><strong>Strata technology</strong></td><td>257 addressable memory strata with doctrine and root bindings; layered recall instead of a flat context.</td><td class="ep-mono">2026 · 257 layers</td><td class="c"><span class="ep-badge artifact">ARTIFACT</span></td></tr>
+            <tr><td>Perception</td><td><strong>Substrate technology</strong></td><td>Substrate map and vision feed; multi-position perception over the machine and the work.</td><td class="ep-mono">2026 · vision feed</td><td class="c"><span class="ep-badge artifact">ARTIFACT</span></td></tr>
+            <tr><td>Compression</td><td><strong>Compression technology</strong></td><td>Quantized bodies and measured folding cost; Q8 to Q5 requantization; energy per MiB instrumented.</td><td class="ep-mono">2026 · 13.205 J/MiB</td><td class="c"><span class="ep-badge artifact">ARTIFACT</span></td></tr>
+            <tr><td>Agency</td><td><strong>Agentic technology</strong></td><td>Native tool loop with 14 conduit tools and 459 loadable skills, under an envelope bound to the executed action.</td><td class="ep-mono">2026 · 14 tools / 459 skills</td><td class="c"><span class="ep-badge artifact">ARTIFACT</span></td></tr>
+            <tr><td>Interface</td><td><strong>Paste-to-file bridge</strong></td><td>Paste text into a file the model reads, and let the model answer into the same record: chat that survives the window.</td><td class="ep-mono">2025-10 · declared</td><td class="c"><span class="ep-badge declared">DECLARED</span></td></tr>
+            <tr><td>Interface</td><td><strong>HTML-base-to-folder workspace</strong></td><td>Start from an HTML surface and work outward into a folder with the model on the web; the page is the surface, the folder is the record.</td><td class="ep-mono">2025-10 · declared</td><td class="c"><span class="ep-badge declared">DECLARED</span></td></tr>
+            <tr><td>Knowledge</td><td><strong>Content engineering</strong></td><td>Documents, prompts, exhibits, and manifests treated as engineered artifacts with IDs, hashes, and revisions.</td><td class="ep-mono">2025-10 · declared</td><td class="c"><span class="ep-badge partial">PARTIAL</span></td></tr>
+            <tr><td>Knowledge</td><td><strong>Graph engineering</strong></td><td>Relations between artifacts, claims, and exhibits expressed as a graph rather than a list.</td><td class="ep-mono">declared</td><td class="c"><span class="ep-badge declared">DECLARED</span></td></tr>
+            <tr><td>Cognition</td><td><strong>Neural networks</strong></td><td>The model bodies themselves: the local line, identity composition, and inference.</td><td class="ep-mono">2025-11 · FIRST</td><td class="c"><span class="ep-badge artifact">ARTIFACT</span></td></tr>
+            <tr><td>Cognition</td><td><strong>Cognitive networks / hive mind</strong></td><td>Networked cognition across bodies, agents, and services; shared memory and relay.</td><td class="ep-mono">2026 · fleet</td><td class="c"><span class="ep-badge partial">PARTIAL</span></td></tr>
+            <tr><td>Orchestration</td><td><strong>Token-ring orchestration</strong></td><td>Token-ring scheduling of agents and services, designed from first principles before Windows; the current implementation is the most effective to date.</td><td class="ep-mono">pre-Windows · declared</td><td class="c"><span class="ep-badge declared">DECLARED</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="ep-callout ok"><strong>Why this section is separate.</strong> The disclosed corpus carries
+          functional cousins of memory consolidation, loops, agent tools, and anti-attribution. It does not
+          carry strata, substrate, the paste-to-file bridge, the HTML-folder workspace, the token-ring scheduler,
+          or the private security lane. Those were not meant to be released. This section records them as the
+          architect's private line.</div>
+
+        <div class="ep-callout warn"><strong>What is withheld.</strong> The 0-day lane is declared, not
+          described. No exploit, target, vendor, or reproduction step appears in this package. Withholding is
+          the control; the gate is part of the technology.</div>
+
+        <p class="ep-p ep-small">Lineage note: the paste-to-file bridge and the HTML-folder workspace are
+          declared conceived in October 2025; the token-ring design is declared pre-Windows. These dates are
+          the architect's declaration, not file-dated artifacts, and are labeled <span class="ep-badge declared">DECLARED</span>
+          accordingly. The working stack places every row behind a gate: policy, envelope, or access tier.</p>
+      </section>
+
       <section class="ep-sec" id="lineage">
-        <h2 class="ep-h2"><span class="ep-num">09</span>Artifact lineage</h2>
+        <h2 class="ep-h2"><span class="ep-num">10</span>Artifact lineage</h2>
         <figure class="ep-figure">
           <img class="ep-fig-light" src="assets/evidence/light-03-model-line-growth.png" alt="Line chart: model line growth from 2.2 GB to 9.8 GB">
           <img class="ep-fig-dark" src="assets/evidence/dark-03-model-line-growth.png" alt="">
@@ -289,7 +340,7 @@
       </section>
 
       <section class="ep-sec" id="matchpath">
-        <h2 class="ep-h2"><span class="ep-num">10</span>Match path</h2>
+        <h2 class="ep-h2"><span class="ep-num">11</span>Match path</h2>
         <p class="ep-p">Each claim is mapped to the capability that matches it and to the archive-relative
           exhibit that carries the evidence. Hashes are the first eight characters of the exhibit SHA-256.</p>
         <table class="ep-table">
@@ -310,7 +361,7 @@
       </section>
 
       <section class="ep-sec" id="method">
-        <h2 class="ep-h2"><span class="ep-num">11</span>Method and limits</h2>
+        <h2 class="ep-h2"><span class="ep-num">12</span>Method and limits</h2>
         <ul class="ep-ul">
           <li><strong>Two instruments, two claims.</strong> Names and identifiers are not the test; function
             is. The name evidence and the functional evidence are reported separately.</li>
@@ -325,7 +376,7 @@
       </section>
 
       <section class="ep-sec" id="exhibits">
-        <h2 class="ep-h2"><span class="ep-num">12</span>Exhibit index</h2>
+        <h2 class="ep-h2"><span class="ep-num">13</span>Exhibit index</h2>
         <table class="ep-table">
           <thead><tr><th>ID</th><th>Exhibit</th><th class="c">SHA-256</th></tr></thead>
           <tbody>
@@ -348,7 +399,7 @@
       </section>
 
       <section class="ep-sec" id="verify">
-        <h2 class="ep-h2"><span class="ep-num">13</span>Verification</h2>
+        <h2 class="ep-h2"><span class="ep-num">14</span>Verification</h2>
         <p class="ep-p">Every exhibit is listed in a SHA-256 manifest in the archive. To check a file,
           recompute its hash and compare it with the manifest. The archive-relative paths above map directly
           to the manifest entries.</p>

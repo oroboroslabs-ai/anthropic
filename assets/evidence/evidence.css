@@ -111,3 +111,11 @@ footer.site .frow .flinks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 footer.site .frow > p { white-space: normal !important; overflow-wrap: anywhere; }
 footer.site .frow > p:last-child { flex: 1 1 260px; text-align: right; }
 .ep-top { bottom: 84px; }
+
+/* Private technology line status badges */
+.ep-badge.artifact { color: #2F7D66; }
+.ep-badge.partial  { color: #94620F; }
+.ep-badge.declared { color: #A4503A; }
+html:not(.light) .ep-badge.artifact { color: #8FF0CC; }
+html:not(.light) .ep-badge.partial  { color: #F0C879; }
+html:not(.light) .ep-badge.declared { color: #F0A38F; }
