@@ -401,3 +401,15 @@ html.light #unifiedHeader.uh-scrolled nav a.uh-here::after { background: #171614
   #unifiedHeader nav { gap: 7px !important; }
   #unifiedHeader nav a { font-size: 9.5px !important; letter-spacing: .02em !important; }
 }
+
+/* Fit every main link on one line at laptop widths. */
+@media (max-width: 1400px) {
+  .uh-brand em { display: none !important; }
+  .uh-inner { padding: 8px 10px !important; }
+  #unifiedHeader nav { gap: 6px !important; }
+  #unifiedHeader nav a { font-size: 9.5px !important; letter-spacing: .01em !important; }
+}
+@media (max-width: 1320px) {
+  #unifiedHeader nav { gap: 5px !important; }
+  #unifiedHeader nav a { font-size: 9px !important; letter-spacing: 0 !important; }
+}
