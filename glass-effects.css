@@ -126,7 +126,7 @@ h1.harness-heading { max-width: 1040px !important; }
                  border-radius: 999px; padding: 5px 12px; background: rgba(255,255,255,.03);
                  font: 600 10px var(--mono); letter-spacing: .16em; color: #a3a19b; }
 .hero .eyebrow b { color: #edebe6; font-weight: 700; }
-.hero h1.harness-heading { font-size: max(46px, 5.2vw) !important; line-height: 1.02 !important;
+.hero h1.harness-heading { font-size: clamp(46px, 5.2vw, 92px) !important; line-height: 1.02 !important;
                            text-align: left !important; margin: 16px 0 0 !important; max-width: none !important; }
 .caret { display: inline-block; width: 2px; height: .84em; background: #edebe6; margin-left: 7px;
          vertical-align: -.05em; animation: caret 1.05s steps(1) infinite; }
