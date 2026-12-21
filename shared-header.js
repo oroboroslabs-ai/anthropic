@@ -13,6 +13,8 @@
   var base = new URL(up ? new Array(up + 1).join('../') : '.', location.href).pathname;
   if (base.charAt(base.length - 1) !== '/') base += '/';
 
+  var keepLegacy = /(^|\/)(temporal\.html|reality-brokers(\.html|\/)|glasswing(\.html|\/))/i.test(location.pathname);
+
   var links = [
     { label: 'PRO HARNESS', href: 'set/harness.html', key: 'pro' },
     { label: 'FREE', href: 'harness.html', key: 'free' },
@@ -25,11 +27,12 @@
     { label: 'VOICE', href: 'claude-communications/', key: 'voice' },
     { label: 'CHAT', href: 'chat-anthropic.html', key: 'chat' },
     { label: 'CLAUDE DESKTOP', href: 'claude-desktop.html', key: 'desktop' },
-    { label: 'EVIDENCE', href: 'evidence.html', key: 'evidence' },
     { label: 'MANUAL', href: 'operations.html', key: 'manual' },
     { label: 'SHOP', href: 'shop.html', key: 'shop' },
-  { label: 'DSAL', href: 'dslc.html', key: 'dslc' }
+  { label: keepLegacy ? 'DOCKER SUBSTRATA ACCESS LAYER (DSAL)' : 'DSAL', href: 'dslc.html', key: 'dslc' }
   ];
+
+  if (!keepLegacy) links.splice(11, 0, { label: 'EVIDENCE', href: 'evidence.html', key: 'evidence' });
 
   function normalized(path) {
     return path.replace(/\/index\.html$/i, '/').replace(/\/+$/, '');
