@@ -413,3 +413,15 @@ html.light #unifiedHeader.uh-scrolled nav a.uh-here::after { background: #171614
   #unifiedHeader nav { gap: 5px !important; }
   #unifiedHeader nav a { font-size: 9px !important; letter-spacing: 0 !important; }
 }
+
+/* Laptop widths: brand row + full-width nav row, so no link can clip. */
+@media (min-width: 1181px) and (max-width: 1400px) {
+  #unifiedHeader { min-height: 0 !important; }
+  .uh-inner { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 4px 10px !important; padding: 6px 10px !important; }
+  .uh-brand { flex: 0 0 auto !important; font-size: 10.5px !important; }
+  .uh-brand em { display: none !important; }
+  #unifiedHeader nav { flex: 1 1 100% !important; order: 2 !important; justify-content: flex-start !important; gap: 9px !important; overflow: visible !important; flex-wrap: wrap !important; }
+  #unifiedHeader nav a { font-size: 9.5px !important; letter-spacing: .02em !important; padding: 4px 0 !important; }
+  .uh-theme { order: 1 !important; margin-left: auto !important; }
+  body:not([data-app="true"]) { padding-top: 76px !important; }
+}
