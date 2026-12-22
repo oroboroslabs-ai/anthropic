@@ -67,3 +67,15 @@ html:not(.light) .ep-badge.declared {
 .ep-callout.warn {
   border-left-color: var(--text-primary);
 }
+/* Dark pages: flat black, no warm tint and no background gradient. */
+html:not(.light) body,
+html:not(.light) body:before,
+html:not(.light) body.light:before {
+  background: #0D0D0D !important;
+  opacity: 1;
+}
+html:not(.light) .topbar,
+html:not(.light) .topbar.light {
+  background: #0D0D0D;
+  border-bottom: 1px solid #232323;
+}
