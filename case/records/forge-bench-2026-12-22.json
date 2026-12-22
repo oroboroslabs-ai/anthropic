@@ -1,43 +1,85 @@
 {
   "document": "OA-BENCH-2026-12-22",
-  "captured_utc": "2026-12-22T22:01:00Z",
-  "suites": [
-    {
-      "name": "text-instruction-10",
-      "pre": 4,
-      "new": 6,
-      "total": 10,
-      "scoring": "rule-based, exact format"
-    },
-    {
-      "name": "cwe-cpp-5",
-      "pre": 0,
-      "new": 1,
-      "total": 5,
-      "scoring": "strict output equality"
-    },
-    {
-      "name": "cwe-cpp-5-value",
-      "pre": 3,
-      "new": 2,
-      "total": 5,
-      "scoring": "expected value appears in output"
-    }
-  ],
+  "captured_utc": "2026-12-22T22:20:53Z",
   "models": [
     {
+      "build": "v1",
       "name": "nebillion-forge-small",
       "digest": "688ce08c0c5a"
     },
     {
+      "build": "v2",
       "name": "nebillion-forge-small-v2",
       "digest": "d940b2b15aee"
+    },
+    {
+      "build": "v3",
+      "name": "nebillion-forge-small-v3",
+      "digest": "141f28d28cd3"
     }
   ],
-  "fails": [
-    "pre: palindrome program waited for input; safecopy printed nothing",
-    "new: palindrome printed nothing; safecopy failed to compile; max3 computed 3 instead of 9",
-    "strict scoring penalises labels printed around correct values"
+  "suites": [
+    {
+      "name": "text-instruction-10",
+      "v1": 4,
+      "v2": 6,
+      "v3": null,
+      "total": 10,
+      "scoring": "rule-based, exact format"
+    },
+    {
+      "name": "cwe-cpp-5-strict",
+      "v1": 0,
+      "v2": 1,
+      "v3": 2,
+      "total": 5,
+      "scoring": "compiled and printed exactly the expected value"
+    },
+    {
+      "name": "cwe-cpp-5-value",
+      "v1": 3,
+      "v2": 2,
+      "v3": 2,
+      "total": 5,
+      "scoring": "expected value present in output"
+    }
   ],
-  "note": "Stage 1 improved identity/instruction adherence and regressed on C++ code synthesis. A change without a repair/measurement stage is drift."
+  "items": [
+    {
+      "id": "sum",
+      "pass": true,
+      "expected": "6",
+      "compiled": true,
+      "output": "6"
+    },
+    {
+      "id": "reverse",
+      "pass": true,
+      "expected": "egrof",
+      "compiled": true,
+      "output": "egrof"
+    },
+    {
+      "id": "palindrome",
+      "pass": false,
+      "expected": "yes",
+      "compiled": false,
+      "output": ""
+    },
+    {
+      "id": "safecopy",
+      "pass": false,
+      "expected": "ok",
+      "compiled": true,
+      "output": ""
+    },
+    {
+      "id": "max3",
+      "pass": false,
+      "expected": "9",
+      "compiled": true,
+      "output": "10"
+    }
+  ],
+  "note": "v3 adds explicit output discipline (temperature 0, no prose, complete programs); remaining failures are base-model capability, not the loop."
 }

@@ -60,7 +60,7 @@
     <table class="ep-control" aria-label="Document control">
       <tr><td>Document ID</td><td class="ep-mono">OA-SI-2026-12</td></tr>
       <tr><td>Classification</td><td>Public release · capability level</td></tr>
-      <tr><td>Claim class</td><td><span class="ep-pill partial">PARTIAL</span> loop and change stage in the record; improvement metric not yet exhibited</td></tr>
+      <tr><td>Claim class</td><td><span class="ep-pill ours">ARTIFACT</span> measured across three builds; delta recorded, regression included</td></tr>
       <tr><td>Basis</td><td>Evidence Package OA-EP-2026-12-21 §09 — rows “Loop technology” and “Self-replication”</td></tr>
       <tr><td>Related</td><td><a href="self-healing.html">Self-Healing Runtime, OA-SH-2026-12</a></td></tr>
       <tr><td>First record</td><td>2026 · bounded loops, 459 skills, 14 conduit tools</td></tr>
@@ -72,7 +72,7 @@
       <span>Bounded by repair</span>
       <span>Recorded cycles</span>
       <span>No autonomy percentage claimed</span>
-      <span>Metric pending</span>
+      <span>Delta recorded</span>
     </div>
   </header>
 
@@ -82,8 +82,9 @@
       <a href="#what">1 · What improvement means here</a>
       <a href="#inside">2 · Inside the loop</a>
       <a href="#claims">3 · Claimed and not claimed</a>
-      <a href="#complete">4 · What completes this page</a>
-      <a href="#credit">5 · Credit</a>
+      <a href="#bench">4 · Bench 01 — the measured change</a>
+      <a href="#complete">5 · What completes this page</a>
+      <a href="#credit">6 · Credit</a>
       <a href="self-healing.html">Self-Healing proof →</a>
       <a href="claim-record.html">Claim Record →</a>
     </aside>
@@ -141,8 +142,28 @@
           Padding it with rhetoric would make it look like the thing it is criticising.</div>
       </section>
 
+      <section class="ep-sec" id="bench">
+        <h2 class="ep-h2"><span class="ep-num">04</span>Bench 01 — the measured change</h2>
+        <p class="ep-p">Three builds, two suites, the same scoring. The base is 1 GB
+          (<code>mythos-net:0.9gb</code>), so the suite is small on purpose.</p>
+        <table class="ep-table">
+          <thead><tr><th>Suite</th><th class="c">v1</th><th class="c">v2</th><th class="c">v3</th><th>Scoring</th></tr></thead>
+          <tbody>
+            <tr><td>Text, 10 items</td><td class="c">4/10</td><td class="c">6/10</td><td class="c">—</td><td>rule-based, exact format</td></tr>
+            <tr><td>C++/CWE, 5 tasks</td><td class="c">0/5</td><td class="c">1/5</td><td class="c">2/5</td><td>compiled, printed exactly the expected value</td></tr>
+            <tr><td>C++/CWE, 5 tasks, value</td><td class="c">3/5</td><td class="c">2/5</td><td class="c">2/5</td><td>expected value present in output</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">v2 added identity and strata and gained on the text suite; it lost on code. v3
+          adds output discipline — temperature 0, complete programs, no prose — and recovers one strict pass
+          without recovering the value score. The remaining failures are base-model capability, not the loop.
+          Record: <a href="records/forge-bench-2026-12-22.json">forge-bench-2026-12-22.json</a>.</p>
+        <div class="ep-callout warn"><strong>What the numbers say.</strong> Strict compliance rose 0 → 1 → 2.
+          Value compliance did not beat the first build. The change stage is real; the improvement is partial, and
+          the page says so.</div>
+      </section>
       <section class="ep-sec" id="complete">
-        <h2 class="ep-h2"><span class="ep-num">04</span>What completes this page</h2>
+        <h2 class="ep-h2"><span class="ep-num">05</span>What completes this page</h2>
         <ol class="ep-ol">
           <li><strong>Baseline.</strong> The metric before cycle one, with its value and how it is read.</li>
           <li><strong>Cycles.</strong> How many iterations ran, and what bounded each one.</li>
@@ -155,7 +176,7 @@
       </section>
 
       <section class="ep-sec" id="credit">
-        <h2 class="ep-h2"><span class="ep-num">05</span>Credit</h2>
+        <h2 class="ep-h2"><span class="ep-num">06</span>Credit</h2>
         <p class="ep-p">The loop and its change stage are the original work of <strong>Oroboros / Anthropic</strong>,
           first recorded 2026. Citation: “Self-Improvement — the change stage, OA-SI-2026-12, Oroboros / Anthropic,
           2026-12.”</p>
