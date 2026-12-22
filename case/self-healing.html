@@ -11,10 +11,11 @@
 <link rel="stylesheet" href="../assets/evidence/evidence.css">
 <link rel="stylesheet" href="../assets/evidence/site-bw.css">
 <style>
-  .ep-quote{margin:24px 0 4px;padding:20px 0 0;border-top:1px solid rgba(0,0,0,.10);
+  .ep-doc .ep-control{margin-top:26px}
+  .ep-quote{display:block;clear:both;overflow:visible;margin:26px 0 10px;padding:20px 0 0;border-top:1px solid rgba(0,0,0,.10);
     font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);line-height:1.4;letter-spacing:-.01em;
     color:var(--text-primary);max-width:820px}
-  .ep-quote footer{margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;
+  .ep-quote-by{display:block;margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;
     text-transform:uppercase;color:var(--text-secondary)}
   html:not(.light) .ep-quote{border-top-color:#232323}
   .ep-sig{margin-top:22px;padding-top:16px;border-top:1px solid rgba(0,0,0,.10);
@@ -62,15 +63,15 @@
       itself to a known state without an operator. Test record 63/63, December 2026. The proof predates the
       mid-2027 horizon.</p>
 
-    <blockquote class="ep-quote">“You cannot have self-improvement without self-healing.”<footer>— the Architect</footer></blockquote>
+    <blockquote class="ep-quote">“You cannot have self-improvement without self-healing.”<div class="ep-quote-by">— the Architect</div></blockquote>
 
     <table class="ep-control" aria-label="Document control">
       <tr><td>Document ID</td><td class="ep-mono">OA-SH-2026-12</td></tr>
       <tr><td>Classification</td><td>Public release · capability level</td></tr>
+      <tr><td>Basis</td><td>Evidence Package OA-EP-2026-12-21 §09 (private technology line), row “Self-healing runtime”</td></tr>
       <tr><td>Claim class</td><td><span class="ep-badge artifact">ARTIFACT</span> working code and tests in the archive</td></tr>
       <tr><td>First record</td><td>December 2026 · test record 63/63</td></tr>
-      <tr><td>Horizon</td><td>Mid-2027 — the self-improvement horizon publicly attributed to Dario Amodei. This page
-        dates the proof; it does not quote him.</td></tr>
+      <tr><td>Horizon</td><td>Mid-2027 — the self-improvement horizon publicly attributed to Dario Amodei. Attribution is to a reported public statement; no quotation and no paraphrase is made here. The page dates the proof.</td></tr>
       <tr><td>Signed</td><td>The Architect</td></tr>
       <tr><td>Verification</td><td>Archive exhibit plus SHA-256 manifest; recompute and compare</td></tr>
     </table>
@@ -95,8 +96,8 @@
       <a href="#order">6 · The order of the two capabilities</a>
       <a href="#verify">7 · Verification</a>
       <a href="#credit">8 · Credit</a>
-      <a href="../evidence.html">Evidence Package OA-EP-2026-12-21 →</a>
-      <a href="claim-record.html">Claim Record OA-CR-2026-12-22 →</a>
+      <a href="../evidence.html">Evidence Package →</a>
+      <a href="claim-record.html">Claim Record →</a>
     </aside>
 
     <div>
@@ -129,7 +130,16 @@
         </table>
         <p class="ep-p ep-small">The same four stages appear in the functional comparison as “periodic health
           repair — probe → threshold → repair → record”, matched by function, not by name.</p>
-        <div class="ep-callout ok"><strong>Why the loop matters.</strong> A restart on a timer is uptime theatre. A
+        <table class="ep-table">
+          <thead><tr><th style="width:180px">Term</th><th>Definition as used here</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">PROBE</td><td>A timed read of a service's state against its expected state.</td></tr>
+            <tr><td class="ep-mono">THRESHOLD</td><td>The policy line that separates a degradation to be logged from a fault permitted to be repaired.</td></tr>
+            <tr><td class="ep-mono">REPAIR</td><td>A supervised restart followed by a state restore, both recorded.</td></tr>
+            <tr><td class="ep-mono">CLOSED LOOP</td><td>Every repair writes an outcome that the next probe can read; no step depends on an operator or an unseen timer.</td></tr>
+            <tr><td class="ep-mono">TEST RECORD</td><td>The count of closed loops that restored the expected state — 63 of 63.</td></tr>
+          </tbody>
+        </table>        <div class="ep-callout ok"><strong>Why the loop matters.</strong> A restart on a timer is uptime theatre. A
           loop that records the restored state is a control system: it can be tested, counted and compared. 63/63
           is that count.</div>
       </section>
@@ -209,7 +219,18 @@
             loops, not the number of restarts.</li>
           <li>Compare the date of the artifact with the horizon. The order is the claim.</li>
         </ol>
-        <div class="ep-callout"><p class="ep-mono" style="margin:0">hash = SHA-256(exhibit)<br>compare: manifest
+        <h3 class="ep-h3">What would falsify this page</h3>
+        <table class="ep-table">
+          <thead><tr><th style="width:50%">Check</th><th>If it fails</th></tr></thead>
+          <tbody>
+            <tr><td>Recompute the exhibit hash against the manifest</td><td>Mismatch — the artifact is not the one published, and this page is wrong.</td></tr>
+            <tr><td>Read the log for all four stages</td><td>Any stage missing — it is a restart wrapper, not a closed loop.</td></tr>
+            <tr><td>Count closed loops, not restarts</td><td>Count differs from 63 — the test record does not support the claim.</td></tr>
+            <tr><td>Check the artifact date against the horizon date</td><td>Artifact later than the horizon — the argument of §4 and §6 collapses.</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Attach before external citation: the primary source for the mid-2027 horizon, the exhibit's
+          manifest hash, and the access record. None of the three is asserted on this page; each is a document to be produced.</p>        <div class="ep-callout"><p class="ep-mono" style="margin:0">hash = SHA-256(exhibit)<br>compare: manifest
           prefix<br>stages: probe → threshold → repair → record<br>result: 63 / 63 · December 2026</p></div>
         <p class="ep-p ep-small">No personal information, credentials, or machine paths are required to check the
           record. The exhibit and its manifest are self-contained in the archive.</p>
