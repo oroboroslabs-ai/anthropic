@@ -79,3 +79,31 @@ html:not(.light) .topbar.light {
   background: #0D0D0D;
   border-bottom: 1px solid #232323;
 }
+/* Document subsite bar — present on every white document page. */
+.ep-subbar {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+  background: inherit;
+}
+html:not(.light) .ep-subbar { border-bottom-color: #232323; }
+.ep-subbar-in {
+  max-width: 1280px; margin: 0 auto; padding: 9px 24px;
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.ep-subbar-k {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--text-secondary);
+}
+.ep-subbar-nav { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+.ep-subbar-nav a {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em;
+  text-transform: uppercase; text-decoration: none; color: var(--text-secondary);
+  border-bottom: 1px solid transparent; padding-bottom: 1px;
+}
+.ep-subbar-nav a:hover { color: var(--text-primary); }
+.ep-subbar-nav a.here { color: var(--text-primary); border-bottom-color: currentColor; }
+.ep-subbar-home {
+  margin-left: auto; font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
+  text-transform: uppercase; text-decoration: none; color: var(--text-primary);
+  border: 1px solid currentColor; border-radius: 999px; padding: 5px 11px;
+}
+.ep-subbar-home:hover { background: var(--accent-light); }
