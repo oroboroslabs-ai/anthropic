@@ -584,7 +584,7 @@ html.light .tp-page .hero h1.harness-heading,body.light .tp-page .hero h1.harnes
 .tp-meta span{display:inline-flex;align-items:center;gap:6px}
 .tp-meta span:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent)}
 .tp-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#090A0C;box-shadow:var(--shadow-lg)}
-.tp-frame img{display:block;width:100%;height:auto}
+.tp-frame img{display:block;width:100%;height:auto;filter:none !important;opacity:1 !important;mix-blend-mode:normal !important}
 .tp-cap{color:var(--text-muted);font:500 9px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
 .tp-section{padding:clamp(48px,7vw,84px) 0;border-top:1px solid var(--line)}
 .tp-section h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;margin:0 0 12px}
@@ -673,16 +673,12 @@ html.light .tp-page .hero h1.harness-heading,body.light .tp-page .hero h1.harnes
   <div class="container">
     <span class="eyebrow">THE SURFACES</span>
     <h2>Built to be lived in.</h2>
-    <p class="tp-intro">The surfaces: the dashboard, the group vault, and the Shorts feed.</p>
-    <div class="tp-shots">
-      <div class="wide"><div class="tp-frame"><img src="assets/tacops/dashboard-reddit.png" alt="TacOps Reddit dashboard" loading="lazy"></div><div class="tp-cap">Dashboard — charcoal Reddit skin</div></div>
+    <p class="tp-intro">Two more surfaces: the Glass dashboard and the group vault.</p>
+    <div class="tp-grid two">
       <div><div class="tp-frame"><img src="assets/tacops/dashboard-glass.png" alt="TacOps Glass dashboard" loading="lazy"></div><div class="tp-cap">Dashboard — Glass skin</div></div>
-      <div><div class="tp-frame"><img src="assets/tacops/shorts-feed.png" alt="TacOps Shorts feed" loading="lazy"></div><div class="tp-cap">Shorts — TikTok and YouTube</div></div>
-    </div>
-    <div style="margin-top:12px" class="tp-grid two">
       <div><div class="tp-frame"><img src="assets/tacops/group-vault.png" alt="TacOps group vault" loading="lazy"></div><div class="tp-cap">Group vault — keys and membership</div></div>
-      <div class="tp-card"><h3>The point</h3><p>TacOps keeps the familiar shape of a social feed without handing the group’s memory to the feed owner. The interface is the product; the group is the unit.</p><div class="tp-small">local post ≠ platform post</div></div>
     </div>
+    <div class="tp-card" style="margin-top:12px"><h3>The point</h3><p>TacOps keeps the familiar shape of a social feed without handing the group’s memory to the feed owner. The interface is the product; the group is the unit.</p><div class="tp-small">local post ≠ platform post</div></div>
   </div>
 </section>
 
