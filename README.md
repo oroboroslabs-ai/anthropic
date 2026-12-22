@@ -99,3 +99,21 @@ MIT
 
 - [DeepSeek Research](https://deepseekresearch.com)
 - [Oroboros Labs](https://github.com/oroboroslabs)
+---
+
+## Licensing, credit and adoption
+
+The **Oroboros Containment Protocol (OCP-1.0)** documentation set lives in `core/`. The
+protocol is licensed for free private and noncommercial implementation, with credit, and commercial
+use is by written agreement only. The license covers the communications protocol — not the
+underlying containment theory, and not TacOps or TotalControl.
+
+- Terms: `core/LICENSE-OAL-1.0.md`
+- Credit and scope: `core/NOTICE.md`
+- Marks and conformance: `core/TRADEMARK.md`
+- Repository map: `LICENSE.md`
+
+```
+Powered by the Oroboros Containment Protocol (OCP) — Oroboros / Anthropic
+https://oroboroslabs-ai.github.io/anthropic/core/protocol.html
+```

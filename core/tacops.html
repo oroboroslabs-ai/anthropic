@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="TacOps — encrypted local-first group communications. X25519 key wrapping, AES-256-GCM post sealing, four-layer HKDF, WebRTC P2P. Local-first, source-verified. Oroboros / Anthropic.">
+<title>TacOps — Encrypted Local-First Group Communications · Oroboros / Anthropic</title>
+<style>
+:root{--bg:#0a0e14;--panel:#101724;--panel2:#0d1420;--ink:#dbe4f0;--dim:#8fa1b8;--line:#22304a;--acc:#37d2b4;--amber:#e0b34b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);background:#0b101b}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{font-family:var(--mono);letter-spacing:.12em;font-weight:700}
+.brand span{color:var(--dim);font-weight:400}
+.nav nav{display:flex;gap:16px;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;flex-wrap:wrap}
+.nav nav a{color:var(--dim);padding:4px 2px}
+.nav nav a.active{color:var(--ink);border-bottom:2px solid var(--acc)}
+main{padding:34px 0 10px}
+section{margin:38px 0}
+h1{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin:.25em 0 .3em}
+h2{font-size:1.22rem;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 14px;letter-spacing:.02em}
+h2 .no{font-family:var(--mono);color:var(--acc);margin-right:10px;font-size:.9rem}
+h3{font-size:1rem;margin:18px 0 8px}
+.kicker{font-family:var(--mono);color:var(--dim);font-size:.75rem;letter-spacing:.18em;margin:0}
+.lede{color:var(--dim);font-size:1.05rem;max-width:46em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px}
+.card h3{margin-top:0;color:var(--acc);font-family:var(--mono);font-size:.82rem;letter-spacing:.1em}
+.card p{color:var(--dim);font-size:.92rem;margin:6px 0}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--dim);font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}
+th{background:#141d2e;text-align:left}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td:first-child{font-family:var(--mono);font-size:.8rem;color:var(--acc);white-space:nowrap}
+td.wide{white-space:normal}
+code{font-family:var(--mono);font-size:.85em;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+pre code{background:none;border:none;padding:0;font-size:.84rem;color:#b9e7dd}
+.callout{border:1px solid var(--line);border-left:3px solid var(--amber);background:#151a12;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:.92rem;color:#d8c9a3}
+.callout b{color:var(--amber);font-family:var(--mono);font-size:.78rem;letter-spacing:.12em}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:14px 0}
+.step{flex:1 1 120px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:center}
+.step b{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--acc)}
+.step span{font-size:.85rem;color:var(--dim)}
+.arrow{align-self:center;color:var(--dim);font-family:var(--mono)}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:18px 0 30px;color:var(--dim);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.small{font-size:.85rem;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">OROBOROS<span> / ANTHROPIC</span></div>
+    <nav>
+      <a href="index.html">CORE</a>
+      <a class="active" href="tacops.html">TACOPS</a>
+      <a href="protocol.html">PROTOCOL</a>
+      <a href="LICENSE-OAL-1.0.md">LICENSE</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <section>
+    <p class="kicker">ENGINEERING REFERENCE · LOCAL-FIRST · SOURCE-VERIFIED</p>
+    <h1>TacOps — Technical Operations</h1>
+    <p class="lede">A group-first encrypted communications client for the Commons. A social dashboard, not a platform landlord: local by default, no accounts, no telemetry &mdash; the group owns its posts, its keys and its feeds.</p>
+    <div class="chips">
+      <span class="chip">LOCAL-FIRST · 127.0.0.1:8898</span>
+      <span class="chip">AES-256-GCM POST SEALING</span>
+      <span class="chip">X25519 KEY WRAPPING</span>
+      <span class="chip">4-LAYER HKDF</span>
+      <span class="chip">P2P KEY-TO-KEY (WEBRTC)</span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;1</span>Specification summary</h2>
+    <table>
+      <tr><th style="width:220px">Property</th><th>Value</th></tr>
+      <tr><td>BINDING</td><td class="wide">127.0.0.1:8898 &mdash; <code>/tacops</code></td></tr>
+      <tr><td>SERVER</td><td class="wide">Python &mdash; <code>python server.py</code></td></tr>
+      <tr><td>PLATFORMS</td><td class="wide">Windows, Linux, Docker</td></tr>
+      <tr><td>ACCOUNTS</td><td class="wide">None &mdash; no credentials are collected</td></tr>
+      <tr><td>TELEMETRY</td><td class="wide">None &mdash; no silent posting, no tracking</td></tr>
+      <tr><td>HOSTING</td><td class="wide">Self-host only &mdash; there is no public hosted tenant</td></tr>
+      <tr><td>LICENSE</td><td class="wide">Proprietary &mdash; all rights reserved; commercial terms by agreement. Protocol layer licensed per <a href="LICENSE-OAL-1.0.md">OAL-1.0</a></td></tr>
+      <tr><td>INTEGRITY</td><td class="wide">SHA-256 verification hashes published with each release archive</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;2</span>What it is</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>ENCRYPTED GROUPS</h3>
+        <ul>
+          <li>Group keys generated automatically on group creation</li>
+          <li>Per-member wrapping with X25519</li>
+          <li>Key rotation on demand and on membership change</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>LOCAL POSTING</h3>
+        <ul>
+          <li>Posts are sealed with AES-256-GCM before they touch the vault</li>
+          <li>Familiar feed interface over an encrypted local store</li>
+          <li>The data folder is the vault &mdash; copying it is a backup</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>P2P, KEY TO KEY</h3>
+        <ul>
+          <li>WebRTC room-code chat with ECDH key exchange</li>
+          <li>Messages do not pass through the local server</li>
+          <li>Relays, if used at all, carry opaque ciphertext</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>OPTIONAL CROSS-POSTING</h3>
+        <ul>
+          <li>Explicit user action only &mdash; never silent</li>
+          <li>X, Facebook, Reddit, LinkedIn</li>
+          <li>Video embeds: TikTok, YouTube, Google Drive</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;3</span>Architecture</h2>
+    <p>Three components, one machine. The server component handles key wrapping for new members; it never sees P2P channel traffic.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>DASHBOARD CLIENT</h3>
+        <p>Browser client with the Glass skin: six live surfaces on one panel &mdash; substrate, satellites, agents, records. Runs against the local server only.</p>
+      </div>
+      <div class="card">
+        <h3>LOCAL SERVER</h3>
+        <p><code>server.py</code> binds 127.0.0.1:8898. Serves the dashboard and performs the group-key wrapping ceremony when a new member joins.</p>
+      </div>
+      <div class="card">
+        <h3>GROUP VAULT</h3>
+        <p>Keys, membership and sealed posts live in the local data folder. The vault is portable: copy the folder, own the backup.</p>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="step"><b>CLIENT</b><span>Glass dashboard</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>SERVER</b><span>key wrap, static assets &mdash; 127.0.0.1 only</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>VAULT</b><span>sealed keys + posts, local</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;4</span>Cryptography</h2>
+    <table>
+      <tr><th style="width:240px">Operation</th><th>Mechanism</th></tr>
+      <tr><td>GROUP KEY GENERATION</td><td class="wide">Automatic at group creation</td></tr>
+      <tr><td>GROUP KEY WRAP</td><td class="wide">X25519 &mdash; one wrap per member; the server performs the wrapping ceremony for new members</td></tr>
+      <tr><td>POST SEALING</td><td class="wide">AES-256-GCM authenticated encryption</td></tr>
+      <tr><td>SESSION KEY DERIVATION</td><td class="wide">Four-layer HKDF (room &rarr; path &rarr; session &rarr; message); formalized in <a href="protocol.html">OCP-1.0 &sect;5</a></td></tr>
+      <tr><td>P2P KEY EXCHANGE</td><td class="wide">ECDH over WebRTC data channels</td></tr>
+      <tr><td>KEY ROTATION</td><td class="wide">Manual, and on membership change</td></tr>
+      <tr><td>VAULT AT REST</td><td class="wide">Sealed under the pattern lock &mdash; see <a href="index.html">TotalControl Core &sect;5 (memory subsystem)</a></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;5</span>Message lifecycle</h2>
+    <div class="flow">
+      <div class="step"><b>1 COMPOSE</b><span>post drafted in the dashboard</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>2 SEAL</b><span>AES-256-GCM under the message key</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>3 DELIVER</b><span>vault write, or P2P data channel</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>4 UNWRAP</b><span>member key unwraps the group key</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>5 STORE</b><span>sealed, local, portable</span></div>
+    </div>
+    <p class="small">Local posts never leave the machine. Optional platform cross-posts are explicit user actions governed by the destination platform; TacOps adds no telemetry of its own.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;6</span>Threat model</h2>
+    <table>
+      <tr><th style="width:50%">Protected</th><th>Not protected (stated plainly)</th></tr>
+      <tr><td class="wide">Post payload confidentiality &mdash; AES-256-GCM sealing</td><td class="wide">A compromised endpoint: plaintext is readable in use, by design of any local system</td></tr>
+      <tr><td class="wide">Membership key material &mdash; X25519 wraps, local sealed vault</td><td class="wide">Metadata of optional platform cross-posts &mdash; governed by those platforms</td></tr>
+      <tr><td class="wide">P2P payloads against the relay &mdash; relays carry opaque ciphertext, hold no keys</td><td class="wide">Global traffic-correlation adversaries &mdash; out of scope for v1, scoped in <a href="protocol.html">OCP-1.0 &sect;11</a></td></tr>
+      <tr><td class="wide">Tamper-in-transit detection &mdash; dual-state encoding layer</td><td class="wide">Physical access to the machine while unlocked</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;7</span>Install, verify, build</h2>
+    <pre><code>python -m pip install -r requirements.txt
+python server.py</code></pre>
+    <p>Open <code>http://127.0.0.1:8898/tacops</code>.</p>
+    <h3>Verification</h3>
+    <p class="small">Verify the release archive against the published SHA-256 hash before installing. TacOps source is proprietary; the communications protocol it implements is published separately and licensed for independent noncommercial implementation (<a href="LICENSE-OAL-1.0.md">OAL-1.0</a>).</p>
+    <h3>Backup and ownership</h3>
+    <p class="small">The data folder is the complete vault: keys, membership, sealed posts. Copy it and you hold your group&rsquo;s state. Rotate keys when membership changes; the vault carries versioned state.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;8</span>Transport roadmap &mdash; OCP</h2>
+    <p>TacOps&rsquo;s P2P channel is the first deployment of the <a href="protocol.html">Oroboros Containment Protocol (OCP-1.0)</a> &mdash; containment-routed, onion-layered encrypted tunnels across all platforms from a single core. The protocol specification, its key schedule, wire format and conformance classes are published as part of this documentation set, and the protocol layer is attributed per the <a href="LICENSE-OAL-1.0.md">license</a>.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;9</span>License and contribution</h2>
+    <p>TacOps and TotalControl are proprietary products of Oroboros / Anthropic; all rights reserved. They are not licensed for reuse. The communications protocol they implement is published separately under <a href="LICENSE-OAL-1.0.md">OAL-1.0</a>: private and noncommercial implementation is free; commercial use is by written agreement. Contributions are accepted by written agreement only.</p>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; Oroboros / Anthropic &mdash; engineering documentation set &mdash; 2026-12-23</span>
+    <span><a href="index.html">CORE</a> &middot; <a href="protocol.html">PROTOCOL</a> &middot; <a href="LICENSE-OAL-1.0.md">LICENSE</a></span>
+  </div>
+</footer>
+</body>
+</html>

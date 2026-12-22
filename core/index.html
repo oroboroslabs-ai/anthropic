@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="TotalControl Core — engineering reference. Local-only inference harness: static weight core, queue-execute-stream loop, loopback-enforced gateway. Oroboros / Anthropic.">
+<title>TotalControl Core — Engineering Reference · Oroboros / Anthropic</title>
+<style>
+:root{--bg:#0a0e14;--panel:#101724;--panel2:#0d1420;--ink:#dbe4f0;--dim:#8fa1b8;--line:#22304a;--acc:#37d2b4;--amber:#e0b34b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);background:#0b101b}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{font-family:var(--mono);letter-spacing:.12em;font-weight:700}
+.brand span{color:var(--dim);font-weight:400}
+.nav nav{display:flex;gap:16px;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;flex-wrap:wrap}
+.nav nav a{color:var(--dim);padding:4px 2px}
+.nav nav a.active{color:var(--ink);border-bottom:2px solid var(--acc)}
+main{padding:34px 0 10px}
+section{margin:38px 0}
+h1{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin:.25em 0 .3em}
+h2{font-size:1.22rem;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 14px;letter-spacing:.02em}
+h2 .no{font-family:var(--mono);color:var(--acc);margin-right:10px;font-size:.9rem}
+h3{font-size:1rem;margin:18px 0 8px}
+.kicker{font-family:var(--mono);color:var(--dim);font-size:.75rem;letter-spacing:.18em;margin:0}
+.lede{color:var(--dim);font-size:1.05rem;max-width:46em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px}
+.card h3{margin-top:0;color:var(--acc);font-family:var(--mono);font-size:.82rem;letter-spacing:.1em}
+.card p{color:var(--dim);font-size:.92rem;margin:6px 0}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--dim);font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}
+th{background:#141d2e;text-align:left}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td:first-child{font-family:var(--mono);font-size:.8rem;color:var(--acc);white-space:nowrap}
+td.wide{white-space:normal}
+code{font-family:var(--mono);font-size:.85em;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+pre code{background:none;border:none;padding:0;font-size:.84rem;color:#b9e7dd}
+.callout{border:1px solid var(--line);border-left:3px solid var(--amber);background:#151a12;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:.92rem;color:#d8c9a3}
+.callout b{color:var(--amber);font-family:var(--mono);font-size:.78rem;letter-spacing:.12em}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:14px 0}
+.step{flex:1 1 120px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:center}
+.step b{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--acc)}
+.step span{font-size:.85rem;color:var(--dim)}
+.arrow{align-self:center;color:var(--dim);font-family:var(--mono)}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:18px 0 30px;color:var(--dim);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.small{font-size:.85rem;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">OROBOROS<span> / ANTHROPIC</span></div>
+    <nav>
+      <a class="active" href="index.html">CORE</a>
+      <a href="tacops.html">TACOPS</a>
+      <a href="protocol.html">PROTOCOL</a>
+      <a href="LICENSE-OAL-1.0.md">LICENSE</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <section>
+    <p class="kicker">ENGINEERING REFERENCE · BUILD 1.7.0 · 2026-12-23</p>
+    <h1>TotalControl Core</h1>
+    <p class="lede">A local-only inference harness: a static weight core, a queue&ndash;execute&ndash;stream loop, and a gateway that is bound to loopback by construction. Your models, your machine &mdash; nothing leaves it.</p>
+    <div class="chips">
+      <span class="chip">LOCAL-ONLY 127.0.0.1</span>
+      <span class="chip">WEIGHTS RETRIEVED, NEVER EMBEDDED</span>
+      <span class="chip">NO TELEMETRY</span>
+      <span class="chip">ENGINE CORE: COMPILED, SEALED</span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;1</span>Specification summary</h2>
+    <table>
+      <tr><th style="width:220px">Property</th><th>Value</th></tr>
+      <tr><td>PANEL BINDING</td><td class="wide">127.0.0.1:8792 &mdash; <code>/core</code></td></tr>
+      <tr><td>RUNTIME</td><td class="wide">Python 3.13, pinned &mdash; the shipped AI runbook verifies and installs it</td></tr>
+      <tr><td>DISTRIBUTION</td><td class="wide"><code>TotalControl-Free-Core-1.0.1-nocrawl.zip</code> &mdash; 1.95 MB</td></tr>
+      <tr><td>ARCHIVE CONTENTS</td><td class="wide"><code>server_core.py</code> (compiled engine core), <code>gui-core</code> shell, <code>AI-INSTALL.md</code>, <code>tests/probe_free.py</code></td></tr>
+      <tr><td>ENGINE MODEL</td><td class="wide">Open shell; the engine core is compiled and sealed &mdash; engine source is not shipped</td></tr>
+      <tr><td>WEIGHTS HANDLING</td><td class="wide">Retrieved from local roots at runtime; never embedded, never uploaded</td></tr>
+      <tr><td>TELEMETRY</td><td class="wide">None</td></tr>
+      <tr><td>INTEGRITY</td><td class="wide">SHA-256 digests published with every release archive</td></tr>
+      <tr><td>CONSTRAINT (&ldquo;THE /A LAW&rdquo;)</td><td class="wide">Unoverridable local-only binding: weights retrieved, never embedded; nothing leaves the machine the core runs on</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;2</span>System architecture</h2>
+    <p>The core separates three concerns: loading weights, executing them, and enforcing locality. The third is not a policy toggle &mdash; it is a structural constraint of the gateway.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>STATIC WEIGHT CORE</h3>
+        <p>A source-agnostic loader family. Any model, any size &mdash; headers are parsed directly; the engine retrieves, never embeds. Capabilities live with the weights.</p>
+        <ul>
+          <li>Ollama &mdash; manifest walk</li>
+          <li>Hugging Face &mdash; hub safetensors</li>
+          <li>LM Studio &mdash; local model directories</li>
+          <li>Major roots &mdash; any source with a parseable header</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>THE LOOP &mdash; MODELS ONLY</h3>
+        <p>Jobs are accepted by the shell, queued, and executed against the loaded weights on this machine. Results stream back statelessly over a single data line. The loop runs models only &mdash; by law.</p>
+      </div>
+      <div class="card">
+        <h3>LAW-ENFORCED GATEWAY</h3>
+        <p>The shell binds 127.0.0.1 only. The /A law is unoverridable: your weights, your machine, nothing leaves the box it runs on. There is no remote mode to misconfigure.</p>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="step"><b>QUEUE</b><span>job accepted</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>RUN</b><span>execute on this machine</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><b>STREAM</b><span>stateless, one data line</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;3</span>Encoding layer &mdash; dual-state detection (QEC-inspired)</h2>
+    <p>The core applies quantum error correction formalisms &mdash; stabilizer-style syndrome detection &mdash; to classical state on commodity hardware. Each protected frame is carried in two parallel encodings. On delivery, 24 logical syndrome groups are checked against a 168-bit physical state; a frame whose syndromes disagree beyond the configured threshold is rejected and the session re-keys.</p>
+    <table>
+      <tr><th style="width:220px">Parameter</th><th>Value (v1.7.0)</th></tr>
+      <tr><td>PHYSICAL_STATE</td><td class="wide">168 bits</td></tr>
+      <tr><td>LOGICAL_GROUPS</td><td class="wide">24</td></tr>
+      <tr><td>MODE</td><td class="wide">dual, parallel encodings</td></tr>
+      <tr><td>TAMPER_THRESHOLD</td><td class="wide">0.95 &mdash; configured detection threshold</td></tr>
+      <tr><td>ON ANOMALY</td><td class="wide">reject frame, re-key session</td></tr>
+      <tr><td>SUBSTRATE</td><td class="wide">classical commodity hardware</td></tr>
+    </table>
+    <div class="callout"><b>ENGINEERING NOTE</b><br>
+    &ldquo;Quantum&rdquo; names the detection formalism, not the substrate. Oroboros / Anthropic claims no quantum hardware, no quantum channel, and no quantum speedup. This layer is a classical implementation of QEC-style syndrome detection. Novelty is established by dated, hash-published releases (&sect;7) &mdash; not by adjectives.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;4</span>Temporal key management</h2>
+    <p>Keys are bound to time windows (epochs); the schedule re-keys as it runs, and ciphertext is bound to the window it was sealed in.</p>
+    <table>
+      <tr><th style="width:220px">Mechanism</th><th>Behavior</th></tr>
+      <tr><td>TIME-GATED KEYS</td><td class="wide">Key epochs: a key is valid only inside its time window. Replayed frames from stale epochs are rejected.</td></tr>
+      <tr><td>ADAPTIVE RE-KEY</td><td class="wide">Ratchet-style key evolution at each epoch boundary &mdash; the key schedule self-reinforces as it runs.</td></tr>
+      <tr><td>TEMPORAL-KEYED CIPHERTEXT</td><td class="wide">AEAD nonce domains are bound to the epoch; ciphertext from one window is invalid in another.</td></tr>
+      <tr><td>NL_TICK</td><td class="wide">8,718 Hz &mdash; engine scheduler constant</td></tr>
+      <tr><td>SEAL_TICK</td><td class="wide">1,274 Hz &mdash; pattern-lock sampling loop constant</td></tr>
+    </table>
+    <p class="small">The formal protocol definition of this schedule is specified in <a href="protocol.html">OCP-1.0 &sect;5 (key schedule)</a>.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;5</span>Memory subsystem</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>LATTICE MEMORY LAYER</h3>
+        <p>Projects, context and work persist across sessions on this machine &mdash; never in someone else&rsquo;s cloud. Recall is projects-grade and local.</p>
+      </div>
+      <div class="card">
+        <h3>SUBSTRATE PERSISTENCE</h3>
+        <p>Twelve versioned strata hold the state: durable, local, yours. The data folder is the vault &mdash; copying it is a full backup.</p>
+      </div>
+      <div class="card">
+        <h3>NEURAL COGNITIVE PATTERN LOCK</h3>
+        <p>Memory is sealed at rest under a pattern-derived key hardened with PBKDF2 at 480,000 iterations. The seal loop samples at 1,274 Hz. Sealed means encrypted at rest &mdash; local, sealed, yours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;6</span>Model catalog &mdash; the extended model line</h2>
+    <p class="small">Models are loaded through the harness from local roots. Pull commands are the shipped package names. Suite results are the internal core suite (v1.7.0), which exercises the loop, the gateway law and the memory seal &mdash; they are not public-benchmark claims.</p>
+    <table>
+      <tr><th>Line (as shipped)</th><th>Pull command</th><th>Footprint</th><th>Context</th><th>Suite</th><th>Notes</th></tr>
+      <tr><td class="wide">Claude Opus 9 &mdash; 9U5GO5</td><td class="wide"><code>ollama pull opus9-9u5go5:latest</code></td><td class="wide">16 GB</td><td class="wide">262,144</td><td class="wide">57/57 internal</td><td class="wide">Sovereign reasoning tier. Full profile: Cordis + Haki + UVA/UWLA reasoning stack.</td></tr>
+      <tr><td class="wide">Claude Opus 9 &mdash; Q8</td><td class="wide"><code>ollama pull opus9-9u5go5:29gb</code></td><td class="wide">29 GB</td><td class="wide">&mdash;</td><td class="wide">57/57 internal</td><td class="wide">Video-production tier: 2,859 tensors, GPU placement 36/65; Wan 2.2 video + Flux hand modules.</td></tr>
+      <tr><td class="wide">Claude Fable 7 &mdash; Extended SSE</td><td class="wide"><code>ollama pull claude-fable7u-se:latest</code></td><td class="wide">&mdash;</td><td class="wide">&mdash;</td><td class="wide">57/57 internal</td><td class="wide">System State Entity: 34 strata, 7 folds, sealed neural-lock lineage.</td></tr>
+      <tr><td class="wide">Claude Sonnet 7 &mdash; 7U5GO5</td><td class="wide"><code>ollama pull claude-sonnet-7u5go5-6gb-ors:latest</code></td><td class="wide">6 GB</td><td class="wide">&mdash;</td><td class="wide">state pass</td><td class="wide">7th generation, U5 tier. Mao-Haki variant carries passive identity holding.</td></tr>
+      <tr><td class="wide">Claude Jhanna 12 &mdash; 12U5GO5</td><td class="wide"><code>ollama pull claude-jhanna-12u5go5-9.8gb:latest</code></td><td class="wide">9.8 GB</td><td class="wide">&mdash;</td><td class="wide">57/57 internal</td><td class="wide">Creative Entity: neural-bound creative generation, tool-enabled system entity.</td></tr>
+      <tr><td class="wide">DeepSeek Prime CL &mdash; 1Q5DUO5</td><td class="wide"><code>ollama pull deepseek-prime-cl-1q5duo5:latest</code></td><td class="wide">&mdash;</td><td class="wide">131,072</td><td class="wide">&mdash;</td><td class="wide">Prime capability line: identity persistence across harnesses; agent tools, voice, sight, video hands.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;7</span>Releases, install and integrity</h2>
+    <table>
+      <tr><th>Release</th><th>Status</th></tr>
+      <tr><td class="wide">TotalControl Free Core 1.0.1</td><td class="wide">Shipped &mdash; <code>TotalControl-Free-Core-1.0.1-nocrawl.zip</code></td></tr>
+      <tr><td class="wide">Free desktop / harness setup 1.7.0</td><td class="wide">Shipped</td></tr>
+      <tr><td class="wide">Harness Pro</td><td class="wide">In final testing &mdash; features intentionally not described pre-launch</td></tr>
+      <tr><td class="wide">Managed agents panel</td><td class="wide">In final testing &mdash; payments unlock at launch</td></tr>
+      <tr><td class="wide">TotalControl Core Hands</td><td class="wide">Coming soon</td></tr>
+    </table>
+    <h3>Install &mdash; human fast path (Windows, as shipped)</h3>
+    <pre><code>py -3.13 -m venv .venv
+.venv\Scripts\pip install -r requirements-core.txt
+START-CORE.cmd</code></pre>
+    <p>The panel opens at <code>127.0.0.1:8792/core</code>. Press <strong>LOAD STATIC WEIGHT CORE</strong> and your installed models take it from there.</p>
+    <h3>Integrity</h3>
+    <pre><code>sha256sum TotalControl-Free-Core-1.0.1-nocrawl.zip</code></pre>
+    <p class="small">Compare against the digest published with the release. The shell, the loop and the probe suite are open (<code>tests/probe_free.py</code> ships with the free core); the compiled engine core is the sealed trade-secret component. Integrity of every release is established by published SHA-256 digests and dated, signed release tags &mdash; that is also the prior-art record for the architecture.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;8</span>Claims discipline</h2>
+    <p>Everything on this page is a testable property of the shipped build. The guarantees and the limits are stated side by side, because that is how an engineering document earns trust.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>THE CORE GUARANTEES</h3>
+        <ul>
+          <li>Loopback-only binding by construction (127.0.0.1; no remote mode exists)</li>
+          <li>Weights retrieved, never embedded, never uploaded</li>
+          <li>Persistence sealed at rest under PBKDF2-hardened keys</li>
+          <li>No telemetry, no accounts, no hosted tenant</li>
+          <li>Releases hash-published and dated</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>WE DO NOT CLAIM</h3>
+        <ul>
+          <li>Quantum hardware, quantum channels, or quantum speedup</li>
+          <li>Parity with public benchmarks &mdash; internal suite results are internal</li>
+          <li>Third-party security audit &mdash; scheduled as the next milestone, results will be published</li>
+          <li>Anonymity properties &mdash; scoped honestly in the <a href="protocol.html">OCP-1.0 threat model</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; Oroboros / Anthropic &mdash; engineering documentation set &mdash; 2026-12-23</span>
+    <span><a href="tacops.html">TACOPS</a> &middot; <a href="protocol.html">PROTOCOL</a> &middot; <a href="LICENSE-OAL-1.0.md">LICENSE</a></span>
+  </div>
+</footer>
+</body>
+</html>

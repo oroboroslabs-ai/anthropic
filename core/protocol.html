@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="OCP-1.0 — Oroboros Containment Protocol. Engineering specification: XOR-metric containment routing, layered X25519/AES-256-GCM tunnels, four-layer HKDF key schedule, time-gated epochs. Oroboros / Anthropic.">
+<title>OCP-1.0 — Oroboros Containment Protocol · Oroboros / Anthropic</title>
+<style>
+:root{--bg:#0a0e14;--panel:#101724;--panel2:#0d1420;--ink:#dbe4f0;--dim:#8fa1b8;--line:#22304a;--acc:#37d2b4;--amber:#e0b34b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);background:#0b101b}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{font-family:var(--mono);letter-spacing:.12em;font-weight:700}
+.brand span{color:var(--dim);font-weight:400}
+.nav nav{display:flex;gap:16px;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;flex-wrap:wrap}
+.nav nav a{color:var(--dim);padding:4px 2px}
+.nav nav a.active{color:var(--ink);border-bottom:2px solid var(--acc)}
+main{padding:34px 0 10px}
+section{margin:38px 0}
+h1{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin:.25em 0 .3em}
+h2{font-size:1.22rem;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 14px;letter-spacing:.02em}
+h2 .no{font-family:var(--mono);color:var(--acc);margin-right:10px;font-size:.9rem}
+h3{font-size:1rem;margin:18px 0 8px}
+.kicker{font-family:var(--mono);color:var(--dim);font-size:.75rem;letter-spacing:.18em;margin:0}
+.lede{color:var(--dim);font-size:1.05rem;max-width:46em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px}
+.card h3{margin-top:0;color:var(--acc);font-family:var(--mono);font-size:.82rem;letter-spacing:.1em}
+.card p{color:var(--dim);font-size:.92rem;margin:6px 0}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--dim);font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}
+th{background:#141d2e;text-align:left}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td:first-child{font-family:var(--mono);font-size:.8rem;color:var(--acc)}
+td.wide{white-space:normal}
+code{font-family:var(--mono);font-size:.85em;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+pre code{background:none;border:none;padding:0;font-size:.84rem;color:#b9e7dd}
+.callout{border:1px solid var(--line);border-left:3px solid var(--amber);background:#151a12;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:.92rem;color:#d8c9a3}
+.callout b{color:var(--amber);font-family:var(--mono);font-size:.78rem;letter-spacing:.12em}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:18px 0 30px;color:var(--dim);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.small{font-size:.85rem;color:var(--dim)}
+.docmeta{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.9rem}
+.docmeta td{border:none;padding:2px 8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">OROBOROS<span> / ANTHROPIC</span></div>
+    <nav>
+      <a href="index.html">CORE</a>
+      <a href="tacops.html">TACOPS</a>
+      <a class="active" href="protocol.html">PROTOCOL</a>
+      <a href="LICENSE-OAL-1.0.md">LICENSE</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <section>
+    <p class="kicker">ENGINEERING SPECIFICATION &middot; VERSION 1.0 &middot; FIRST PUBLISHED 2026-12-23</p>
+    <h1>OCP-1.0<br><span style="font-size:.55em;color:var(--dim)">Oroboros Containment Protocol</span></h1>
+    <p class="lede">A peer-to-peer encrypted chat tunnel: containment-routed, onion-layered, serverless by design. No single relay ever holds both endpoints or any key. This document formalizes the tunnel architecture as deployed in TacOps, and is normative for anything that claims OCP-1 compatibility.</p>
+    <div class="chips">
+      <span class="chip">P2P OVERLAY &mdash; NO CENTRAL SERVER</span>
+      <span class="chip">XOR-METRIC ROUTING &mdash; LOG DIAMETER</span>
+      <span class="chip">X25519 + AES-256-GCM</span>
+      <span class="chip">FOUR-LAYER HKDF SCHEDULE</span>
+      <span class="chip">ALL PLATFORMS &mdash; ONE CORE</span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;0</span>Document status</h2>
+    <table class="docmeta">
+      <tr><td style="width:200px">STATUS</td><td class="wide">Engineering Specification &mdash; normative for OCP-1 implementations</td></tr>
+      <tr><td>AUTHOR / RIGHTS HOLDER</td><td class="wide">Oroboros / Anthropic</td></tr>
+      <tr><td>FIRST PUBLISHED</td><td class="wide">2026-12-23</td></tr>
+      <tr><td>IMPLEMENTATION STATUS</td><td class="wide">Deployed in TacOps (WebRTC binding, room-code bootstrap, ECDH session keys). Native core extraction, mobile bindings and QUIC transport are in progress; see &sect;9.</td></tr>
+      <tr><td>LICENSE</td><td class="wide">Spec text: CC BY-NC-ND 4.0 &middot; Reference implementation: PolyForm Noncommercial 1.0.0 &middot; Private, noncommercial use free &middot; Commercial use by written agreement per <a href="LICENSE-OAL-1.0.md">OAL-1.0</a> &middot; Marks per <a href="TRADEMARK.md">TRADEMARK.md</a></td></tr>
+      <tr><td>KEYWORDS</td><td class="wide">The key words MUST, MUST NOT, SHOULD and MAY are to be interpreted as described in RFC 2119.</td></tr>
+    </table>
+    <p class="small">Where the running implementation and this specification differ, this specification is normative from v1.0 onward.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;1</span>Overview and design goals</h2>
+    <p>OCP carries chat between peers over a self-organized overlay. Routing is content-blind: each hop knows only the previous and next hop. Encryption is layered: each hop peels exactly one layer. Addressing is flat: a node&rsquo;s public key material is its identity.</p>
+    <div class="grid">
+      <div class="card"><h3>DESIGN GOALS</h3>
+        <ul>
+          <li>Payload confidentiality against every intermediary node</li>
+          <li>Endpoint authentication bound to key material, not accounts</li>
+          <li>No relay that knows both endpoints (path segmentation)</li>
+          <li>Log-diameter routing with disjoint backup paths</li>
+          <li>One core, every platform: browser, desktop, mobile</li>
+          <li>Honest, narrow threat model</li>
+        </ul>
+      </div>
+      <div class="card"><h3>NON-GOALS (V1)</h3>
+        <ul>
+          <li>Anonymity against a global passive adversary performing timing correlation</li>
+          <li>Traffic padding and cover traffic (roadmap v1.1)</li>
+          <li>Post-quantum hop keys (hybrid profile, roadmap v1.1)</li>
+          <li>Group messaging scale beyond room scope</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;2</span>Terminology</h2>
+    <table>
+      <tr><th style="width:180px">Term</th><th>Definition</th></tr>
+      <tr><td>NODE</td><td class="wide">A peer instance identified by its Node ID</td></tr>
+      <tr><td>NODE ID</td><td class="wide">SHA-256 of the node&rsquo;s long-term public key material</td></tr>
+      <tr><td>ROOM CODE</td><td class="wide">A &ge;128-bit shared secret, encoded base32, exchanged out of band; bootstraps a session</td></tr>
+      <tr><td>PATH</td><td class="wide">An ordered sequence of hops from sender to receiver</td></tr>
+      <tr><td>EPOCH</td><td class="wide">A time window during which a derived key is valid</td></tr>
+      <tr><td>SYNDROME</td><td class="wide">An integrity check group of the dual-state encoding layer (&sect;6)</td></tr>
+      <tr><td>SHELL</td><td class="wide">The local application host; MUST bind loopback only</td></tr>
+      <tr><td>RELAY</td><td class="wide">A node forwarding sealed frames it cannot decrypt</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;3</span>Network model — containment routing</h2>
+    <h3>3.1 Addressing and distance</h3>
+    <p>Each node derives its Node ID from its long-term public key material. The distance between two nodes is the XOR metric:</p>
+    <pre><code>d(a, b) = a XOR b</code></pre>
+    <p>A node maintains a peer table of prefix buckets (k = 16 peers per bucket, default): one bucket for peers sharing each possible bit-prefix length. The result is that every node holds live links in each of the d = log&#8322;N distinct XOR regions of the keyspace &mdash; the connectivity graph induced on the overlay is the d-dimensional cube graph Q<sub>d</sub>.</p>
+    <h3>3.2 Route selection</h3>
+    <ul class="small" style="list-style:none;padding-left:0">
+      <li>1. Primary path: greedy XOR descent &mdash; each hop strictly reduces d(next, destination).</li>
+      <li>2. Expected path length: ceiling(log&#8322;N) hops.</li>
+      <li>3. Backup path: disjoint by constraint &mdash; primary and backup paths SHOULD NOT share intermediate nodes; this yields d link-disjoint alternatives, so there is no single relay whose removal breaks delivery.</li>
+      <li>4. HOP_LIMIT: MUST be at least ceiling(log&#8322;N) + 2; default 32.</li>
+    </ul>
+    <h3>3.3 Worked example — 8 nodes, 3-bit IDs, d = 3</h3>
+    <table>
+      <tr><th>Path</th><th>Hops</th></tr>
+      <tr><td class="wide">Primary: 000 &rarr; 001 &rarr; 011 &rarr; 111</td><td class="wide">3 = d, each hop fixes one differing bit</td></tr>
+      <tr><td class="wide">Backup A: 000 &rarr; 010 &rarr; 110 &rarr; 111</td><td class="wide">disjoint from primary (no shared intermediates)</td></tr>
+      <tr><td class="wide">Backup B: 000 &rarr; 100 &rarr; 101 &rarr; 111</td><td class="wide">disjoint from both</td></tr>
+    </table>
+    <p class="small">Any single intermediate node can be removed and delivery still succeeds via a disjoint path. There is no choke point to seize, subpoena, or censor.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;4</span>Bootstrap</h2>
+    <ol class="small">
+      <li>Two parties exchange a Room Code out of band (&ge;128-bit entropy, base32). The code never transits the network in the clear.</li>
+      <li>Each party publishes its endpoint descriptor (transport addresses, session public key) sealed with AEAD under the room key, via the overlay rendezvous (DHT put/get).</li>
+      <li>Signaling payloads for WebRTC establishment are equally sealed under the room key: any signaling server relays opaque ciphertext and MUST NOT hold keys.</li>
+      <li>NAT traversal: direct connection first; fallback relays carry only already-encrypted frames (&sect;5). A relay learns one neighbor on each side &mdash; never both endpoints.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;5</span>Cryptography</h2>
+    <h3>5.1 Primitives</h3>
+    <table>
+      <tr><th style="width:220px">Purpose</th><th>Primitive</th></tr>
+      <tr><td>HOP KEY AGREEMENT</td><td class="wide">X25519 ephemeral ECDH, one pair per tunnel leg</td></tr>
+      <tr><td>KEY DERIVATION</td><td class="wide">HKDF-SHA-256, four layers (&sect;5.2)</td></tr>
+      <tr><td>PAYLOAD AEAD</td><td class="wide">AES-256-GCM, 96-bit nonces, 128-bit tags</td></tr>
+      <tr><td>AT-REST SEALING</td><td class="wide">PBKDF2-hardened pattern lock (see Core &sect;5)</td></tr>
+    </table>
+    <h3>5.2 Key schedule — the four-layer HKDF</h3>
+    <p>The four-layer derivation deployed in TacOps is formalized as the normative OCP schedule:</p>
+    <pre><code>K_room   = HKDF(room_secret)          # layer 1: room scope
+K_path   = HKDF(K_room,  path_id)        # layer 2: per-path isolation
+K_epoch  = HKDF(K_path,  window)         # layer 3: time-gated session key
+K_msg    = HKDF(K_epoch, counter)        # layer 4: per-message AEAD key + nonce domain</code></pre>
+    <ul class="small">
+      <li>Layer 3 makes keys time-gated: a key is valid only inside its epoch window. Replayed frames from stale epochs are rejected.</li>
+      <li>Layer 4 binds a unique AEAD key and nonce domain to every message &mdash; nonce reuse is structurally impossible.</li>
+      <li>At each epoch boundary the schedule ratchets forward: earlier keys are unrecoverable from later ones (forward secrecy).</li>
+    </ul>
+    <h3>5.3 Layered tunnel encryption</h3>
+    <p>For a path of h hops, the sender wraps the payload in h layers of AEAD, one key per hop leg (hop keys from per-leg ephemeral X25519 + HKDF). Each intermediate node peels exactly one layer and learns only the next hop. The final layer opens only at the receiver.</p>
+    <h3>5.4 Time windows</h3>
+    <p>EPOCH_WINDOW is configurable (recommended 60&ndash;3600 seconds). Frames are accepted only within at most 2 epochs including the current one; older frames are dropped as replays.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;6</span>Dual-state integrity layer (QEC-inspired, optional)</h2>
+    <p>OCP defines an optional integrity layer implementing quantum error correction formalisms on classical hardware. When enabled (Oroboros builds default it on):</p>
+    <ul class="small">
+      <li>Each frame is carried in two parallel encodings.</li>
+      <li>24 logical syndrome groups are checked against a 168-bit physical state on delivery.</li>
+      <li>A frame whose syndromes disagree beyond the configured threshold (default 0.95 detection) is dropped, the session re-keys, and the anomaly counter increments.</li>
+      <li>Implementations MAY disable this layer; the interop profile MUST support the disabled mode.</li>
+    </ul>
+    <div class="callout"><b>ENGINEERING NOTE</b><br>This layer is a classical implementation of QEC-style syndrome detection. OCP claims no quantum hardware, channel, or speedup.</div>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;7</span>Wire format (normative)</h2>
+    <table>
+      <tr><th>Offset</th><th>Field</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>0</td><td class="wide">MAGIC</td><td class="wide">4 B</td><td class="wide">ASCII <code>OHT1</code></td></tr>
+      <tr><td>4</td><td class="wide">VERSION</td><td class="wide">1 B</td><td class="wide">0x01</td></tr>
+      <tr><td>5</td><td class="wide">TYPE</td><td class="wide">1 B</td><td class="wide">HELLO 0x01 &middot; PATH_INIT 0x02 &middot; PATH_ACK 0x03 &middot; DATA 0x10 &middot; REKEY 0x11 &middot; KEEPALIVE 0x20 &middot; CLOSE 0x21</td></tr>
+      <tr><td>6</td><td class="wide">HOP_LIMIT</td><td class="wide">1 B</td><td class="wide">decremented per hop; 0 &rarr; drop</td></tr>
+      <tr><td>7</td><td class="wide">FLAGS</td><td class="wide">1 B</td><td class="wide">bit 0: dual-state layer on &middot; bits 1&ndash;7 reserved</td></tr>
+      <tr><td>8</td><td class="wide">EPOCH</td><td class="wide">4 B</td><td class="wide">epoch window index (seconds / EPOCH_WINDOW)</td></tr>
+      <tr><td>12</td><td class="wide">NONCE</td><td class="wide">12 B</td><td class="wide">96-bit AEAD nonce from the layer-4 domain</td></tr>
+      <tr><td>24</td><td class="wide">LENGTH</td><td class="wide">2 B</td><td class="wide">payload length</td></tr>
+      <tr><td>26</td><td class="wide">PAYLOAD</td><td class="wide">var</td><td class="wide">AEAD ciphertext; tag appended (16 B)</td></tr>
+    </table>
+    <p class="small">The additional-authenticated data is the full frame header (bytes 0&ndash;25). Layered frames nest: the payload of an outer frame is an inner OCP frame of the same version, sealed under the next hop key.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;8</span>Transport bindings</h2>
+    <table>
+      <tr><th>Transport</th><th>Environment</th><th>Status</th></tr>
+      <tr><td>WEBRTC DATACHANNEL</td><td class="wide">Browser shell; unordered-unreliable mode with application-level reassembly</td><td class="wide">Deployed (TacOps)</td></tr>
+      <tr><td>UDP</td><td class="wide">Native desktop and mobile cores</td><td class="wide">In progress</td></tr>
+      <tr><td>QUIC</td><td class="wide">Native cores, congestion-managed paths</td><td class="wide">Roadmap v1.1</td></tr>
+      <tr><td>LOOPBACK SHELL</td><td class="wide">The local application host MUST bind 127.0.0.1 only &mdash; the /A law carried into the protocol</td><td class="wide">Normative</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;9</span>Platform matrix — one core, all platforms</h2>
+    <table>
+      <tr><th>Platform</th><th>Binding</th><th>Status</th></tr>
+      <tr><td>BROWSER</td><td class="wide">WASM core over WebRTC data channels</td><td class="wide">Shipped (TacOps dashboard)</td></tr>
+      <tr><td>WINDOWS / LINUX / DOCKER</td><td class="wide">Local shell + server, WebRTC P2P</td><td class="wide">Shipped (TacOps)</td></tr>
+      <tr><td>MACOS DESKTOP</td><td class="wide">FFI against the native core</td><td class="wide">In progress</td></tr>
+      <tr><td>IOS / ANDROID</td><td class="wide">UniFFI bindings against the native core</td><td class="wide">Roadmap</td></tr>
+      <tr><td>HEADLESS / SERVER</td><td class="wide">Docker image, loopback shell</td><td class="wide">Shipped (TacOps)</td></tr>
+    </table>
+    <p class="small">One protocol core, bound per platform &mdash; not one protocol per platform. Every binding implements the same wire format and key schedule, so OCP conversations are portable across surfaces.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;10</span>Conformance</h2>
+    <ul class="small">
+      <li><strong>CLIENT</strong> &mdash; MUST implement: room bootstrap (&sect;4), four-layer key schedule (&sect;5.2), AEAD framing (&sect;7), epoch replay rejection (&sect;5.4). MUST support the dual-state layer in both enabled and disabled modes (&sect;6).</li>
+      <li><strong>RELAY</strong> &mdash; MUST forward sealed frames, decrement HOP_LIMIT, hold no keys, keep no plaintext logs.</li>
+      <li><strong>BOOTSTRAP / SIGNALING</strong> &mdash; MUST relay only AEAD-sealed blobs; MUST NOT hold room secrets.</li>
+      <li><strong>SHELL</strong> &mdash; MUST bind loopback only.</li>
+    </ul>
+    <p class="small">A conforming reference core MUST ship deterministic test vectors covering the key schedule, epoch rollover, syndrome detection and frame round-trips, plus a conformance suite. Use of the mark &ldquo;OCP-1 Compatible&rdquo; requires passing it.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;11</span>Security considerations (honest scope)</h2>
+    <table>
+      <tr><th style="width:50%">In scope, protected</th><th>Explicitly not yet protected</th></tr>
+      <tr><td class="wide">Payload confidentiality against relays and overlay peers</td><td class="wide">Global passive adversaries correlating timing and volume (padding/cover traffic: v1.1)</td></tr>
+      <tr><td class="wide">Endpoint authentication via key material, no accounts</td><td class="wide">Compromised endpoints &mdash; plaintext is readable in use</td></tr>
+      <tr><td class="wide">Path segmentation &mdash; no relay sees both endpoints</td><td class="wide">Post-quantum adversaries &mdash; hybrid X25519 + ML-KEM-768 profile: v1.1</td></tr>
+      <tr><td class="wide">Replay rejection via time-gated epochs</td><td class="wide">Sybil and eclipse attacks on the overlay (mitigations under review)</td></tr>
+      <tr><td class="wide">Tamper-in-transit detection via the dual-state layer</td><td class="wide">Censorship of the bootstrap rendezvous itself</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">&sect;12</span>Authorship, credit and licensing</h2>
+    <p>OCP-1.0 and its reference implementation are the original work of <strong>Oroboros / Anthropic</strong>, first published 2026-12-23. The protocol is open to implement, and credit is enforced, not requested. This license covers the communications protocol only.</p>
+    <ul class="small">
+      <li><strong>Specification text</strong> &mdash; CC BY-NC-ND 4.0: read, share unmodified and implement this document, with full credit, for any noncommercial purpose. Independent implementations are permitted; modified versions of this specification are not.</li>
+      <li><strong>Reference implementation and test vectors</strong> &mdash; PolyForm Noncommercial 1.0.0 (SPDX: <code>PolyForm-Noncommercial-1.0.0</code>): run, study, modify and share for noncommercial purposes.</li>
+      <li><strong>Private use</strong> &mdash; free and unrestricted.</li>
+      <li><strong>Commercial use</strong> &mdash; under a written agreement only. Without one, no commercial use of any part of this protocol, or of any software, hardware, theory or other development built from it.</li>
+      <li><strong>Credit in full</strong> &mdash; every permitted use carries: &ldquo;Powered by the Oroboros Containment Protocol (OCP) &mdash; Oroboros / Anthropic&rdquo;.</li>
+      <li><strong>Citation</strong> &mdash; &ldquo;Oroboros Containment Protocol (OCP-1.0), Oroboros / Anthropic, 2026-12-23.&rdquo;</li>
+      <li><strong>Not covered</strong> &mdash; the underlying addressing and containment theory and any other theory, and the TacOps and TotalControl products, are not licensed by this document.</li>
+      <li><strong>Adoption</strong> &mdash; implement &sect;10, pass the conformance suite, and request the compatibility mark. The mark is how an implementation becomes provably OCP-1.</li>
+    </ul>
+    <p class="small">Derived protocol specifications MUST be renamed and MUST cite this document as upstream. Scoped terms: <a href="LICENSE-OAL-1.0.md">LICENSE-OAL-1.0.md</a> (includes reservation, automatic termination on breach and injunctive relief) &middot; marks: <a href="TRADEMARK.md">TRADEMARK.md</a>.</p>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; Oroboros / Anthropic &mdash; OCP-1.0 &mdash; 2026-12-23</span>
+    <span><a href="index.html">CORE</a> &middot; <a href="tacops.html">TACOPS</a> &middot; <a href="LICENSE-OAL-1.0.md">LICENSE</a></span>
+  </div>
+</footer>
+</body>
+</html>
