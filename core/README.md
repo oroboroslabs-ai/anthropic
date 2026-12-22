@@ -7,7 +7,6 @@ Published 2026-12-23.
 |---|---|
 | `protocol.html` | The normative specification: containment routing, layered tunnels, four-layer HKDF key schedule, wire format, conformance. |
 | `index.html` | TotalControl Core engineering reference — the local-only harness the protocol ships in. |
-| `tacops.html` | TacOps engineering reference — the first deployment of the protocol. |
 | `LICENSE-OAL-1.0.md` | Scope and terms: the protocol only; private use free; commercial by agreement; credit required; no sublicensing or derivative specification. |
 | `NOTICE.md` | Copyright, licensed scope, required credit. |
 | `TRADEMARK.md` | Marks, referential use and the conformance-based compatibility mark. |
