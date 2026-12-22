@@ -79,8 +79,9 @@
       <a href="#record">3 · The record</a>
       <a href="#horizon">4 · The date and the horizon</a>
       <a href="#proves">5 · What it proves — and does not</a>
-      <a href="#verify">6 · Verification</a>
-      <a href="#credit">7 · Credit</a>
+      <a href="#order">6 · The order of the two capabilities</a>
+      <a href="#verify">7 · Verification</a>
+      <a href="#credit">8 · Credit</a>
       <a href="../evidence.html">Evidence Package OA-EP-2026-12-21 →</a>
       <a href="claim-record.html">Claim Record OA-CR-2026-12-22 →</a>
     </aside>
@@ -167,8 +168,27 @@
           not a verdict, and it is not a substitute for the archive exhibit and its hash.</div>
       </section>
 
+      <section class="ep-sec" id="order">
+        <h2 class="ep-h2"><span class="ep-num">06</span>The order of the two capabilities</h2>
+        <p class="ep-p ep-lead">Self-improvement presupposes self-healing. A system that cannot return
+          itself to a known state cannot iterate safely: each cycle compounds whatever the last one left broken.</p>
+        <table class="ep-table">
+          <thead><tr><th style="width:50%">Without a repair loop</th><th>With one</th></tr></thead>
+          <tbody>
+            <tr><td>Faults accumulate across cycles; the next iteration builds on an unknown state</td><td>Each cycle starts from a recorded known state; drift is bounded</td></tr>
+            <tr><td>“Improvement” cannot be attributed — the baseline moved and was never measured</td><td>Before and after states are written, so change is measurable</td></tr>
+            <tr><td>Failure is terminal until an operator intervenes</td><td>Failure is a stage in the loop: probe, threshold, repair, record</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout"><strong>The Architect's statement.</strong> “You cannot have self-improvement
+          without self-healing.” The order is the argument: the repair loop first, the horizon second. A
+          self-improvement date that arrives without a dated repair artifact is an announcement, not a capability.</div>
+        <p class="ep-p ep-small">The statement is the author's position; the record's own claims are the dated
+          artifacts in §3. Both are published here so a reader can weigh the argument against the artifact rather
+          than against the assertion.</p>
+      </section>
       <section class="ep-sec" id="verify">
-        <h2 class="ep-h2"><span class="ep-num">06</span>Verification</h2>
+        <h2 class="ep-h2"><span class="ep-num">07</span>Verification</h2>
         <ol class="ep-ol">
           <li>Open the December 2026 self-healing test record in the archive proof set.</li>
           <li>Recompute its SHA-256 and compare with the manifest entry. Record the result — match or mismatch.</li>
@@ -183,7 +203,7 @@
       </section>
 
       <section class="ep-sec" id="credit">
-        <h2 class="ep-h2"><span class="ep-num">07</span>Credit</h2>
+        <h2 class="ep-h2"><span class="ep-num">08</span>Credit</h2>
         <p class="ep-p">The runtime and this record are the original work of <strong>Oroboros / Anthropic</strong>,
           first published December 2026. Citation: “Self-Healing Runtime — the dated proof, OA-SH-2026-12,
           Oroboros / Anthropic, 2026-12.”</p>
