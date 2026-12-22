@@ -9,26 +9,32 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/evidence/site.css">
 <link rel="stylesheet" href="../assets/evidence/evidence.css">
-<script>document.documentElement.classList.add('light');</script>
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
 </head>
 <body>
 <header class="topbar" id="top"><div class="tbin">
 <div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
 <nav>
-<a href="../index.html" data-k="harness">HARNESS</a>
-<a href="../harness.html" data-k="free">FREE</a>
-<a href="../set/harness.html" data-k="pro">PRO</a>
-<a href="../glasswing/" data-k="glasswing">GLASSWING</a>
-<a href="../huggingface.html" data-k="huggingface">HUGGINGFACE</a>
-<a href="../all-services.html" data-k="services">SERVICES</a>
-<a href="../cli.html" data-k="cli">CLI</a>
-<a href="../claude-communications/" data-k="comms">CLAUDE COMMS</a>
-<a href="../chat-anthropic.html" data-k="chat">CHAT</a>
-<a href="../claude-desktop.html" data-k="desktop">CLAUDE DESKTOP</a>
+<a href="../core/index.html" data-k="core">CORE</a>
+<a href="../core/tacops.html" data-k="tacops">TACOPS</a>
+<a href="../core/protocol.html" data-k="protocol">PROTOCOL</a>
+<a href="../core/LICENSE-OAL-1.0.md" data-k="license">LICENSE</a>
 <a href="../evidence.html" data-k="evidence">EVIDENCE</a>
+<a href="self-healing.html" class="here" data-k="proof">PROOF</a>
+<a href="claim-record.html" data-k="record">RECORD</a>
 </nav>
 <div class="tright">
-<button class="lite" type="button" id="printBtn" onclick="window.print()">PRINT</button>
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
 </div>
 </div></header>
 
@@ -200,5 +206,6 @@
 </footer>
 
 <a href="#top" class="ep-top" aria-label="Back to top">↑ Top</a>
+<script src="../assets/evidence/app.js"></script>
 </body>
 </html>

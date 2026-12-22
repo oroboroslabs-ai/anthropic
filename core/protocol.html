@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/evidence/site.css">
 <link rel="stylesheet" href="../assets/evidence/evidence.css">
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
 <style>
   .ep-code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#1b1a17;background:#f3f1ec;
     border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0 18px;white-space:pre}
@@ -17,7 +18,7 @@
 </style>
 <script>
   try {
-    if (localStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
       document.documentElement.classList.remove('light');
     } else {
       document.documentElement.classList.add('light');
@@ -34,6 +35,8 @@
 <a href="protocol.html" class="here" data-k="protocol">PROTOCOL</a>
 <a href="LICENSE-OAL-1.0.md" data-k="license">LICENSE</a>
 <a href="../evidence.html" data-k="evidence">EVIDENCE</a>
+<a href="../case/self-healing.html" data-k="proof">PROOF</a>
+<a href="../case/claim-record.html" data-k="record">RECORD</a>
 </nav>
 <div class="tright">
 <button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>

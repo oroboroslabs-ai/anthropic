@@ -9,14 +9,10 @@
     if (btn) btn.textContent = root.classList.contains('light') ? 'DARK' : 'LIGHT';
   }
 
-  // Default is light. Dark applies only after an explicit toggle on this page.
+  // Default is light. Dark applies only after an explicit toggle, and only for this browser session.
   var dark = false;
   try {
-    var raw = localStorage.getItem(KEY);
-    if (raw) {
-      var pref = JSON.parse(raw);
-      if (pref && pref.theme === 'dark') dark = true;
-    }
+    if (sessionStorage.getItem(KEY) === 'dark') dark = true;
   } catch (e) {}
   root.classList.toggle('light', !dark);
   label();
@@ -25,7 +21,7 @@
     btn.addEventListener('click', function () {
       var nextLight = !root.classList.contains('light');
       root.classList.toggle('light', nextLight);
-      try { localStorage.setItem(KEY, JSON.stringify({ theme: nextLight ? 'light' : 'dark' })); } catch (e) {}
+      try { sessionStorage.setItem(KEY, nextLight ? 'light' : 'dark'); } catch (e) {}
       label();
     });
   }

@@ -9,9 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/evidence/site.css">
 <link rel="stylesheet" href="assets/evidence/evidence.css">
+<link rel="stylesheet" href="assets/evidence/site-bw.css">
 <script>
   try {
-    if (localStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
       document.documentElement.classList.remove('light');
     } else {
       document.documentElement.classList.add('light');

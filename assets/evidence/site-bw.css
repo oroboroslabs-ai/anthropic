@@ -1,0 +1,69 @@
+/* Oroboros document set — monochrome (black & white) overrides.
+   Loaded after site.css / evidence.css on evidence-style pages. */
+html.light {
+  --accent: #141414;
+  --accent-hover: #000000;
+  --accent-light: rgba(20, 20, 20, 0.06);
+}
+html:not(.light) {
+  --accent: #f2f0ec;
+  --accent-hover: #ffffff;
+  --accent-light: rgba(255, 255, 255, 0.08);
+}
+
+.ep-wrap a,
+.ep-wrap a:visited {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.ep-wrap a:hover {
+  color: var(--accent);
+}
+.ep-doc .ep-h1 span[style*="accent"],
+.ep-h1 span[style*="accent"],
+.ep-doc .ep-sub span[style*="accent"] {
+  color: inherit !important;
+}
+.ep-toc a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.ep-toc a:hover,
+.ep-toc a.active,
+.ep-toc a.docset {
+  color: var(--text-primary);
+}
+footer.site .flinks a,
+footer.site .flinks a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+footer.site .foth {
+  color: inherit;
+}
+
+/* Status marks stay legible without colour: weight and rule carry the meaning. */
+.ep-pill,
+.ep-pill.ours,
+.ep-pill.partial,
+.ep-pill.absent,
+.ep-pill.generic,
+.ep-badge,
+.ep-badge.artifact,
+.ep-badge.first,
+.ep-badge.last,
+.ep-badge.partial,
+.ep-badge.declared,
+html:not(.light) .ep-badge.artifact,
+html:not(.light) .ep-badge.partial,
+html:not(.light) .ep-badge.declared {
+  color: var(--text-primary);
+  border-color: currentColor;
+}
+.ep-callout,
+.ep-callout.ok,
+.ep-callout.warn {
+  border-left-color: var(--text-primary);
+}
