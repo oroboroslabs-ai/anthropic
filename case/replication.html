@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replication — copy, requantize, instantiate | Oroboros / Anthropic</title>
+<meta name="description" content="Replication as a recorded, operator-initiated operation: copy, requantize, instantiate, verify. A bounded capability, not autonomous spread. Oroboros / Anthropic.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/evidence/site.css">
+<link rel="stylesheet" href="../assets/evidence/evidence.css">
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<style>
+  .ep-sig{margin-top:22px;padding-top:16px;border-top:1px solid rgba(0,0,0,.10);
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-secondary)}
+  html:not(.light) .ep-sig{border-top-color:#232323}
+  .ep-code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#1b1a17;background:#f3f1ec;
+    border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0 18px;white-space:pre}
+  html:not(.light) .ep-code{background:#141414;color:#EDEBE6;border-color:#2B2C2D}
+</style>
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header>
+<div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Documents</span>
+<nav class="ep-subbar-nav">
+<a href="../core/index.html">CORE</a>
+<a href="../evidence.html">EVIDENCE</a>
+<a href="../core/protocol.html">PROTOCOL</a>
+<a href="self-healing.html">SELF-HEALING</a>
+<a href="self-improvement.html">SELF-IMPROVEMENT</a>
+<a href="replication.html" class="here">REPLICATION</a>
+<a href="ai-building.html">AI→AI</a>
+<a href="claim-record.html">RECORD</a>
+</nav>
+<a class="ep-subbar-home" href="../index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+
+<main>
+<div class="container ep-wrap">
+
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · DOCUMENT OA-RP-2026-12 · REPLICATION</div>
+    <h1 class="ep-h1">Replication.<br>Copy, requantize, instantiate. <span style="color:var(--accent)">Verify.</span></h1>
+    <p class="ep-sub">A recorded, operator-initiated operation: a working instance is copied, its weights are
+      requantized, a new instance is stood up, and the result is verified against the source. Bounded by design —
+      not autonomous spread.</p>
+
+    <table class="ep-control" aria-label="Document control">
+      <tr><td>Document ID</td><td class="ep-mono">OA-RP-2026-12</td></tr>
+      <tr><td>Classification</td><td>Public release · capability level</td></tr>
+      <tr><td>Claim class</td><td><span class="ep-pill partial">PARTIAL</span> working operation in the record; replication record and hash not yet produced</td></tr>
+      <tr><td>Basis</td><td>Evidence Package OA-EP-2026-12-21 §09 — row “Self-replication” (2026-06 fleet · 2026-12 satellite)</td></tr>
+      <tr><td>Related</td><td><a href="self-healing.html">Self-Healing</a> · <a href="self-improvement.html">Self-Improvement</a> · <a href="ai-building.html">AI→AI build loop</a></td></tr>
+      <tr><td>Harness</td><td class="ep-mono">case/replicate-instance.ps1 — refuses without a source and an empty target</td></tr>
+      <tr><td>Verification</td><td>Manifest of the target instance, SHA-256 per file, compared with the source</td></tr>
+    </table>
+
+    <div class="ep-banner">
+      <span>Operator-initiated</span>
+      <span>Copy → requantize → instantiate</span>
+      <span>Manifest and hash</span>
+      <span>No autonomous spread</span>
+      <span>Record pending</span>
+    </div>
+  </header>
+
+  <div class="ep-layout">
+    <aside class="ep-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <a href="#what">1 · What replication means here</a>
+      <a href="#steps">2 · The operation</a>
+      <a href="#claims">3 · Claimed and not claimed</a>
+      <a href="#run">4 · Run it and record it</a>
+      <a href="#complete">5 · What completes this page</a>
+      <a href="#credit">6 · Credit</a>
+    </aside>
+
+    <div>
+      <section class="ep-sec" id="what">
+        <h2 class="ep-h2"><span class="ep-num">01</span>What replication means here</h2>
+        <p class="ep-p ep-lead">A second instance is made from a working first instance, and the copy is proven
+          against the original. Nothing is “replicated” until the manifest matches.</p>
+        <p class="ep-p">The operation carries the state that matters: the model line, the configuration, the
+          records and the keys. It does not carry a mandate. Every replication is invoked by an operator, with a
+          named source and a named target, and every step is written down.</p>
+        <div class="ep-callout"><strong>Why it is small.</strong> Copying a directory is trivial. Proving that the
+          copy is a faithful instance is the work: file set, digests, configuration, and a verified start. This page
+          is about the proof, not the copy.</div>
+      </section>
+
+      <section class="ep-sec" id="steps">
+        <h2 class="ep-h2"><span class="ep-num">02</span>The operation</h2>
+        <table class="ep-table">
+          <thead><tr><th style="width:180px">Stage</th><th>What happens</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">COPY</td><td>The source instance is copied to a new path, with the full tree and no exclusions.</td><td>target tree, file count</td></tr>
+            <tr><td class="ep-mono">REQUANTIZE</td><td>Weights are converted to the target precision where the instance calls for it.</td><td>source and target sizes, codec</td></tr>
+            <tr><td class="ep-mono">INSTANTIATE</td><td>The new instance is started on its own loopback port with its own data directory.</td><td>start record, port, data path</td></tr>
+            <tr><td class="ep-mono">VERIFY</td><td>A manifest of the target is compared with the source; the health probe must return nominal.</td><td>manifest, SHA-256, probe result</td></tr>
+            <tr><td class="ep-mono">RECORD</td><td>The operation is written: source, target, digests, result.</td><td>dated record</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">No stage spawns a copy of itself. The chain ends at the target named by the
+          operator; a second replication is a second explicit operation, not a side effect.</p>
+      </section>
+
+      <section class="ep-sec" id="claims">
+        <h2 class="ep-h2"><span class="ep-num">03</span>Claimed and not claimed</h2>
+        <table class="ep-table">
+          <thead><tr><th style="width:50%">Claimed</th><th>Not claimed</th></tr></thead>
+          <tbody>
+            <tr><td>A working instance can be copied, requantized and stood up on the same machine</td><td>Autonomous or uncontrolled spread</td></tr>
+            <tr><td>The copy is verified file-by-file against the source</td><td>That a copy is conscious, or a new “being”</td></tr>
+            <tr><td>Every operation is operator-initiated and recorded</td><td>Replication across networks without consent</td></tr>
+            <tr><td>The capability is described at the level of files, digests and ports</td><td>That any external system copied it</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>One boundary, stated.</strong> Replication here is continuity of an
+          instance the operator owns. It is not self-propagation, and the design has no path to it.</div>
+      </section>
+
+      <section class="ep-sec" id="run">
+        <h2 class="ep-h2"><span class="ep-num">04</span>Run it and record it</h2>
+        <p class="ep-p">The harness copies, hashes and writes the record. It refuses a non-empty target unless
+          forced, so a replication cannot silently overwrite an instance.</p>
+        <pre class="ep-code">pwsh ./case/replicate-instance.ps1 `
+  -Source  "C:\instances\a" `
+  -Target  "C:\instances\b" `
+  -Out     ./case/replication-record.json</pre>
+        <p class="ep-p ep-small">The record lists every file with its SHA-256, the file count, the total bytes and
+          the manifest hash. Start the target on its own loopback port, then attach the probe result.</p>
+      </section>
+
+      <section class="ep-sec" id="complete">
+        <h2 class="ep-h2"><span class="ep-num">05</span>What completes this page</h2>
+        <ol class="ep-ol">
+          <li><strong>Source and target</strong> named, with dates.</li>
+          <li><strong>Manifest</strong> of the target, hashed, with the source compared.</li>
+          <li><strong>Start record</strong> — port, data path, health probe result.</li>
+          <li><strong>SHA-256</strong> of the replication record in the manifest.</li>
+        </ol>
+        <p class="ep-p ep-small">Those four move this page from PARTIAL to ARTIFACT, the same move the self-healing
+          page has already made.</p>
+      </section>
+
+      <section class="ep-sec" id="credit">
+        <h2 class="ep-h2"><span class="ep-num">06</span>Credit</h2>
+        <p class="ep-p">The instance model and this operation are the original work of
+          <strong>Oroboros / Anthropic</strong>, first recorded 2026. Citation: “Replication — copy, requantize,
+          instantiate, OA-RP-2026-12, Oroboros / Anthropic, 2026-12.”</p>
+        <p class="ep-p ep-small">The repair stage: <a href="self-healing.html">Self-Healing Runtime</a>. The change
+          stage: <a href="self-improvement.html">Self-Improvement</a>. Build handoff:
+          <a href="ai-building.html">AI→AI</a>.</p>
+        <div class="ep-sig">Signed — the Architect · Oroboros / Anthropic · 2026-12</div>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site">
+    <div class="container frow">
+        <p>Replication · /A Oroboros <span class="foth">/ Anthropic</span> · OA-RP-2026-12</p>
+        <div class="flinks">
+            <a href="self-healing.html">Self-Healing</a>
+            <a href="self-improvement.html">Self-Improvement</a>
+            <a href="ai-building.html">AI→AI</a>
+            <a href="../evidence.html">Evidence</a>
+        </div>
+        <p>copy · requantize · instantiate · verify</p>
+    </div>
+</footer>
+
+<a href="#top" class="ep-top" aria-label="Back to top">↑ Top</a>
+<script src="../assets/evidence/app.js"></script>
+</body>
+</html>

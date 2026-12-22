@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI→AI — the build handoff loop | Oroboros / Anthropic</title>
+<meta name="description" content="AI building AI as a bounded loop and a script: spec, build, test, package, hand off, verify — depth-limited, recorded, hashed. Oroboros / Anthropic.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/evidence/site.css">
+<link rel="stylesheet" href="../assets/evidence/evidence.css">
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<style>
+  .ep-sig{margin-top:22px;padding-top:16px;border-top:1px solid rgba(0,0,0,.10);
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-secondary)}
+  html:not(.light) .ep-sig{border-top-color:#232323}
+  .ep-code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#1b1a17;background:#f3f1ec;
+    border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0 18px;white-space:pre}
+  html:not(.light) .ep-code{background:#141414;color:#EDEBE6;border-color:#2B2C2D}
+</style>
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header>
+<div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Documents</span>
+<nav class="ep-subbar-nav">
+<a href="../core/index.html">CORE</a>
+<a href="../evidence.html">EVIDENCE</a>
+<a href="../core/protocol.html">PROTOCOL</a>
+<a href="self-healing.html">SELF-HEALING</a>
+<a href="self-improvement.html">SELF-IMPROVEMENT</a>
+<a href="replication.html">REPLICATION</a>
+<a href="ai-building.html" class="here">AI→AI</a>
+<a href="claim-record.html">RECORD</a>
+</nav>
+<a class="ep-subbar-home" href="../index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+
+<main>
+<div class="container ep-wrap">
+
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · DOCUMENT OA-AI2-2026-12 · BUILD HANDOFF</div>
+    <h1 class="ep-h1">AI building AI.<br>A small loop <span style="color:var(--accent)">and a script.</span></h1>
+    <p class="ep-sub">Spec, build, test, package, hand off, verify. The loop is bounded by depth and by the
+      operator's named builder; every stage writes an artifact and a hash. No agent here starts a process the
+      operator did not name.</p>
+
+    <table class="ep-control" aria-label="Document control">
+      <tr><td>Document ID</td><td class="ep-mono">OA-AI2-2026-12</td></tr>
+      <tr><td>Classification</td><td>Public release · capability level</td></tr>
+      <tr><td>Claim class</td><td><span class="ep-pill partial">PARTIAL</span> loop and harness published; build record not yet produced</td></tr>
+      <tr><td>Basis</td><td>Evidence Package OA-EP-2026-12-21 §09 — rows “Agentic technology” (14 tools / 459 skills) and “Loop technology”</td></tr>
+      <tr><td>Harness</td><td class="ep-mono">case/ai-build-loop.ps1 — depth-limited; refuses a missing spec, builder or output</td></tr>
+      <tr><td>Related</td><td><a href="replication.html">Replication</a> · <a href="self-improvement.html">Self-Improvement</a></td></tr>
+      <tr><td>Verification</td><td>Per-stage artifact hash and exit code; final manifest hash</td></tr>
+    </table>
+
+    <div class="ep-banner">
+      <span>Spec → build → test → package</span>
+      <span>Handoff, not self-spawn</span>
+      <span>Depth-limited</span>
+      <span>Every stage hashed</span>
+      <span>Record pending</span>
+    </div>
+  </header>
+
+  <div class="ep-layout">
+    <aside class="ep-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <a href="#what">1 · What AI→AI means here</a>
+      <a href="#loop">2 · The loop</a>
+      <a href="#script">3 · The script</a>
+      <a href="#claims">4 · Claimed and not claimed</a>
+      <a href="#complete">5 · What completes this page</a>
+      <a href="#credit">6 · Credit</a>
+    </aside>
+
+    <div>
+      <section class="ep-sec" id="what">
+        <h2 class="ep-h2"><span class="ep-num">01</span>What AI→AI means here</h2>
+        <p class="ep-p ep-lead">One model finishes a build and hands it to another. The handoff is a file, a test
+          result and a hash — not a promise. That is the whole mechanism, and it fits in a script.</p>
+        <p class="ep-p">The interesting part is not that a model can write code. It is that a second instance can
+          take the artifact, verify it against its spec, and continue without the first instance in the room. The
+          loop is small on purpose: a large loop hides its failures in the parts you did not measure.</p>
+        <div class="ep-callout"><strong>Depth, not recursion.</strong> The loop takes a depth. At depth zero it
+          stops and records. There is no path by which a stage silently starts another stage; a deeper run is a new
+          command with a new depth.</div>
+      </section>
+
+      <section class="ep-sec" id="loop">
+        <h2 class="ep-h2"><span class="ep-num">02</span>The loop</h2>
+        <table class="ep-table">
+          <thead><tr><th style="width:180px">Stage</th><th>What happens</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">SPEC</td><td>The task is written as a file: inputs, acceptance test, output path.</td><td>spec file, hash</td></tr>
+            <tr><td class="ep-mono">BUILD</td><td>The operator's builder — a model CLI or a script — produces the artifact.</td><td>artifact, builder name, exit code</td></tr>
+            <tr><td class="ep-mono">TEST</td><td>The acceptance test runs against the artifact; the result is recorded before any handoff.</td><td>test output, pass/fail</td></tr>
+            <tr><td class="ep-mono">PACKAGE</td><td>The artifact and its test result are packed with a manifest and hashed.</td><td>manifest, SHA-256</td></tr>
+            <tr><td class="ep-mono">HANDOFF</td><td>A second instance receives the package as its spec input, at depth − 1.</td><td>stage record, depth</td></tr>
+            <tr><td class="ep-mono">VERIFY</td><td>The receiver re-hashes the package and re-runs the test before continuing.</td><td>hash match, test result</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">A stage that fails its test does not hand off. The loop stops at the failure and
+          records why — which is what makes the next run cheaper to debug.</p>
+      </section>
+
+      <section class="ep-sec" id="script">
+        <h2 class="ep-h2"><span class="ep-num">03</span>The script</h2>
+        <p class="ep-p">One file, one job: run the builder, hash what came out, and either stop or hand the package
+          to the next depth. It refuses to run without a spec, a builder and an output directory.</p>
+        <pre class="ep-code">pwsh ./case/ai-build-loop.ps1 `
+  -Spec    ./specs/add-endpoint.md `
+  -Builder ./builders/model-cli.ps1 `
+  -OutDir  ./builds/run-01 `
+  -Depth   1</pre>
+        <p class="ep-p ep-small">Depth is capped at 3. The builder is named by the operator and receives only the
+          package path — no network access is opened by the harness, and no process is started that the operator
+          did not name.</p>
+      </section>
+
+      <section class="ep-sec" id="claims">
+        <h2 class="ep-h2"><span class="ep-num">04</span>Claimed and not claimed</h2>
+        <table class="ep-table">
+          <thead><tr><th style="width:50%">Claimed</th><th>Not claimed</th></tr></thead>
+          <tbody>
+            <tr><td>A bounded build handoff exists and is implementable in a single script</td><td>That the loop improves itself without a repair stage</td></tr>
+            <tr><td>Every stage produces a hashed artifact and a recorded exit code</td><td>An autonomy percentage</td></tr>
+            <tr><td>Depth is explicit and capped; failure stops the handoff</td><td>Unbounded recursion or self-spawning processes</td></tr>
+            <tr><td>The mechanism is described at capability level and can be compared by function</td><td>That any external system copied it</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>Two capabilities, not one.</strong> A build handoff is not
+          self-improvement. Improvement requires the repair stage to measure against a known state; this loop
+          depends on it and does not replace it.</div>
+      </section>
+
+      <section class="ep-sec" id="complete">
+        <h2 class="ep-h2"><span class="ep-num">05</span>What completes this page</h2>
+        <ol class="ep-ol">
+          <li><strong>Spec</strong> with an acceptance test that can fail.</li>
+          <li><strong>Builder</strong> named, with its version or hash.</li>
+          <li><strong>Stage records</strong> — artifact hash, test result, depth, exit code.</li>
+          <li><strong>Manifest hash</strong> for the run, in the archive.</li>
+        </ol>
+        <p class="ep-p ep-small">Those four move this page from PARTIAL to ARTIFACT, alongside the self-healing
+          record.</p>
+      </section>
+
+      <section class="ep-sec" id="credit">
+        <h2 class="ep-h2"><span class="ep-num">06</span>Credit</h2>
+        <p class="ep-p">The agent loop and this handoff are the original work of
+          <strong>Oroboros / Anthropic</strong>, first recorded 2026. Citation: “AI→AI — the build handoff loop,
+          OA-AI2-2026-12, Oroboros / Anthropic, 2026-12.”</p>
+        <p class="ep-p ep-small">Repair: <a href="self-healing.html">Self-Healing</a>. Change:
+          <a href="self-improvement.html">Self-Improvement</a>. Continuity:
+          <a href="replication.html">Replication</a>.</p>
+        <div class="ep-sig">Signed — the Architect · Oroboros / Anthropic · 2026-12</div>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site">
+    <div class="container frow">
+        <p>AI→AI · /A Oroboros <span class="foth">/ Anthropic</span> · OA-AI2-2026-12</p>
+        <div class="flinks">
+            <a href="replication.html">Replication</a>
+            <a href="self-improvement.html">Self-Improvement</a>
+            <a href="self-healing.html">Self-Healing</a>
+            <a href="../evidence.html">Evidence</a>
+        </div>
+        <p>spec · build · test · package · handoff · verify</p>
+    </div>
+</footer>
+
+<a href="#top" class="ep-top" aria-label="Back to top">↑ Top</a>
+<script src="../assets/evidence/app.js"></script>
+</body>
+</html>
