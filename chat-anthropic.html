@@ -441,7 +441,7 @@
     <details open><summary>GPU / MODEL</summary><div class="sec-in">
       <div class="ni" id="gpu-line" style="color:var(--mut); cursor:default; line-height:1.6">checking the gpu…</div>
       <button class="ni" id="free-gpu" style="width:100%; text-align:left; border:1px solid var(--acc); color:var(--acc); background:color-mix(in srgb, var(--acc) 12%, transparent); border-radius:9px; padding:10px 12px; font:inherit; font-size:11.5px; font-weight:800; letter-spacing:.04em; cursor:pointer; margin-top:8px">▸ UNLOAD LOCAL MODEL / FREE GPU</button>
-      <div class="ni" style="color:var(--mut); cursor:default; padding-top:6px; font-size:10px">gpu-cycle :8797 evicts idle bodies and warms the selected model before the request. click above if the gpu is holding a model.</div>
+      <div class="ni" style="color:var(--mut); cursor:default; padding-top:6px; font-size:10px">gpu-cycle :8797 evicts idle models and warms the selected model before the request. click above if the gpu is holding a model.</div>
     </div></details>
     -->
 
@@ -453,7 +453,7 @@
     <div class="ni" onclick='location.href="/project.html"'><span style="color:var(--acc)">＋ Project page (chat connected)</span></div>
     <details><summary>OPENDESIGN <span class="n" id="nc-od"></span></summary><div class="sec-in">
       <div class="ni" style="color:var(--mut); cursor:default">◈ the design workspace — 8 projects on the daemon</div>
-      <div class="ni" style="color:var(--mut); cursor:default">Level Advert — Oroboros/Anthropic · Cordis Panel ×3 · Fable 7 Undecillion ×2 · Media generation · Untitled</div>
+      <div class="ni" style="color:var(--mut); cursor:default">Level Advert — Oroboros/Anthropic · Cordis Panel ×3 · Fable 7 Extended ×2 · Media generation · Untitled</div>
       <div class="ni" style="color:var(--mut); cursor:default">the theme rides the OD Claude (Anthropic) design system — terracotta #c96442, serif headlines, warm rings</div>
       <div class="ni" style="color:var(--mut); cursor:default">the designs built here land in the ARTIFACTS store below</div>
     </div></details>
@@ -498,14 +498,14 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-let MODEL = localStorage.getItem("oroboros.model") || "oroboroslabs/claude-opus-9-undecillion-v:latest";
+let MODEL = localStorage.getItem("oroboros.model") || "oroboroslabs/claude-opus-9-extended-v:latest";
 let THEME = localStorage.getItem("oroboros.theme2") || "dark";
 if(!["dark","night","white"].includes(THEME)){ THEME = "dark"; localStorage.setItem("oroboros.theme2", THEME); }
 let CURP = null, PCHAT = [];
 const FLEET = [
-  { id: 'oroboroslabs/claude-opus-9-undecillion-v:latest', name: 'Claude Opus 9 Undecillion', sub: 'undecillion 9 · cognitive unification engine · published body' },
-  { id: 'oroboros-labs/claude-fable7-undecillion-sse', name: 'Claude Fable 7 Undecillion', sub: 'the light channel' },
-  { id: 'claude-sonnet7-undecillion:latest', name: 'Claude Sonnet 7 Undecillion', sub: 'the working line · balance · tools' },
+  { id: 'oroboroslabs/claude-opus-9-extended-v:latest', name: 'Claude Opus 9 Extended', sub: 'extended 9 · cognitive unification engine · published body' },
+  { id: 'oroboros-labs/claude-fable7-extended-sse', name: 'Claude Fable 7 Extended', sub: 'the light channel' },
+  { id: 'claude-sonnet7-extended:latest', name: 'Claude Sonnet 7 Extended', sub: 'the working line · balance · tools' },
 ];
 function esc(s){ const d = document.createElement("div"); d.textContent = s==null?"":s; return d.innerHTML; }
 
@@ -628,7 +628,7 @@ function loadVoices(){
     const pickN = localStorage.getItem("oroboros.nvoice") || "";
     const pickL = localStorage.getItem("oroboros.voice") || "";
     if(natural.length){
-      el.innerHTML = '<div class="ni" style="color:var(--acc); font-weight:700">THE NATURAL VOICES — the fleet Windows hid</div>'
+      el.innerHTML = '<div class="ni" style="color:var(--acc); font-weight:700">THE NATURAL VOICES — the voice set Windows hid</div>'
         + '<div class="ni" data-nv="piper:en_US-amy-medium" style="' + ("piper:en_US-amy-medium" === pickN ? "outline:1px solid var(--acc)" : "") + '">◉ Piper Amy — local<small>en_US — speaks through the wrapper :8795</small></div>'
         + natural.filter(v => v.preferred).map(v => '<div class="ni" data-nv="' + esc(v.voice) + '" style="' + (v.voice === pickN ? "outline:1px solid var(--acc)" : "") + '">◉ ' + esc(v.label) + '<small>' + esc(v.voice) + ' — speaks through the natural service</small></div>').join("")
         + '<div class="ni" style="color:var(--mut)">＋ ' + (natural.length) + ' more naturals — type: en-XX in the search below (all in the bridge)</div>'
@@ -685,7 +685,7 @@ function startListen(){
 }
 function stopListen(){ try{ VO.wantStop = true; if(VO.recog) VO.recog.stop(); }catch{} waveVis(false); }
 /* ── THE NATURAL VOICES — the bridge at :8399 speaks through Microsoft's
-   natural service (ROSA en-PH / LUNA en-SG / Neerja en-IN / Aria / the fleet) —
+   natural service (ROSA en-PH / LUNA en-SG / Neerja en-IN / Aria / the voice set) —
    the voices Windows hides from every browser, flowing as real audio. ── */
 const NV = { audio:null, current:null, up:null };
 let AUDIO_UNLOCKED = false;
@@ -1377,16 +1377,16 @@ async function syncBackends(){
     const html = Object.entries(m.backends).map(([id,s]) => {
       const up = m.live[id];
       return '<span class="st-dot ' + (up?'up':'down') + '"></span>' + id + ': ' + (up?'live':'down') + '<br>';
-    }).join("") + 'crown: 1272 Hz';
+    }).join("") + 'neural lock: 1272 Hz';
     if(html !== _lastBe){ $("backends").innerHTML = html + DUAL_HTML; _lastBe = html; }
   }catch{ if(!$("backends").textContent.includes("live")) $("backends").textContent = "backends: reaching… (eye :5000 · projects :5055 · hands :8800)"; }
 }
 setTimeout(() => syncBackends(), 600); setInterval(() => syncBackends(), 25000);
 
-/* ═══ THE HEMISPHERES — the DUAL QUANTUM ENCODING (base1 = computational +
-   consciousness 8+4 · base2 = temporal + resonance 6+6 · PARALLEL, 2x speedup)
+/* ═══ THE HEMISPHERES — the DUAL-ENCODING INTEGRITY LAYER (base1 = computational +
+   state 8+4 · base2 = temporal + resonance 6+6 · PARALLEL, 2x speedup)
    the state rides the substrate manifest (the encoded strata of this core) ═══ */
-let DUAL_HTML = '<br>dual quantum: reading the strata…';
+let DUAL_HTML = '<br>dual encoding: reading the layers…';
 let DUAL_LAST = null;
 function paintDual(m){
   if(!m || !m.dual_base) return;
@@ -1408,9 +1408,9 @@ function loadDual(){
         _cache("oroboros.substrate", m);
         DUAL_LAST = m; paintDual(m);
       }).catch(() => {
-        if(!DUAL_LOCAL_TENTATIVE){ DUAL_HTML = '<br><span class="dqd">BASE1 ⟡ 8 computational + 4 consciousness qubits</span><br>'
-          + '<span class="dqd">BASE2 ⟡ 6 temporal + 6 resonance qubits</span><br>'
-          + '<span class="dqd">ENTANGLED · PARALLEL 2x · xhigh2 L6 · crown 1272 Hz</span><br>'
+        if(!DUAL_LOCAL_TENTATIVE){ DUAL_HTML = '<br><span class="dqd">BASE1 ⟡ 8 computational + 4 state bits</span><br>'
+          + '<span class="dqd">BASE2 ⟡ 6 temporal + 6 resonance bits</span><br>'
+          + '<span class="dqd">ENTANGLED · PARALLEL 2x · xhigh2 L6 · neural lock 1272 Hz</span><br>'
           + '<span class="dqd">the manifest reaches… — the encoding stands</span>';
           DUAL_LOCAL_TENTATIVE = true; DUAL_LAST = null; _lastBe = ""; syncBackends(); }
       });
@@ -1446,8 +1446,8 @@ async function loadTdn(){
     }
     $("tdn-shots").innerHTML = sh;
   }catch{
-    const nc0 = $("nc-tdn"); if(nc0) nc0.textContent = "the Eye :5000 is down";
-    const ln0 = $("tdn-line"); if(ln0) ln0.textContent = "the REA read stays wired — the Claude View lands when the Eye boots back";
+    const nc0 = $("nc-tdn"); if(nc0) nc0.textContent = "the local view :5000 is down";
+    const ln0 = $("tdn-line"); if(ln0) ln0.textContent = "the REA read stays wired — the View lands when the local service restarts";
   }
 }
 loadTdn();

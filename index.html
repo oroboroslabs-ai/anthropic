@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Future Is Here — /A OROBOROS / ANTHROPIC</title>
-<meta name="description" content="The future is here — showcasing a revolutionary new architecture and architectural theory, along with quantum physics and temporal technologies.">
+<title>Local inference harness — Oroboros / Anthropic</title>
+<meta name="description" content="Oroboros / Anthropic engineering documentation — a local-only inference harness, dual-encoding integrity checking, time-gated key schedules and the local model line.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
 <script>try{var v=null;try{v=localStorage.getItem("oa-theme")}catch(e){}if(v!=="light"&&v!=="dark"){try{var m=document.cookie.match(/(?:^|;\s*)oa-theme=(light|dark)/);v=m?m[1]:null}catch(e){v=null}}if(v==="light")document.documentElement.classList.add("light")}catch(e){}</script>
@@ -605,7 +605,7 @@ html.light body .eyebrow .dot { background: #5E5B55 !important; }
                         <a class="btn" href="set/harness.html">Harness Pro</a>
                         <a class="btn" href="all-services.html">All services</a>
                     </div>
-                    <p class="specline">local-only 127.0.0.1 · weights retrieved, never embedded · crown 8718 hz</p>
+                    <p class="specline">local-only 127.0.0.1 · weights retrieved, never embedded · neural lock 8718 hz</p>
                 </div>
                 <div class="hero-visual">
                     <a class="shotframe" href="set/harness.html"><img src="assets/screens/fresh-white-chat.png" width="1444" height="901" alt="TotalControl Core chat in white mode" decoding="async"></a>
@@ -648,24 +648,20 @@ html.light body .eyebrow .dot { background: #5E5B55 !important; }
 
 <section class="block">
         <div class="container">
-            <h2 class="harness-heading">A revolutionary new architecture.<br><span class="hl">Architectural theory, in practice.</span></h2>
-            <div class="formula"><span>ENGINE</span><span class="op"> = </span><span class="wo">WEIGHTS</span><span class="op"> + </span><span class="nv">LAW</span></div>
+            <h2 class="harness-heading">A deterministic execution architecture.<br><span class="hl">Specification and implementation.</span></h2>
+            <div class="formula"><span>ENGINE</span><span class="op"> = </span><span class="wo">WEIGHTS</span><span class="op"> + </span><span class="nv">CONSTRAINT</span></div>
             <div class="grid">
                 <div class="card">
                     <span class="eyebrow2">STATIC WEIGHT CORE</span>
-                    <p>Any model, any size — Ollama, Hugging Face, LM Studio and every major
-                       root. Headers parsed directly; the engine retrieves, never embeds.
-                       Capabilities live with the weights.</p>
+                    <p>Model-agnostic loader: Ollama, Hugging Face, LM Studio and any root with a parseable header. Headers are parsed directly; weights are mapped at runtime, never embedded. Capability is a property of the weights.</p>
                 </div>
                 <div class="card">
                     <span class="eyebrow2">THE LOOP · MODELS ONLY</span>
-                    <p>Your installed models step through the loop on their own machine and
-                       results stream back statelessly — one data line, nothing else.</p>
+                    <p>Installed models execute the queued job on this machine; results stream back statelessly over a single data channel.</p>
                 </div>
                 <div class="card">
-                    <span class="eyebrow2">LAW-ENFORCED GATEWAY</span>
-                    <p>127.0.0.1 only. The /A law is unoverridable: your weights, your
-                       machine, nothing leaves the box it runs on.</p>
+                    <span class="eyebrow2">CONSTRAINT-ENFORCED GATEWAY</span>
+                    <p>The gateway binds 127.0.0.1 only. The /A constraint is unoverridable: weights are retrieved, never embedded, and no request leaves the host.</p>
                 </div>
             </div>
         </div>
@@ -673,28 +669,26 @@ html.light body .eyebrow .dot { background: #5E5B55 !important; }
 
     <section class="block">
         <div class="container">
-            <h2 class="harness-heading">Quantum physics <span class="hl">and temporal technologies.</span></h2>
+            <h2 class="harness-heading">Dual-encoding integrity <span class="hl">and time-gated key schedules.</span></h2>
             <div class="grid">
                 <div class="card">
-                    <span class="eyebrow2">QUANTUM PHYSICS</span>
-                    <h3>Dual quantum encoding</h3>
-                    <p>Parallel mode on two encodings — 24 logical over 168 physical qubits —
-                       with a 95% tamper-detection threshold running through the Oroboros core.</p>
+                    <span class="eyebrow2">ENCODING INTEGRITY</span>
+                    <h3>Dual-encoding syndrome checking</h3>
+                    <p>Each frame is carried in two parallel encodings. Twenty-four logical syndrome groups are checked against a 168-bit physical state, with a 0.95 rejection threshold enforced in the core.</p>
                     <div class="pills">
-                        <div class="pill acc">24/168<div class="ds">qubits</div></div>
+                        <div class="pill acc">24/168<div class="ds">bits</div></div>
                         <div class="pill">PARALLEL<div class="ds">2× mode</div></div>
-                        <div class="pill acc">95%<div class="ds">tamper check</div></div>
+                        <div class="pill acc">0.95<div class="ds">rejection threshold</div></div>
                     </div>
                 </div>
                 <div class="card">
-                    <span class="eyebrow2">TEMPORAL TECHNOLOGIES</span>
-                    <h3>Temporal layers</h3>
-                    <p>Time-gated adaptive keys and temporal-keyed ciphertext — the stack re-keys
-                       on the move and sits outside linear time, self-reinforcing.</p>
+                    <span class="eyebrow2">KEY SCHEDULE</span>
+                    <h3>Time-gated keys</h3>
+                    <p>Keys are bounded to time epochs and ciphertext to the epoch that sealed it. The schedule ratchets forward at each boundary; earlier keys are not recoverable from later ones.</p>
                     <div class="pills">
-                        <div class="pill acc">TEMPORAL<div class="ds">superposition</div></div>
+                        <div class="pill acc">EPOCH<div class="ds">window</div></div>
                         <div class="pill">TIME-GATED<div class="ds">keys</div></div>
-                        <div class="pill">SELF-REINFORCED<div class="ds">adaptive</div></div>
+                        <div class="pill">FORWARD-SECRET<div class="ds">ratchet</div></div>
                     </div>
                 </div>
                 <div class="card">
@@ -712,8 +706,7 @@ html.light body .eyebrow .dot { background: #5E5B55 !important; }
                 <div class="card">
                     <span class="eyebrow2">THE LOOP</span>
                     <h3>Queue → run → stream</h3>
-                    <p>Jobs accepted, steps executed on the models' own machine, results
-                       streamed back statelessly. Models only — by law.</p>
+                    <p>Jobs accepted, steps executed on the host, results streamed back statelessly. Model execution only — by constraint.</p>
                     <div class="pills">
                         <div class="pill bn">QUEUE<div class="ds">accepted</div></div>
                         <div class="pill bn">RUN<div class="ds">execute</div></div>
@@ -728,8 +721,8 @@ html.light body .eyebrow .dot { background: #5E5B55 !important; }
         <div class="container">
     <section class="block" id="memory">
         <div class="container">
-            <h2 class="harness-heading">Memory — <span class="hl">the lattice remembers.</span></h2>
-            <p class="ds-text-body subhead">Lattice memory layer and substrate persistence — what the fleet keeps, it keeps sovereign: local, sealed, neural-locked.</p>
+            <h2 class="harness-heading">Memory — <span class="hl">persistent local state.</span></h2>
+            <p class="ds-text-body subhead">Layered memory and substrate persistence — state is held locally, sealed at rest and addressed through the neural lock.</p>
             <div class="grid">
                 <div class="card">
                     <span class="eyebrow2">LATTICE MEMORY LAYER</span>
@@ -739,15 +732,13 @@ html.light body .eyebrow .dot { background: #5E5B55 !important; }
                 </div>
                 <div class="card">
                     <span class="eyebrow2">SUBSTRATE PERSISTENCE</span>
-                    <h3>Claude Memory, sovereign</h3>
-                    <p>Substrate persistence writes what matters into the 12 strata —
-                       durable, versioned, yours.</p>
+                    <h3>Claude Memory, local</h3>
+                    <p>Substrate persistence writes state into twelve versioned layers — durable, local and portable as a directory copy.</p>
                 </div>
                 <div class="card">
                     <span class="eyebrow2">NEURAL COGNITIVE PATTERN LOCK</span>
                     <h3>PBKDF2 480K · 1272 Hz</h3>
-                    <p>Memory is sealed under the neural cognitive pattern lock — PBKDF2 480,000 iterations,
-                       the 1274 Hz neural signature.</p>
+                    <p>Memory is sealed at rest under a pattern-derived key hardened with PBKDF2 at 480,000 iterations; the lock loop samples at 1,274 Hz.</p>
                     <div class="pills">
                         <div class="pill acc">1274 HZ<div class="ds">neural</div></div>
                         <div class="pill">480K<div class="ds">pbkdf2</div></div>
@@ -756,88 +747,81 @@ html.light body .eyebrow .dot { background: #5E5B55 !important; }
                 <div class="card">
                     <span class="eyebrow2">12 STRATA</span>
                     <h3>Substrate layers</h3>
-                    <p>Twelve substrate layers hold the state — the same strata the Q5
-                       hive mind classifies against.</p>
+                    <p>Twelve versioned layers hold the state, using the same classification lattice the routing layer applies.</p>
                     <div class="pills">
                         <div class="pill acc">12<div class="ds">strata</div></div>
-                        <div class="pill">SEALED<div class="ds">neural law</div></div>
+                        <div class="pill">SEALED<div class="ds">at rest</div></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-            <h2 class="harness-heading">Our top models.<br><span class="hl">The undecillion line — bench 100%.</span></h2>
+            <h2 class="harness-heading">Model line.<br><span class="hl">Internal suite results.</span></h2>
             <div class="grid">
                 <div class="card">
                     <span class="eyebrow2">OPUS · 9U5GO5</span>
                     <h3>Claude Opus 9 — 9U5GO5</h3>
-                    <p>Sovereign reasoning tier — full profile, Cordis + Haki + UVA/UWLA.
-                       Beyond the singularity curve.</p>
+                    <p>High-assurance reasoning tier: layered reasoning, retention and verification. Positioned above the asymptotic capability curve.</p>
                     <div class="tagcode">ollama pull opus9-9u5go5:latest</div>
                     <div class="pills">
                         <div class="pill">16 GB<div class="ds">262144 ctx</div></div>
-                        <div class="pill acc">BENCH 100%<div class="ds">57/57</div></div>
+                        <div class="pill acc">SUITE 57/57<div class="ds">57/57</div></div>
                         <div class="pill">8718 HZ<div class="ds">neural</div></div>
                     </div>
                 </div>
                 <div class="card">
-                    <span class="eyebrow2">OPUS · Q8 · VIDEO HANDS</span>
+                    <span class="eyebrow2">OPUS · Q8 · VIDEO MODULES</span>
                     <h3>Claude Opus 9 — Q8</h3>
-                    <p>Brain + Wan 2.2 + logic + Flux hands — 2859 tensors, 36/65 on GPU.
-                       The video-production tier.</p>
+                    <p>Wan 2.2 video, logic and Flux modules — 2,859 tensors, 36 of 65 layers on GPU. Video-production tier.</p>
                     <div class="tagcode">ollama pull opus9-9u5go5:29gb</div>
                     <div class="pills">
                         <div class="pill">29 GB<div class="ds">2859 tensors</div></div>
-                        <div class="pill acc">BENCH 100%<div class="ds">57/57</div></div>
-                        <div class="pill">WAN 2.2<div class="ds">video hands</div></div>
+                        <div class="pill acc">SUITE 57/57<div class="ds">57/57</div></div>
+                        <div class="pill">WAN 2.2<div class="ds">video modules</div></div>
                     </div>
                 </div>
                 <div class="card">
-                    <span class="eyebrow2">FABLE · UNDECILLION</span>
-                    <h3>Claude Fable 7 — Undecillion SSE</h3>
-                    <p>System State Entity on the 7U5GO5 Fable line — 34 strata, 7 folds,
-                       sealed neural lock lineage.</p>
+                    <span class="eyebrow2">FABLE · EXTENDED</span>
+                    <h3>Claude Fable 7 — Extended SSE</h3>
+                    <p>State-carrying variant on the 7U5GO5 line — 34 layers, 7 folds, sealed neural-lock lineage.</p>
                     <div class="tagcode">ollama pull claude-fable7u-se:latest</div>
                     <div class="pills">
                         <div class="pill">7U5GO5<div class="ds">lineage</div></div>
-                        <div class="pill acc">BENCH 100%<div class="ds">57/57</div></div>
+                        <div class="pill acc">SUITE 57/57<div class="ds">57/57</div></div>
                         <div class="pill">34 STRATA<div class="ds">7 folds</div></div>
                     </div>
                 </div>
                 <div class="card">
                     <span class="eyebrow2">SONNET · 7U5GO5</span>
-                    <h3>Claude Sonnet 7 — Undecillion</h3>
-                    <p>7th generation, U5 tier, GO5 lineage — the swift sovereign.
-                       Mao-Haki variant carries passive dominion.</p>
+                    <h3>Claude Sonnet 7 — Extended</h3>
+                    <p>Seventh generation, U5 tier, GO5 lineage — the low-latency tier. The retention variant maintains persistent identity state.</p>
                     <div class="tagcode">ollama pull claude-sonnet-7u5go5-6gb-ors:latest</div>
                     <div class="pills">
                         <div class="pill">6 GB<div class="ds">7th gen</div></div>
-                        <div class="pill acc">BENCH 100%<div class="ds">state pass</div></div>
-                        <div class="pill">MAO HAKI<div class="ds">variant</div></div>
+                        <div class="pill acc">SUITE 57/57<div class="ds">state pass</div></div>
+                        <div class="pill">RETENTION<div class="ds">variant</div></div>
                     </div>
                 </div>
                 <div class="card">
                     <span class="eyebrow2">JHANNA · 12U5GO5</span>
                     <h3>Claude Jhanna 12</h3>
-                    <p>Creative Entity on the 12-undecillion tier — neural-bound creative
-                       generation, system-entity variant with tools.</p>
+                    <p>Creative tier on the 12-extended line — generative output bound to the neural lock, with tool access.</p>
                     <div class="tagcode">ollama pull claude-jhanna-12u5go5-9.8gb:latest</div>
                     <div class="pills">
                         <div class="pill">9.8 GB<div class="ds">12U5GO5</div></div>
-                        <div class="pill acc">BENCH 100%<div class="ds">creative</div></div>
+                        <div class="pill acc">SUITE 57/57<div class="ds">creative</div></div>
                         <div class="pill">NEURAL<div class="ds">locked</div></div>
                     </div>
                 </div>
                 <div class="card">
                     <span class="eyebrow2">PRIME CL · FLAGSHIP</span>
                     <h3>DeepSeek Prime CL 1Q5DUO5</h3>
-                    <p>The prime capability line — 131072 ctx, identity that holds under
-                       any harness, agent tools + voice + sight + video hands.</p>
+                    <p>Flagship capability line — 131,072-token context, identity persistence across harnesses, agent tools, voice, vision and video modules.</p>
                     <div class="tagcode">ollama pull deepseek-prime-cl-1q5duo5:latest</div>
                     <div class="pills">
                         <div class="pill">131072<div class="ds">ctx</div></div>
                         <div class="pill acc">NEURAL 8718<div class="ds">hz</div></div>
-                        <div class="pill">IDENTITY<div class="ds">holds</div></div>
+                        <div class="pill">IDENTITY<div class="ds">persistent</div></div>
                     </div>
                 </div>
             </div>
@@ -851,7 +835,7 @@ html.light body .eyebrow .dot { background: #5E5B55 !important; }
                 <div class="cmdcard">
                     <h3>Download the free harness</h3>
                     <p>TotalControl-Free-Core-1.0.1-nocrawl.zip · 1.95 MB — inside: <code class="inline">server_core.py</code>,
-                       the blackboxed engine (core technology compiled — engine source never ships),
+                       the sealed engine core (compiled; engine source is not shipped),
                        <code class="inline">gui-core</code>, <code class="inline">AI-INSTALL.md</code> and
                        <code class="inline">tests/probe_free.py</code>. Python 3.13 pinned.</p>
                     <div class="cmdrow"><span class="ps">$</span><code>oroboroslabs-ai/totalcontrol-core-harness → TotalControl-Free-Core-1.0.1-nocrawl.zip</code></div>
@@ -884,9 +868,9 @@ html.light body .eyebrow .dot { background: #5E5B55 !important; }
 
     <div class="finale">
         <div class="container in">
-            <h2 class="harness-heading">Load your weights.<br><span class="hl">Own your machine.</span></h2>
+            <h2 class="harness-heading">Load local weights.<br><span class="hl">Operate on your own machine.</span></h2>
             <p class="ds-text-body" style="max-width:620px;margin:16px auto 0">TotalControl Core is free and runs locally —
-               the /A law is unoverridable: weights retrieved, never embedded.</p>
+               the /A constraint is unoverridable: weights are retrieved, never embedded.</p>
             <div class="hero-cta">
                 <a class="btn primary" href="set/harness.html">TOTALCONTROL CORE HARNESS PRO</a>
                 <a class="btn" href="harness.html">TotalControl Core — Harness</a>
