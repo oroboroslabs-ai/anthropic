@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TacOps — Technical Operations | Decentralized Communications Dashboard</title>
-<meta name="description" content="TacOps — Technical Operations for decentralized communications. A local-first charcoal Reddit-style dashboard with encrypted groups, local posting, and native TikTok/YouTube/Drive playback. Open source.">
+<meta name="description" content="TacOps — Technical Operations for decentralized communications. A local-first dashboard with encrypted groups, local posting and native TikTok/YouTube/Drive playback. Self-hosted, no accounts, no telemetry.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
 <script>try{var v=null;try{v=localStorage.getItem("oa-theme")}catch(e){}if(v!=="light"&&v!=="dark"){try{var m=document.cookie.match(/(?:^|;\s*)oa-theme=(light|dark)/);v=m?m[1]:null}catch(e){v=null}}if(v==="light")document.documentElement.classList.add("light")}catch(e){}</script>
@@ -637,18 +637,18 @@ html.light .tp-page .hero h1.harness-heading,body.light .tp-page .hero h1.harnes
     <div class="hero tp-hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow tp-kicker">TACOPS · TECHNICAL OPERATIONS · OPEN SOURCE</span>
+          <span class="eyebrow tp-kicker">TACOPS · TECHNICAL OPERATIONS · LOCAL-FIRST</span>
           <h1 class="harness-heading">TacOps</h1>
           <p class="ds-text-body hero-lede tp-lede">Technical Operations for decentralized communications. A charcoal Reddit-style dashboard for groups that own their posts, their keys, and their feed.</p>
           <div class="hero-cta">
-            <a class="btn primary" href="https://github.com/oroboroslabs-ai/tacops">GitHub source</a>
-            <a class="btn" href="#manual">Read the manual</a>
-            <a class="btn" href="https://github.com/oroboroslabs-ai/tacops/releases">Releases</a>
+            <a class="btn primary" href="#manual">Read the manual</a>
+            <a class="btn" href="all-services.html">All services</a>
+            <a class="btn" href="core/">Core reference</a>
           </div>
-          <p class="tp-meta"><span>technical operations</span><span>encrypted groups</span><span>local posting</span><span>AGPL-3.0-only</span><span>Windows · Linux · Docker</span><span>created by the Architect</span></p>
+          <p class="tp-meta"><span>technical operations</span><span>encrypted groups</span><span>local posting</span><span>proprietary</span><span>Windows · Linux · Docker</span><span>created by the Architect</span></p>
         </div>
         <div class="hero-visual">
-          <a class="shotframe" href="https://github.com/oroboroslabs-ai/tacops"><img src="assets/tacops/dashboard-reddit.png" width="1600" height="1000" alt="TacOps charcoal Reddit-style dashboard" decoding="async"></a>
+          <a class="shotframe" href="#manual"><img src="assets/tacops/dashboard-reddit.png" width="1600" height="1000" alt="TacOps charcoal Reddit-style dashboard" decoding="async"></a>
         </div>
       <div id="verify" style="max-width:760px;margin:20px 0 0;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--text-muted);text-align:left;word-break:break-all">
 <b style="color:var(--text-secondary)">VERIFIED BUILD · SHA-256</b><br>
@@ -703,7 +703,7 @@ python server.py</div></div>
       <div class="tp-step"><b>4 · Post locally</b><p>Local · encrypted is the default. The post is sealed with the group key and keeps the Reddit card look. Choose platform chips to mark it for a service.</p></div>
       <div class="tp-step"><b>5 · Share the group</b><p><b>Group access / key</b> shows the group ID, join link, policy, and vault fingerprint. Keys are handled by the app; the sheet is there for edge cases.</p></div>
       <div class="tp-step"><b>6 · Native is optional</b><p>Switch to Native to open X, Facebook, Reddit, or LinkedIn’s own composer. TacOps never posts to a page for you.</p></div>
-      <div class="tp-step"><b>7 · P2P (beta)</b><p>Open <code>/p2p</code>, create a room, share the code. The guest joins; both derive their own four-layer session key. Add TURN if strict NATs block ICE. Manual: <a href="https://github.com/oroboroslabs-ai/tacops/blob/master/P2P-MANUAL.md">P2P Key2Key Manual</a>.</p></div>
+      <div class="tp-step"><b>7 · P2P (beta)</b><p>Open <code>/p2p</code>, create a room, share the code. The guest joins; both derive their own four-layer session key. Add TURN if strict NATs block ICE. Manual: <a href="operations.html">P2P Key2Key Manual</a>.</p></div>
       <div class="tp-step"><b>8 · Video</b><p>TikTok, YouTube, and Google Drive play inline from their providers. Unknown links stay links. Shorts filters TikTok and YouTube Shorts.</p></div>
       <div class="tp-step"><b>9 · Rotate and back up</b><p>Rotate the group key manually or on leave. The data folder is the backup. Windows: <code>packaging/windows/build.ps1</code>. Linux: <code>packaging/linux/build.sh</code>. Docker: <code>docker compose up --build</code>.</p></div>
     </div>
@@ -714,16 +714,16 @@ python server.py</div></div>
 <section class="tp-section" id="open">
   <div class="container">
     <div class="tp-open">
-      <span class="eyebrow">OPEN SOURCE · WITH A SPINE</span>
-      <h2>Enhance it. Keep it true to form. Credit the creator.</h2>
-      <p>TacOps is released under AGPL-3.0-only. Contributions are welcome: new connectors, accessibility, tests, packaging, documentation, and hardening. The canonical app stays local-first, group-owned, and honest about what it does.</p>
+      <span class="eyebrow">SOURCE · BY AGREEMENT</span>
+      <h2>Run it. Keep it local. Credit the creator.</h2>
+      <p>TacOps and TotalControl are proprietary products of Oroboros / Anthropic; all rights reserved. They are not licensed for reuse. The communications protocol they implement is published separately under <a href="core/LICENSE-OAL-1.0.md">OAL-1.0</a>: private and noncommercial implementation is free; commercial use is by written agreement. Contributions are accepted by written agreement only.</p>
       <ul>
         <li>Keep the local-first guarantee: no telemetry, no silent posting, no credential collection.</li>
         <li>Keep the group and vault model; proposals that weaken it need maintainer review.</li>
-        <li>Credit the Architect / creator of TacOps in derivative distributions and major forks.</li>
-        <li>A contributor licence agreement and maintainer review keep the canonical project coherent; the name and marks remain reserved.</li>
+        <li>Credit the Architect / creator of TacOps in any permitted deployment.</li>
+        <li>The name and marks remain reserved; there is no public source license and no fork right.</li>
       </ul>
-      <div class="tp-actions"><a class="btn primary" href="https://github.com/oroboroslabs-ai/tacops/blob/master/CONTRIBUTING.md">Contribute</a><a class="btn" href="https://github.com/oroboroslabs-ai/tacops/blob/master/GOVERNANCE.md">Governance</a><a class="btn" href="https://github.com/oroboroslabs-ai/tacops/blob/master/CLA.md">CLA</a></div>
+      <div class="tp-actions"><a class="btn primary" href="#manual">Read the manual</a><a class="btn" href="all-services.html">Services</a><a class="btn" href="core/">Core reference</a></div>
     </div>
   </div>
 </section>
@@ -732,8 +732,8 @@ python server.py</div></div>
   <div class="container">
     <span class="eyebrow">GET TACOPS</span>
     <h2>Run it locally. Build the binary.</h2>
-    <p class="tp-intro">The source and docs are public. The Windows portable build and Linux tarball are produced by the release workflow; signed binaries require a code-signing certificate and VirusTotal review before they are offered as trusted.</p>
-    <div class="tp-actions"><a class="btn primary" href="https://github.com/oroboroslabs-ai/tacops">Source</a><a class="btn" href="https://github.com/oroboroslabs-ai/tacops/releases">Releases</a><a class="btn" href="https://github.com/oroboroslabs-ai/tacops#windows-portable-build">Build</a></div>
+    <p class="tp-intro">Documentation and verified digests are published; source is proprietary. Signed binaries require a code-signing certificate and VirusTotal review before they are offered as trusted.</p>
+    <div class="tp-actions"><a class="btn primary" href="#manual">Manual</a><a class="btn" href="#verify">Verified build</a><a class="btn" href="core/">Core reference</a></div>
     <div class="tp-note">TacOps is local-only by design. There is no public hosted tenant. Do not expose the current server beyond 127.0.0.1 without TLS, authentication, and moderation.</div>
   </div>
 </section>
@@ -742,7 +742,7 @@ python server.py</div></div>
 
 <footer class="site">
     <div class="container frow">
-        <p>TacOps · technical operations · decentralized communications · AGPL-3.0-only</p>
+        <p>TacOps · technical operations · decentralized communications · proprietary · local-first</p>
         <div class="flinks">
             <a href="index.html">Harness</a>
             <a href="harness.html">Download</a> <a href="jhanna.html">JHANNA</a> <a href="shop.html">SHOP</a>
