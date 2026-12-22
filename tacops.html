@@ -665,6 +665,7 @@ html.light .tp-page .hero h1.harness-heading,body.light .tp-page .hero h1.harnes
       <div class="tp-card"><h3>Charcoal Reddit feel</h3><p>Communities rail, vote rails, Hot / New / Top, post cards, and a Shorts filter. The same app switches to the original Glass skin.</p><div class="tp-small">reddit / glass</div></div>
       <div class="tp-card"><h3>Encrypted groups</h3><p>Group keys are generated automatically, wrapped to members with X25519, and used to seal local posts with AES-256-GCM.</p><div class="tp-small">X25519 · HKDF ×4 · AES-256-GCM</div></div>
       <div class="tp-card"><h3>Local by default</h3><p>No telemetry, no hosted tenant, no silent posting. The server binds to 127.0.0.1; the EXE starts it and opens the dashboard.</p><div class="tp-small">local-first · no accounts</div></div>
+      <div class="tp-card"><h3>P2P, key to key</h3><p>Room-code WebRTC chat derives its own quad-layer HKDF session key from ECDH. Signaling passes through the local server; messages do not.</p><div class="tp-small">ECDH · HKDF ×4 · AES-256-GCM</div></div>
     </div>
   </div>
 </section>
@@ -686,7 +687,7 @@ html.light .tp-page .hero h1.harness-heading,body.light .tp-page .hero h1.harnes
   <div class="container">
     <span class="eyebrow">MANUAL</span>
     <h2>From zero to a working group.</h2>
-    <p class="tp-intro">The short version is below; the full manual lives in the repository README and TACOPS.md.</p>
+    <p class="tp-intro">The short version is below; the full manual lives in <code>MANUAL.md</code> in the repository.</p>
     <div class="tp-manual">
       <div class="tp-step"><b>1 · Run it</b><p>From source: <code>python -m pip install -r requirements.txt</code>, then <code>python server.py</code>. Open <code>http://127.0.0.1:8898/tacops</code>.</p><div class="tp-code">python -m pip install -r requirements.txt
 python server.py</div></div>
@@ -695,8 +696,9 @@ python server.py</div></div>
       <div class="tp-step"><b>4 · Post locally</b><p>Local · encrypted is the default. The post is sealed with the group key and keeps the Reddit card look. Choose platform chips to mark it for a service.</p></div>
       <div class="tp-step"><b>5 · Share the group</b><p><b>Group access / key</b> shows the group ID, join link, policy, and vault fingerprint. Keys are handled by the app; the sheet is there for edge cases.</p></div>
       <div class="tp-step"><b>6 · Native is optional</b><p>Switch to Native to open X, Facebook, Reddit, or LinkedIn’s own composer. TacOps never posts to a page for you.</p></div>
-      <div class="tp-step"><b>7 · Video</b><p>TikTok, YouTube, and Google Drive play inline from their providers. Unknown links stay links. Shorts filters TikTok and YouTube Shorts.</p></div>
-      <div class="tp-step"><b>8 · Back up and build</b><p>The data folder is the backup. Windows build: <code>packaging/windows/build.ps1</code>. Linux: <code>packaging/linux/build.sh</code>. Docker: <code>docker compose up --build</code>.</p></div>
+      <div class="tp-step"><b>7 · P2P</b><p>Open <code>/p2p</code>, create a room, share the code. The guest joins; both derive their own four-layer session key. Add TURN if strict NATs block ICE.</p></div>
+      <div class="tp-step"><b>8 · Video</b><p>TikTok, YouTube, and Google Drive play inline from their providers. Unknown links stay links. Shorts filters TikTok and YouTube Shorts.</p></div>
+      <div class="tp-step"><b>9 · Rotate and back up</b><p>Rotate the group key manually or on leave. The data folder is the backup. Windows: <code>packaging/windows/build.ps1</code>. Linux: <code>packaging/linux/build.sh</code>. Docker: <code>docker compose up --build</code>.</p></div>
     </div>
     <div class="tp-note">The local prototype stores group keys on the local server so it can wrap keys for new members. Harden key isolation before exposing the server beyond 127.0.0.1.</div>
   </div>
