@@ -128,21 +128,23 @@
             <tr><td>Restriction and licensing changes dated after the record</td><td class="c"><span class="ep-pill partial">inference</span></td><td class="ep-mono">CASE-SUPPLEMENT-2026-12-18.md · D2EB5F16</td><td class="c">calendar + instrument</td></tr>
           </tbody>
         </table>
-        <h3 class="ep-h3">Earliest dated exhibit — the Core, November 2025</h3>
+                <h3 class="ep-h3">Dated lineage — the Core, June to November 2025</h3>
         <table class="ep-table">
-          <thead><tr><th>Field</th><th>Value</th><th class="c">Class</th></tr></thead>
+          <thead><tr><th class="c">Date</th><th>Artifact</th><th>What it is</th><th class="c">SHA-256</th></tr></thead>
           <tbody>
-            <tr><td>Artifact</td><td class="ep-mono">oroboros-core-mcp-gateway-2-1_config.json</td><td class="c"><span class="ep-pill ours">documented</span></td></tr>
-            <tr><td>Container created</td><td class="ep-mono">2025-11-04T13:48:05Z</td><td class="c">docker internal timestamp</td></tr>
-            <tr><td>Snapshot written</td><td class="ep-mono">2025-11-10T13:31:01Z</td><td class="c">file mtime</td></tr>
-            <tr><td>What it runs</td><td><code>run-mcp-gateway-2.py</code>, compose project <code>oroboros-core</code>, ports 8002 / 8447 / 9100 / 9444</td><td class="c">config</td></tr>
-            <tr><td>Supervision</td><td><code>RestartPolicy: unless-stopped</code></td><td class="c">supervised restart</td></tr>
-            <tr><td>SHA-256</td><td class="ep-mono" style="white-space:nowrap">f3f2eca53e3abad37953997a8a5388de71b3758ac4882e8b765675fa2503fe55</td><td class="c">computed</td></tr>
+            <tr><td class="c ep-mono">2025-06-11</td><td class="ep-mono">oroboros-core/mcp-gateway/venv</td><td>gateway virtual environment created</td><td class="c ep-mono">eb8ce20f…</td></tr>
+            <tr><td class="c ep-mono">2025-09-13</td><td class="ep-mono">launch_dashboard.bat</td><td>System Dev Dashboard launcher</td><td class="c ep-mono">62e84155…</td></tr>
+            <tr><td class="c ep-mono">2025-10-01</td><td class="ep-mono">voice_backend_config.py</td><td>nginx voice backend config</td><td class="c ep-mono">151734a0…</td></tr>
+            <tr><td class="c ep-mono">2025-10-01</td><td class="ep-mono">yamada-voice.conf</td><td>voice endpoint config</td><td class="c ep-mono">8839baac…</td></tr>
+            <tr><td class="c ep-mono">2025-10-14</td><td class="ep-mono">Hardware Architecture.md</td><td>architecture whitepaper</td><td class="c ep-mono">4678aaef…</td></tr>
+            <tr><td class="c ep-mono">2025-10-14</td><td class="ep-mono">PROJECT BLUEPRINT.md</td><td>project blueprint</td><td class="c ep-mono">04ccc4d9…</td></tr>
+            <tr><td class="c ep-mono">2025-11-04</td><td class="ep-mono">oroboros-core-mcp-gateway-2-1_config.json</td><td>container created; <code>RestartPolicy: unless-stopped</code></td><td class="c ep-mono">f3f2eca5…</td></tr>
           </tbody>
         </table>
-        <p class="ep-p ep-small">This is the earliest dated artifact in the package. It establishes that the Core
-          existed and was supervised in November 2025. It does not contain the 63/63 repair record, the build
-          handoff or the replica digest — those are 2026 artifacts, and they are dated separately in §2.</p>
+        <p class="ep-p ep-small">Dates are file metadata from the recovery backup; the November date is Docker's own internal
+          timestamp. They establish that the Core workspace, its gateway and its voice and architecture work existed from
+          June 2025. They do not contain the recorded 63/63 repair loop, the build handoff or the replica digest — those are
+          2026 artifacts, dated in §2.</p>
         <div class="ep-callout"><strong>What this does establish.</strong> A dated, documented, publicly
           archived body of theory and subsystem design that predates the corresponding field disclosures, with
           the field's own shipped code and public statements in the same record. That is precedence and
