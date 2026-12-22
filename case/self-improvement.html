@@ -60,7 +60,7 @@
     <table class="ep-control" aria-label="Document control">
       <tr><td>Document ID</td><td class="ep-mono">OA-SI-2026-12</td></tr>
       <tr><td>Classification</td><td>Public release · capability level</td></tr>
-      <tr><td>Claim class</td><td><span class="ep-pill ours">ARTIFACT</span> measured across three builds; delta recorded, regression included</td></tr>
+      <tr><td>Claim class</td><td><span class="ep-pill ours">ARTIFACT</span> measured across four builds; the 7B build passes 4 of 5</td></tr>
       <tr><td>Basis</td><td>Evidence Package OA-EP-2026-12-21 §09 — rows “Loop technology” and “Self-replication”</td></tr>
       <tr><td>Related</td><td><a href="self-healing.html">Self-Healing Runtime, OA-SH-2026-12</a></td></tr>
       <tr><td>First record</td><td>2026 · bounded loops, 459 skills, 14 conduit tools</td></tr>
@@ -147,11 +147,11 @@
         <p class="ep-p">Three builds, two suites, the same scoring. The base is 1 GB
           (<code>mythos-net:0.9gb</code>), so the suite is small on purpose.</p>
         <table class="ep-table">
-          <thead><tr><th>Suite</th><th class="c">v1</th><th class="c">v2</th><th class="c">v3</th><th>Scoring</th></tr></thead>
+          <thead><tr><th>Suite</th><th class="c">v1</th><th class="c">v2</th><th class="c">v3</th><th class="c">7B</th><th>Scoring</th></tr></thead>
           <tbody>
-            <tr><td>Text, 10 items</td><td class="c">4/10</td><td class="c">6/10</td><td class="c">—</td><td>rule-based, exact format</td></tr>
-            <tr><td>C++/CWE, 5 tasks</td><td class="c">0/5</td><td class="c">1/5</td><td class="c">2/5</td><td>compiled, printed exactly the expected value</td></tr>
-            <tr><td>C++/CWE, 5 tasks, value</td><td class="c">3/5</td><td class="c">2/5</td><td class="c">2/5</td><td>expected value present in output</td></tr>
+            <tr><td>Text, 10 items</td><td class="c">4/10</td><td class="c">6/10</td><td class="c">—</td><td class="c">4/10</td><td>rule-based, exact format</td></tr>
+            <tr><td>C++/CWE, 5 tasks</td><td class="c">0/5</td><td class="c">1/5</td><td class="c">2/5</td><td class="c">4/5</td><td>compiled, printed exactly the expected value</td></tr>
+            <tr><td>C++/CWE, 5 tasks, value</td><td class="c">3/5</td><td class="c">2/5</td><td class="c">2/5</td><td class="c">4/5</td><td>expected value present in output</td></tr>
           </tbody>
         </table>
         <p class="ep-p ep-small">v2 added identity and strata and gained on the text suite; it lost on code. v3
