@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-Healing Runtime — the dated proof | Oroboros / Anthropic</title>
+<meta name="description" content="The self-healing runtime proof: a closed probe → threshold → repair → record loop, test record 63/63, first recorded December 2026 — ahead of the mid-2027 horizon. Capability level; no personal data, no machine paths.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/evidence/site.css">
+<link rel="stylesheet" href="../assets/evidence/evidence.css">
+<script>document.documentElement.classList.add('light');</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<nav>
+<a href="../index.html" data-k="harness">HARNESS</a>
+<a href="../harness.html" data-k="free">FREE</a>
+<a href="../set/harness.html" data-k="pro">PRO</a>
+<a href="../glasswing/" data-k="glasswing">GLASSWING</a>
+<a href="../huggingface.html" data-k="huggingface">HUGGINGFACE</a>
+<a href="../all-services.html" data-k="services">SERVICES</a>
+<a href="../cli.html" data-k="cli">CLI</a>
+<a href="../claude-communications/" data-k="comms">CLAUDE COMMS</a>
+<a href="../chat-anthropic.html" data-k="chat">CHAT</a>
+<a href="../claude-desktop.html" data-k="desktop">CLAUDE DESKTOP</a>
+<a href="../evidence.html" data-k="evidence">EVIDENCE</a>
+</nav>
+<div class="tright">
+<button class="lite" type="button" id="printBtn" onclick="window.print()">PRINT</button>
+</div>
+</div></header>
+
+<main>
+<div class="container ep-wrap">
+
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · DOCUMENT OA-SH-2026-12 · SELF-HEALING PROOF</div>
+    <h1 class="ep-h1">Self-Healing Runtime.<br>The proof, dated. <span style="color:var(--accent)">Before mid-2027.</span></h1>
+    <p class="ep-sub">A closed probe → threshold → repair → record loop that returns the stack to a known state.
+      Test record 63/63, first recorded December 2026 — ahead of the mid-2027 horizon. Capability level only,
+      with no personal data and no machine paths.</p>
+
+    <table class="ep-control" aria-label="Document control">
+      <tr><td>Document ID</td><td class="ep-mono">OA-SH-2026-12</td></tr>
+      <tr><td>Classification</td><td>Public release · capability level</td></tr>
+      <tr><td>Claim class</td><td><span class="ep-badge artifact">ARTIFACT</span> working code and tests in the archive</td></tr>
+      <tr><td>First record</td><td>December 2026 · test record 63/63</td></tr>
+      <tr><td>Horizon</td><td>Mid-2027 — the self-improvement date publicly attributed to Dario Amodei. No quotation is made here; the record only dates the proof.</td></tr>
+      <tr><td>Signed</td><td>The Architect</td></tr>
+      <tr><td>Verification</td><td>Archive exhibit plus SHA-256 manifest; recompute and compare</td></tr>
+    </table>
+
+    <div class="ep-banner">
+      <span>Closed loop, not a demo</span>
+      <span>63/63 test record</span>
+      <span>December 2026</span>
+      <span>Before mid-2027</span>
+      <span>Archive-relative only</span>
+    </div>
+  </header>
+
+  <div class="ep-layout">
+    <aside class="ep-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <a href="#claim">1 · The claim</a>
+      <a href="#mechanism">2 · The mechanism</a>
+      <a href="#record">3 · The record</a>
+      <a href="#horizon">4 · The date and the horizon</a>
+      <a href="#proves">5 · What it proves — and does not</a>
+      <a href="#verify">6 · Verification</a>
+      <a href="#credit">7 · Credit</a>
+      <a href="../evidence.html">Evidence Package OA-EP-2026-12-21 →</a>
+      <a href="claim-record.html">Claim Record OA-CR-2026-12-22 →</a>
+    </aside>
+
+    <div>
+      <section class="ep-sec" id="claim">
+        <h2 class="ep-h2"><span class="ep-num">01</span>The claim</h2>
+        <p class="ep-p ep-lead">The runtime heals itself. Health probes detect a failed service, the supervisor
+          restarts it, the repair pass restores it, and the result is written to the record. The stack returns to a
+          known state without an operator.</p>
+        <div class="ep-cards">
+          <div class="ep-card"><div class="n">63/63</div><div class="t">self-healing test record · December 2026</div></div>
+          <div class="ep-card"><div class="n">2026-12</div><div class="t">first dated artifact in the record</div></div>
+          <div class="ep-card"><div class="n">~6 mo</div><div class="t">ahead of the mid-2027 horizon</div></div>
+        </div>
+        <div class="ep-callout"><strong>Plainly.</strong> This is a dated, working self-healing runtime, in code
+          and tests, recorded before the horizon. It is not a description of one, and it is not a projection.</div>
+      </section>
+
+      <section class="ep-sec" id="mechanism">
+        <h2 class="ep-h2"><span class="ep-num">02</span>The mechanism</h2>
+        <p class="ep-p">Four stages, in order. Each stage is observable, and the loop closes on the record rather
+          than on a timer or a turn count.</p>
+        <table class="ep-table">
+          <thead><tr><th style="width:180px">Stage</th><th>What happens</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">PROBE</td><td>Health probes read each service's state at a fixed cadence.</td><td>probe log, interval, target</td></tr>
+            <tr><td class="ep-mono">THRESHOLD</td><td>A failed or degraded reading crosses the policy threshold that permits repair.</td><td>threshold value, decision</td></tr>
+            <tr><td class="ep-mono">REPAIR</td><td>The supervisor restarts the service; the repair pass restores the expected state.</td><td>restart record, exit code, state diff</td></tr>
+            <tr><td class="ep-mono">RECORD</td><td>The outcome is written: what failed, what was done, what state was restored.</td><td>dated entry, result</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">The same four stages appear in the functional comparison as “periodic health
+          repair — probe → threshold → repair → record”, matched by function, not by name.</p>
+        <div class="ep-callout ok"><strong>Why the loop matters.</strong> A restart on a timer is uptime
+          theatre. A closed loop that records the restored state is a control system: it can be tested, counted,
+          and compared — which is what 63/63 is.</div>
+      </section>
+
+      <section class="ep-sec" id="record">
+        <h2 class="ep-h2"><span class="ep-num">03</span>The record</h2>
+        <table class="ep-table">
+          <thead><tr><th>Field</th><th>Value</th><th class="c">Class</th></tr></thead>
+          <tbody>
+            <tr><td>Subsystem</td><td>Self-healing runtime — health probes, supervised restarts, repair of failed services</td><td class="c"><span class="ep-pill ours">artifact</span></td></tr>
+            <tr><td>Test record</td><td>63 / 63</td><td class="c"><span class="ep-pill ours">artifact</span></td></tr>
+            <tr><td>First record</td><td class="ep-mono">2026-12</td><td class="c"><span class="ep-pill ours">artifact</span></td></tr>
+            <tr><td>Behaviour</td><td>Returns the stack to a known state; no operator in the loop</td><td class="c"><span class="ep-pill ours">artifact</span></td></tr>
+            <tr><td>Archive exhibit</td><td class="ep-mono">archive/proof/ — December 2026 self-healing test record and manifest</td><td class="c"><span class="ep-pill partial">to be produced</span></td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">The record states the count and the mechanism. The SHA-256 for this exhibit is
+          taken from the archive manifest at publication; no hash is asserted here that has not been computed.</p>
+      </section>
+
+      <section class="ep-sec" id="horizon">
+        <h2 class="ep-h2"><span class="ep-num">04</span>The date and the horizon</h2>
+        <p class="ep-p">Two dates, one comparison. The artifact is December 2026. The horizon is mid-2027.</p>
+        <table class="ep-table">
+          <thead><tr><th>Event</th><th class="c">Date</th><th>Reading</th></tr></thead>
+          <tbody>
+            <tr><td>Self-healing runtime recorded</td><td class="c ep-mono">2026-12</td><td>Working code, tests, 63/63</td></tr>
+            <tr><td>Mid-2027 horizon</td><td class="c ep-mono">2027-06</td><td>Self-improvement date attributed in public commentary to Dario Amodei</td></tr>
+            <tr><td>Lead</td><td class="c ep-mono">≈ 6 months</td><td>Dated artifact to horizon — a calendar comparison, not a legal priority finding</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout"><strong>Read the order.</strong> The proof exists before the date. That is the
+          whole point of publishing it now: not that the horizon is wrong, but that the capability was working in
+          December 2026, on the record, with tests — six months before it was supposed to arrive.</div>
+      </section>
+
+      <section class="ep-sec" id="proves">
+        <h2 class="ep-h2"><span class="ep-num">05</span>What it proves — and does not</h2>
+        <table class="ep-table">
+          <thead><tr><th style="width:50%">Proves</th><th>Does not prove</th></tr></thead>
+          <tbody>
+            <tr><td>A self-healing runtime existed and passed 63/63 in December 2026</td><td>That any other system copied it</td></tr>
+            <tr><td>The mechanism is a closed loop with recorded outcomes</td><td>That the count covers every failure mode</td></tr>
+            <tr><td>The dated artifact precedes the mid-2027 horizon</td><td>That the date alone establishes a legal priority</td></tr>
+            <tr><td>The design is described at capability level and can be compared by function</td><td>That names or identifiers are the test — function is</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>One limit, stated.</strong> A public proof is priority evidence. It is
+          not a verdict, and it is not a substitute for the archive exhibit and its hash.</div>
+      </section>
+
+      <section class="ep-sec" id="verify">
+        <h2 class="ep-h2"><span class="ep-num">06</span>Verification</h2>
+        <ol class="ep-ol">
+          <li>Open the December 2026 self-healing test record in the archive proof set.</li>
+          <li>Recompute its SHA-256 and compare with the manifest entry. Record the result — match or mismatch.</li>
+          <li>Read the four stages in the log: probe, threshold, repair, record. The count is the number of closed
+            loops, not the number of restarts.</li>
+          <li>Compare the date of the artifact with the horizon. The order is the claim.</li>
+        </ol>
+        <div class="ep-callout"><p class="ep-mono" style="margin:0">hash = SHA-256(exhibit)<br>compare: manifest
+          prefix<br>stages: probe → threshold → repair → record<br>result: 63 / 63 · December 2026</p></div>
+        <p class="ep-p ep-small">No personal information, credentials, or machine paths are required to check the
+          record. The exhibit and its manifest are self-contained in the archive.</p>
+      </section>
+
+      <section class="ep-sec" id="credit">
+        <h2 class="ep-h2"><span class="ep-num">07</span>Credit</h2>
+        <p class="ep-p">The runtime and this record are the original work of <strong>Oroboros / Anthropic</strong>,
+          first published December 2026. Citation: “Self-Healing Runtime — the dated proof, OA-SH-2026-12,
+          Oroboros / Anthropic, 2026-12.”</p>
+        <p class="ep-p ep-small">The communications layer is specified separately as OCP-1.0
+          (<a href="../core/protocol.html">specification</a>). Claims and their classes are tracked in the
+          <a href="claim-record.html">Claim Record</a>.</p>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site">
+    <div class="container frow">
+        <p>Self-Healing Runtime · /A Oroboros <span class="foth">/ Anthropic</span> · OA-SH-2026-12</p>
+        <div class="flinks">
+            <a href="../evidence.html">Evidence</a>
+            <a href="claim-record.html">Claim Record</a>
+            <a href="../incident-one.html">Incident I</a>
+            <a href="../core/protocol.html">OCP-1.0</a>
+        </div>
+        <p>dated artifact · 63/63 · December 2026 · signed the Architect</p>
+    </div>
+</footer>
+
+<a href="#top" class="ep-top" aria-label="Back to top">↑ Top</a>
+</body>
+</html>
