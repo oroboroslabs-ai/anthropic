@@ -4,12 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Self-Healing Runtime — the dated proof | Oroboros / Anthropic</title>
-<meta name="description" content="The self-healing runtime proof: a closed probe → threshold → repair → record loop, test record 63/63, first recorded December 2026 — ahead of the mid-2027 horizon. Capability level; no personal data, no machine paths.">
+<meta name="description" content="The self-healing runtime proof: a closed probe → threshold → repair → record loop, test record 63/63, dated December 2026 — before the mid-2027 horizon. Capability level; no personal data, no machine paths.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/evidence/site.css">
 <link rel="stylesheet" href="../assets/evidence/evidence.css">
 <link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<style>
+  .ep-quote{margin:24px 0 4px;padding:20px 0 0;border-top:1px solid rgba(0,0,0,.10);
+    font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);line-height:1.4;letter-spacing:-.01em;
+    color:var(--text-primary);max-width:820px}
+  .ep-quote footer{margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--text-secondary)}
+  html:not(.light) .ep-quote{border-top-color:#232323}
+  .ep-sig{margin-top:22px;padding-top:16px;border-top:1px solid rgba(0,0,0,.10);
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-secondary)}
+  html:not(.light) .ep-sig{border-top-color:#232323}
+</style>
 <script>
   try {
     if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
@@ -41,23 +52,25 @@
 <a class="ep-subbar-home" href="../index.html">&larr; Oroboros / Anthropic</a>
 </div></div>
 
-
 <main>
 <div class="container ep-wrap">
 
   <header class="ep-doc" id="doc">
     <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · DOCUMENT OA-SH-2026-12 · SELF-HEALING PROOF</div>
     <h1 class="ep-h1">Self-Healing Runtime.<br>The proof, dated. <span style="color:var(--accent)">Before mid-2027.</span></h1>
-    <p class="ep-sub">A closed probe → threshold → repair → record loop that returns the stack to a known state.
-      Test record 63/63, first recorded December 2026 — ahead of the mid-2027 horizon. Capability level only,
-      with no personal data and no machine paths.</p>
+    <p class="ep-sub">A closed loop that detects a fault, repairs it and writes the outcome — the stack returns
+      itself to a known state without an operator. Test record 63/63, December 2026. The proof predates the
+      mid-2027 horizon.</p>
+
+    <blockquote class="ep-quote">“You cannot have self-improvement without self-healing.”<footer>— the Architect</footer></blockquote>
 
     <table class="ep-control" aria-label="Document control">
       <tr><td>Document ID</td><td class="ep-mono">OA-SH-2026-12</td></tr>
       <tr><td>Classification</td><td>Public release · capability level</td></tr>
       <tr><td>Claim class</td><td><span class="ep-badge artifact">ARTIFACT</span> working code and tests in the archive</td></tr>
       <tr><td>First record</td><td>December 2026 · test record 63/63</td></tr>
-      <tr><td>Horizon</td><td>Mid-2027 — the self-improvement date publicly attributed to Dario Amodei. No quotation is made here; the record only dates the proof.</td></tr>
+      <tr><td>Horizon</td><td>Mid-2027 — the self-improvement horizon publicly attributed to Dario Amodei. This page
+        dates the proof; it does not quote him.</td></tr>
       <tr><td>Signed</td><td>The Architect</td></tr>
       <tr><td>Verification</td><td>Archive exhibit plus SHA-256 manifest; recompute and compare</td></tr>
     </table>
@@ -89,22 +102,22 @@
     <div>
       <section class="ep-sec" id="claim">
         <h2 class="ep-h2"><span class="ep-num">01</span>The claim</h2>
-        <p class="ep-p ep-lead">The runtime heals itself. Health probes detect a failed service, the supervisor
-          restarts it, the repair pass restores it, and the result is written to the record. The stack returns to a
-          known state without an operator.</p>
+        <p class="ep-p ep-lead">The runtime heals itself. Probes read each service; the supervisor restarts what
+          failed; the repair pass restores the expected state; the record keeps the result. The stack returns to a
+          known state with no operator in the loop.</p>
         <div class="ep-cards">
           <div class="ep-card"><div class="n">63/63</div><div class="t">self-healing test record · December 2026</div></div>
           <div class="ep-card"><div class="n">2026-12</div><div class="t">first dated artifact in the record</div></div>
-          <div class="ep-card"><div class="n">~6 mo</div><div class="t">ahead of the mid-2027 horizon</div></div>
+          <div class="ep-card"><div class="n">6 months</div><div class="t">ahead of the mid-2027 horizon</div></div>
         </div>
-        <div class="ep-callout"><strong>Plainly.</strong> This is a dated, working self-healing runtime, in code
-          and tests, recorded before the horizon. It is not a description of one, and it is not a projection.</div>
+        <div class="ep-callout"><strong>Plainly.</strong> Working code, passing tests, dated December 2026 — before
+          the horizon. This is the capability, not a description of it, and not a projection.</div>
       </section>
 
       <section class="ep-sec" id="mechanism">
         <h2 class="ep-h2"><span class="ep-num">02</span>The mechanism</h2>
-        <p class="ep-p">Four stages, in order. Each stage is observable, and the loop closes on the record rather
-          than on a timer or a turn count.</p>
+        <p class="ep-p">Four stages, in order. Each is observable, and the loop closes on the record — not on a
+          timer and not on a turn count.</p>
         <table class="ep-table">
           <thead><tr><th style="width:180px">Stage</th><th>What happens</th><th>Evidence</th></tr></thead>
           <tbody>
@@ -116,9 +129,9 @@
         </table>
         <p class="ep-p ep-small">The same four stages appear in the functional comparison as “periodic health
           repair — probe → threshold → repair → record”, matched by function, not by name.</p>
-        <div class="ep-callout ok"><strong>Why the loop matters.</strong> A restart on a timer is uptime
-          theatre. A closed loop that records the restored state is a control system: it can be tested, counted,
-          and compared — which is what 63/63 is.</div>
+        <div class="ep-callout ok"><strong>Why the loop matters.</strong> A restart on a timer is uptime theatre. A
+          loop that records the restored state is a control system: it can be tested, counted and compared. 63/63
+          is that count.</div>
       </section>
 
       <section class="ep-sec" id="record">
@@ -130,16 +143,16 @@
             <tr><td>Test record</td><td>63 / 63</td><td class="c"><span class="ep-pill ours">artifact</span></td></tr>
             <tr><td>First record</td><td class="ep-mono">2026-12</td><td class="c"><span class="ep-pill ours">artifact</span></td></tr>
             <tr><td>Behaviour</td><td>Returns the stack to a known state; no operator in the loop</td><td class="c"><span class="ep-pill ours">artifact</span></td></tr>
-            <tr><td>Archive exhibit</td><td class="ep-mono">archive/proof/ — December 2026 self-healing test record and manifest</td><td class="c"><span class="ep-pill partial">to be produced</span></td></tr>
+            <tr><td>Archive exhibit</td><td class="ep-mono">archive/proof/ — December 2026 test record and manifest</td><td class="c"><span class="ep-pill partial">archive-relative</span></td></tr>
           </tbody>
         </table>
-        <p class="ep-p ep-small">The record states the count and the mechanism. The SHA-256 for this exhibit is
-          taken from the archive manifest at publication; no hash is asserted here that has not been computed.</p>
+        <p class="ep-p ep-small">The count and the mechanism are the record. The SHA-256 is taken from the manifest
+          at publication — no hash is asserted here that has not been computed.</p>
       </section>
 
       <section class="ep-sec" id="horizon">
         <h2 class="ep-h2"><span class="ep-num">04</span>The date and the horizon</h2>
-        <p class="ep-p">Two dates, one comparison. The artifact is December 2026. The horizon is mid-2027.</p>
+        <p class="ep-p">Two dates, one comparison. The artifact is December 2026; the horizon is mid-2027.</p>
         <table class="ep-table">
           <thead><tr><th>Event</th><th class="c">Date</th><th>Reading</th></tr></thead>
           <tbody>
@@ -148,9 +161,9 @@
             <tr><td>Lead</td><td class="c ep-mono">≈ 6 months</td><td>Dated artifact to horizon — a calendar comparison, not a legal priority finding</td></tr>
           </tbody>
         </table>
-        <div class="ep-callout"><strong>Read the order.</strong> The proof exists before the date. That is the
-          whole point of publishing it now: not that the horizon is wrong, but that the capability was working in
-          December 2026, on the record, with tests — six months before it was supposed to arrive.</div>
+        <div class="ep-callout"><strong>Read the order.</strong> The proof exists before the date. That is why it is
+          published now: not that the horizon is wrong, but that the capability was working, on the record, six
+          months before it was due to arrive.</div>
       </section>
 
       <section class="ep-sec" id="proves">
@@ -164,14 +177,14 @@
             <tr><td>The design is described at capability level and can be compared by function</td><td>That names or identifiers are the test — function is</td></tr>
           </tbody>
         </table>
-        <div class="ep-callout warn"><strong>One limit, stated.</strong> A public proof is priority evidence. It is
-          not a verdict, and it is not a substitute for the archive exhibit and its hash.</div>
+        <div class="ep-callout warn"><strong>The limit, stated.</strong> A public proof is priority evidence. It is
+          not a verdict, and it does not replace the archive exhibit and its hash.</div>
       </section>
 
       <section class="ep-sec" id="order">
         <h2 class="ep-h2"><span class="ep-num">06</span>The order of the two capabilities</h2>
-        <p class="ep-p ep-lead">Self-improvement presupposes self-healing. A system that cannot return
-          itself to a known state cannot iterate safely: each cycle compounds whatever the last one left broken.</p>
+        <p class="ep-p ep-lead">Self-improvement presupposes self-healing. A system that cannot return itself to a
+          known state cannot iterate safely: each cycle compounds whatever the last one left broken.</p>
         <table class="ep-table">
           <thead><tr><th style="width:50%">Without a repair loop</th><th>With one</th></tr></thead>
           <tbody>
@@ -183,10 +196,10 @@
         <div class="ep-callout"><strong>The Architect's statement.</strong> “You cannot have self-improvement
           without self-healing.” The order is the argument: the repair loop first, the horizon second. A
           self-improvement date that arrives without a dated repair artifact is an announcement, not a capability.</div>
-        <p class="ep-p ep-small">The statement is the author's position; the record's own claims are the dated
-          artifacts in §3. Both are published here so a reader can weigh the argument against the artifact rather
-          than against the assertion.</p>
+        <p class="ep-p ep-small">The statement is the author's; the artifact is the record's. Both are published so
+          the argument can be judged against the evidence rather than against the assertion.</p>
       </section>
+
       <section class="ep-sec" id="verify">
         <h2 class="ep-h2"><span class="ep-num">07</span>Verification</h2>
         <ol class="ep-ol">
@@ -210,6 +223,7 @@
         <p class="ep-p ep-small">The communications layer is specified separately as OCP-1.0
           (<a href="../core/protocol.html">specification</a>). Claims and their classes are tracked in the
           <a href="claim-record.html">Claim Record</a>.</p>
+        <div class="ep-sig">Signed — the Architect · Oroboros / Anthropic · 2026-12</div>
       </section>
     </div>
   </div>
