@@ -1,0 +1,34 @@
+{
+  "document": "OA-FORGE-2026-12-22",
+  "captured_utc": "2026-12-22T21:32:27Z",
+  "base": "mythos-net:0.9gb",
+  "loop": "case/ai-build-loop.ps1",
+  "depth": 1,
+  "stages": [
+    {
+      "stage": 0,
+      "model": "nebillion-forge-small",
+      "id": "688ce08c0c5a",
+      "seconds": 19.623,
+      "artifacts": 4
+    },
+    {
+      "stage": 1,
+      "model": "nebillion-forge-small-v2",
+      "id": "d940b2b15aee",
+      "seconds": 2.021,
+      "artifacts": 4
+    }
+  ],
+  "replica": {
+    "model": "nebillion-forge-small-copy",
+    "id": "d940b2b15aee",
+    "identical_to": "nebillion-forge-small-v2",
+    "same_digest": true
+  },
+  "package_manifest_sha256": "3f089661ddcdc3e249c550a75739c7efeb6b42d55dc06f6b10f5789328350d23",
+  "package_files": 5,
+  "build_record_sha256": "9b260a46c6fa0b9527b8b6ce65c7422d3672e92ddcda43de2c7af3864427a708",
+  "replication_record_sha256": "7fa034d35f050ee1b983f277e4e17031667124dcdbe16971a28108214693db74",
+  "note": "Built through the AI-to-AI loop with a model-driven builder; stage 1 consumed stage 0's package. Replica shares the model digest. No acceptance test run yet."
+}
