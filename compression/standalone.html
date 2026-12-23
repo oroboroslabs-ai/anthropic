@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical Compression — OA-CX-2026-12-23 (standalone)</title>
+<meta name="description" content="Standalone, single-file record of measured model compression: int4, int3, rank-16 SVD and a per-tensor policy, with per-tensor fidelity.">
+<style>
+  :root{--ink:#151515;--mut:#5c5c5c;--line:#d8d5ce;--bg:#f6f4ef;--acc:#113359;--warn:#8a2f1a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:48px 24px 72px}
+  .kicker{font:600 11px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 12px;font-weight:600}
+  .sub{font-size:17px;color:#3a3a3a;max-width:70ch;margin:0 0 26px}
+  .ctrl{width:100%;border-collapse:collapse;margin:0 0 30px;font-size:14px}
+  .ctrl td{border-top:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+  .ctrl td:first-child{color:var(--mut);width:150px;white-space:nowrap}
+  h2{font-size:20px;letter-spacing:-.01em;margin:40px 0 10px;font-weight:600}
+  h2 .n{font:500 12px/1 "SFMono-Regular",Consolas,monospace;color:var(--mut);margin-right:10px}
+  p{margin:0 0 14px;max-width:78ch}
+  table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14px}
+  th,td{text-align:left;border-top:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  td.c,th.c{text-align:right;white-space:nowrap}
+  .num{font-variant-numeric:tabular-nums}
+  code,pre{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+  code{font-size:.92em}
+  pre{font-size:12.5px;line-height:1.7;background:#efede7;border:1px solid var(--line);
+    border-radius:8px;padding:14px 16px;overflow:auto;margin:14px 0 18px}
+  .call{border-left:3px solid var(--acc);background:#fff;padding:12px 16px;margin:16px 0 20px;font-size:14.5px}
+  .call.w{border-color:var(--warn)}
+  .small{font-size:13.5px;color:var(--mut)}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+  .bar span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);
+    border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff}
+  footer{margin-top:54px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--mut)}
+  a{color:var(--acc)}
+  @media print{body{background:#fff}.bar span,pre{background:#fff}pre{border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="kicker">&#10022; OROBOROS / ANTHROPIC &middot; OA-CX-2026-12-23 &middot; STANDALONE RECORD</div>
+<h1>Physical Compression.<br>The measured ceiling.</h1>
+<p class="sub">A reproducible survey of what compression actually does to a model &mdash; int4, int3, low&#8209;rank SVD and a per&#8209;tensor policy, run across all 1,084 tensors, with a cosine and a byte count for every tensor. This file is self&#8209;contained; it can be read and checked offline.</p>
+
+<table class="ctrl">
+<tr><td>Document</td><td>OA-CX-2026-12-23 &middot; public release, measurements only</td></tr>
+<tr><td>Model</td><td>GL&#8209;7 &middot; glm&#8209;4&#8209;9b&#8209;4bit &mdash; 6.70 GB as shipped</td></tr>
+<tr><td>Tensors</td><td>1,084 of 1,084, individually scored</td></tr>
+<tr><td>Rule</td><td>No ratio is published without its fidelity. No configuration is published without a rerun script.</td></tr>
+</table>
+
+<div class="bar"><span>Every tensor scored</span><span>Ratio with fidelity</span><span>Reproducible in minutes</span><span>No method withheld</span></div>
+
+<h2><span class="n">01</span>Results</h2>
+<p>Two families were tested: bit width (int4, int3 in 64&#8209;value groups with fp16 scales) and rank (truncated SVD with int8 factors), each followed by entropy coding. A third, per&#8209;tensor policy chooses between them by stratum.</p>
+<table>
+<thead><tr><th>Configuration</th><th class="c">Payload</th><th class="c">vs fp16</th><th class="c">vs shipped</th><th class="c">Worst cos</th><th class="c">Mean cos</th></tr></thead>
+<tbody>
+<tr><td>int4 group&#8209;64 + zstd (mixed policy)</td><td class="c num">5.32 GB</td><td class="c num">2.05&times;</td><td class="c num">1.26&times;</td><td class="c num">0.967</td><td class="c num">&mdash;</td></tr>
+<tr><td>int3 group&#8209;64 + zstd</td><td class="c num">1.70 GB</td><td class="c num">6.40&times;</td><td class="c num">3.93&times;</td><td class="c num">0.905</td><td class="c num">0.984</td></tr>
+<tr><td>rank&#8209;16 SVD on every tensor</td><td class="c num">141.5 MB</td><td class="c num">77.0&times;</td><td class="c num">47&times;</td><td class="c num"><strong>0.181</strong></td><td class="c num">0.984</td></tr>
+<tr><td><strong>policy v2</strong> &mdash; embedding + head lossless, attention r16, MLP r64</td><td class="c num"><strong>2.09 GB</strong></td><td class="c num"><strong>5.22&times;</strong></td><td class="c num"><strong>3.21&times;</strong></td><td class="c num">0.899</td><td class="c num">0.986</td></tr>
+</tbody>
+</table>
+<p class="small">Two denominators, always: a ratio against fp16 flatters any method, because the shipped model is already 4&#8209;bit.</p>
+
+<h2><span class="n">02</span>Where 277&times; lives</h2>
+<p>A single weight matrix, factorised at rank 16 with int8 factors and zstd:</p>
+<table>
+<thead><tr><th>Tensor</th><th class="c">Rank 16</th><th class="c">Rank 32</th><th class="c">Rank 64</th></tr></thead>
+<tbody>
+<tr><td>Layer 0 &middot; QKV <code>4096&times;2304</code></td><td class="c"><strong>269.6&times;</strong><br>cos 0.966</td><td class="c">130.7&times;<br>0.967</td><td class="c">65.9&times;<br>0.969</td></tr>
+<tr><td>Layer 0 &middot; MLP up <code>4096&times;13696</code></td><td class="c"><strong>493.5&times;</strong><br>cos 0.900</td><td class="c">242.3&times;<br>0.901</td><td class="c">119.8&times;<br>0.902</td></tr>
+<tr><td>Layer 0 &middot; MLP down <code>4096&times;6848</code></td><td class="c"><strong>468.8&times;</strong><br>cos 0.898</td><td class="c">234.5&times;<br>0.899</td><td class="c">116.2&times;<br>0.901</td></tr>
+</tbody>
+</table>
+<div class="call"><strong>Why it works.</strong> The spectrum is dominated by one direction: &sigma;&#8321; = 370,198 against &sigma;&#8322; = 8,775 &mdash; a ratio of 42. The top 16 singular values hold 93.2 % of the energy. Storing 16 columns instead of 2,304 is a factor of ~270 before any compression. It is the spectrum, not a trick.</div>
+
+<h2><span class="n">03</span>Why the model caps it</h2>
+<p>The ratio lives in attention and MLP. The model is held by two tensors that are not low&#8209;rank: the embedding and the output head &mdash; 2.5 GB of the 6.70 GB shipped.</p>
+<table>
+<thead><tr><th>Choice</th><th class="c">Payload</th><th class="c">vs shipped</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>Compress everything, rank 16</td><td class="c num">141.5 MB</td><td class="c num">47&times;</td><td>dead &mdash; embedding reconstructs at cos 0.18</td></tr>
+<tr><td>Keep embedding and head lossless</td><td class="c num">2.09 GB</td><td class="c num">3.21&times;</td><td>usable fidelity &mdash; worst cos 0.899</td></tr>
+</tbody>
+</table>
+<div class="call w"><strong>The finding.</strong> 277&times; is a matrix number; the model caps it. Any model&#8209;level ratio in the hundreds describes a configuration that does not load a working model.</div>
+
+<h2><span class="n">04</span>Fidelity</h2>
+<p>Cosine similarity per tensor, after reconstruction, against the original:</p>
+<table>
+<thead><tr><th>Configuration</th><th class="c">Mean</th><th class="c">Median</th><th class="c">Min</th><th class="c">&lt; 0.95</th><th class="c">&lt; 0.90</th></tr></thead>
+<tbody>
+<tr><td>int3 group&#8209;64</td><td class="c num">0.9840</td><td class="c num">0.9894</td><td class="c num">0.9054</td><td class="c num">79</td><td class="c num">0</td></tr>
+<tr><td>policy v2</td><td class="c num">0.9855</td><td class="c num">1.0000</td><td class="c num">0.8986</td><td class="c num">159</td><td class="c num">54</td></tr>
+</tbody>
+</table>
+<p class="small">Policy v2 byte&#8209;weighted cosine is 0.926: the tensors carrying the most bytes sit closest to lossless.</p>
+
+<h2><span class="n">05</span>Method</h2>
+<p><strong>Rank.</strong> For <code>W &isin; R^(m&times;n)</code>, keep the first <code>r</code> singular triplets: <code>W &asymp; U_r &middot; diag(S_r) &middot; V_r&#7488;</code>. Storage before entropy coding is <code>(m+n)&middot;r&middot;2</code> bytes at fp16, half at int8 with one scale per factor; the ratio is <code>m&middot;n / ((m+n)&middot;r)</code>. GL&#8209;7 stores weights flattened, so the first step is <code>reshape(4096, numel/4096)</code>.</p>
+<p><strong>Bits.</strong> Grouped quantisation: groups of 64, one fp16 scale per group, clip to range, then zstd&#8209;9 over the quantised bytes and the scales. The scale is the floor: 0.25 bits per weight before entropy coding.</p>
+<pre>q = clip(round(factor / scale), -127, 127)   # int8, one fp16 scale per factor
+blob = zstd(U_q + S_q + V_q + scales, level 9)
+W_hat = (U_q * su) @ diag(S_q * ss) @ (V_q * sv)</pre>
+<p><strong>Policy v2.</strong> Embedding lossless &middot; output head lossless &middot; attention r16 &middot; MLP r64 &middot; norms and biases lossless. The policy is what makes the ratio honest, because the strata do not share a spectrum.</p>
+<p><strong>&phi; in the stack.</strong> <code>M[i,j] = &phi;^(&minus;|i&minus;j|)&middot;cos(2&pi;ij/64)</code> is not orthogonal as written and cannot invert; repeated application raises the nominal ratio while the reconstruction becomes uncorrelated with the input (cosine &asymp; 0.01). Orthonormalised with QR it lands where DCT lands: 2.80&times; at cos 0.899, against DCT&#8209;II 2.62&times; at 0.897 (threshold 1.0&sigma;). &phi; is a valid basis once orthogonalised; it is not the source of the high ratios.</p>
+
+<h2><span class="n">06</span>Reproduce</h2>
+<pre>python physical_compress.py            # int4 mixed     -> physical-card.json
+python physical_compress3.py           # int3 group-64  -> physical-card-int3.json
+python lowrank_compress.py --rank 16   # SVD everywhere -> lowrank-card.json
+python lowrank_policy.py               # policy v2      -> policy-card.json</pre>
+<table>
+<thead><tr><th>Artifact</th><th class="c">SHA&#8209;256</th></tr></thead>
+<tbody>
+<tr><td>physical-card.json</td><td class="c">8932bd32&hellip;</td></tr>
+<tr><td>physical-card-int3.json</td><td class="c">0bef6c6d&hellip;</td></tr>
+<tr><td>lowrank-card.json</td><td class="c">47e58a94&hellip;</td></tr>
+<tr><td>policy-card.json</td><td class="c">7f36046e&hellip;</td></tr>
+<tr><td>lowrank_compress.py</td><td class="c">7c5c1152&hellip;</td></tr>
+<tr><td>lowrank_policy.py</td><td class="c">e64fb458&hellip;</td></tr>
+</tbody>
+</table>
+<p class="small">Each payload ships an index with, per tensor: file, shape, rank, method, input bytes, output bytes, cosine. The index is the record, not a summary.</p>
+
+<h2><span class="n">07</span>Limits</h2>
+<p>Behaviour is not measured: cosine is geometry, not capability, and the reconstructed model must run its suite before any claim. One model only &mdash; ratios are spectrum&#8209;dependent. No configuration at or near 300&times; was found at usable fidelity. Low&#8209;rank factorisation is public knowledge; the numbers are the contribution.</p>
+
+<footer>
+<p>Physical Compression &middot; /A Oroboros / Anthropic &middot; OA-CX-2026-12-23 &middot; standalone single file</p>
+<p>Online: <a href="https://oroboroslabs-ai.github.io/anthropic/compression/">results</a> &middot;
+<a href="https://oroboroslabs-ai.github.io/anthropic/compression/method.html">method</a> &middot;
+<a href="https://oroboroslabs-ai.github.io/anthropic/evidence.html">evidence</a> &middot;
+<a href="https://oroboroslabs-ai.github.io/anthropic/core/protocol.html">protocol</a></p>
+</footer>
+
+</div>
+</body>
+</html>
