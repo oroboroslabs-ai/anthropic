@@ -146,14 +146,16 @@
         <h2 class="ep-h2"><span class="ep-num">04</span>Bench 01 — the measured change</h2>
         <p class="ep-p">Three builds, two suites, the same scoring. The base is 1 GB
           (<code>mythos-net:0.9gb</code>), so the suite is small on purpose.</p>
+        <!-- RECORD:bench:start -->
         <table class="ep-table">
           <thead><tr><th>Suite</th><th class="c">v1</th><th class="c">v2</th><th class="c">v3</th><th class="c">7B</th><th>Scoring</th></tr></thead>
           <tbody>
-            <tr><td>Text, 10 items</td><td class="c">4/10</td><td class="c">6/10</td><td class="c">—</td><td class="c">4/10</td><td>rule-based, exact format</td></tr>
+            <tr><td>Text, 10 items</td><td class="c">4/10</td><td class="c">6/10</td><td class="c">—/10</td><td class="c">4/10</td><td>rule-based, exact format</td></tr>
             <tr><td>C++/CWE, 5 tasks</td><td class="c">0/5</td><td class="c">1/5</td><td class="c">2/5</td><td class="c">4/5</td><td>compiled, printed exactly the expected value</td></tr>
             <tr><td>C++/CWE, 5 tasks, value</td><td class="c">3/5</td><td class="c">2/5</td><td class="c">2/5</td><td class="c">4/5</td><td>expected value present in output</td></tr>
           </tbody>
         </table>
+        <!-- RECORD:bench:end -->
         <p class="ep-p ep-small">v2 added identity and strata and gained on the text suite; it lost on code. v3
           adds output discipline — temperature 0, complete programs, no prose — and recovers one strict pass
           without recovering the value score. The remaining failures are base-model capability, not the loop.
