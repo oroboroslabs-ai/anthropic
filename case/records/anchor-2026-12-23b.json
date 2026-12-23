@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-23",
+  "sequence": 2,
+  "purpose": "anchor: master artifact, parameter table, manifest",
+  "count": 10,
+  "files": [
+    {
+      "file": "00-INDEX.md",
+      "bytes": 4991,
+      "sha": "d4dde9f878111d757af5fdce618cc3ed74aa09aecf070ca045281d8e4d687dcf"
+    },
+    {
+      "file": "01-IC3-NARRATIVE.md",
+      "bytes": 1276,
+      "sha": "db0e3e27c71c1fb6dbb55f12c196d7a1998ca53a12c97606db702ffecd6937ae"
+    },
+    {
+      "file": "02-EXHIBIT-MAP.csv",
+      "bytes": 1195,
+      "sha": "59c086c100561af98307a85de6c1f60a01015601e3133afec5d1c453a7a77ecc"
+    },
+    {
+      "file": "03-SUBMISSION.md",
+      "bytes": 1017,
+      "sha": "59f00d958695a979b2edcd477f3b2bce9ec830a1b979a09decb89124ce32f526"
+    },
+    {
+      "file": "04-ACCESS.md",
+      "bytes": 2715,
+      "sha": "858523af9c39e322930fd2c84e2742c4bdaeca572287dd8d00bf2014864adeab"
+    },
+    {
+      "file": "05-TOOLING.md",
+      "bytes": 2012,
+      "sha": "04d0ffeada6c60028712156588d67c866e6b12c189ebcf0e5f64453b389c0ff3"
+    },
+    {
+      "file": "06-DISCLOSURE-BOUNDARY.md",
+      "bytes": 2940,
+      "sha": "5b356fd9cb2878b626cc7e80e7ef2f01f61875dcc6ecdcc7fbfa2cd4223a38fd"
+    },
+    {
+      "file": "07-DATED-CORPUS.md",
+      "bytes": 1701,
+      "sha": "589f3147f9b5e6118ea17f0d5e67de6562968c5946ed84d169aef99392abf572"
+    },
+    {
+      "file": "08-REPOSITORY-LEDGER.md",
+      "bytes": 3524,
+      "sha": "ad70097ef66a25d12592f1a3db3425c3799f5b99d2a276f5d15f123a8091f6ad"
+    },
+    {
+      "file": "MASTER.md",
+      "bytes": 4231,
+      "sha": "e23dce5505a7410ac291fa731719ff56c71d5ca13276e7e351db5e2370c79618"
+    }
+  ]
+}
