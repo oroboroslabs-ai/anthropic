@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical Compression — the measured ceiling | Oroboros / Anthropic</title>
+<meta name="description" content="A measured, reproducible survey of model compression: int4, int3, low-rank SVD and a per-tensor policy, on all 1,084 tensors, with per-tensor cosine and byte counts.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/evidence/site.css">
+<link rel="stylesheet" href="../assets/evidence/evidence.css">
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<style>
+  .ep-code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#1b1a17;background:#f3f1ec;
+    border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0 18px;white-space:pre}
+  html:not(.light) .ep-code{background:#141414;color:#EDEBE6;border-color:#2B2C2D}
+  .ep-table code{font-family:var(--mono);font-size:.92em}
+  .num{font-variant-numeric:tabular-nums}
+</style>
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header><div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Compression</span>
+<nav class="ep-subbar-nav">
+<a href="index.html" class="here">OVERVIEW</a>
+<a href="method.html">METHOD</a>
+<a href="../evidence.html">PROOF</a>
+<a href="../core/protocol.html">PROTOCOL</a>
+</nav>
+<a class="ep-subbar-home" href="../index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+<main>
+<div class="container ep-wrap">
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · DOCUMENT OA-CX-2026-12-23 · PHYSICAL COMPRESSION</div>
+    <h1 class="ep-h1">Physical Compression.<br><span class="hl" style="color:inherit">The measured ceiling.</span></h1>
+    <p class="ep-sub">A reproducible survey of what compression actually does to a model — int4, int3, low‑rank SVD and a per‑tensor policy, run across all 1,084 tensors, with a cosine and a byte count for every tensor.</p>
+
+    <table class="ep-control" aria-label="Document control">
+      <tr><td>Document ID</td><td class="ep-mono">OA-CX-2026-12-23</td></tr>
+      <tr><td>Classification</td><td>Public release · measurements only</td></tr>
+      <tr><td>Model</td><td>GL‑7 · glm‑4‑9b‑4bit (already 4‑bit on disk, 6.70 GB)</td></tr>
+      <tr><td>Tensors</td><td>1,084 of 1,084 — every tensor, individually scored</td></tr>
+      <tr><td>Rule</td><td>No ratio is published without its fidelity. No configuration is published without a rerun script.</td></tr>
+      <tr><td>Verification</td><td>Index and card hashes below; reconstruction by matmul; cosine computed against the original</td></tr>
+    </table>
+
+    <div class="ep-banner">
+      <span>Every tensor scored</span>
+      <span>Ratio with fidelity</span>
+      <span>Reproducible in minutes</span>
+      <span>No method withheld by the numbers</span>
+    </div>
+  </header>
+
+  <div class="ep-layout">
+    <aside class="ep-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <a href="#claim">1 · What this is</a>
+      <a href="#results">2 · Results</a>
+      <a href="#peak">3 · Where 277× lives</a>
+      <a href="#collapse">4 · Why the model limits it</a>
+      <a href="#fidelity">5 · Fidelity record</a>
+      <a href="#reproduce">6 · Reproduce</a>
+      <a href="#limits">7 · Limits</a>
+      <a href="method.html">Method →</a>
+      <a href="../evidence.html">Evidence →</a>
+    </aside>
+
+    <div>
+      <section class="ep-sec" id="claim">
+        <h2 class="ep-h2"><span class="ep-num">01</span>What this is</h2>
+        <p class="ep-p ep-lead">Compression is not one number. It is a curve: how many bytes you remove, and what you lose doing it. This document measures that curve on a real model, tensor by tensor, and publishes both axes.</p>
+        <p class="ep-p">Two families were tested: <strong>bit‑width</strong> (int4, int3 in 64‑value groups with fp16 scales) and <strong>rank</strong> (truncated SVD, int8 factors). Both are followed by entropy coding. A third, per‑tensor policy chooses between them by stratum. The φ‑harmonic basis was tested separately and behaves as an orthonormal transform equivalent to DCT.</p>
+        <div class="ep-callout"><strong>Two denominators, always.</strong> A ratio against fp16 flatters any method — the shipped model is already 4‑bit. Every result below is reported against fp16 and against the model as shipped.</div>
+      </section>
+
+      <section class="ep-sec" id="results">
+        <h2 class="ep-h2"><span class="ep-num">02</span>Results</h2>
+        <table class="ep-table">
+          <thead><tr><th>Configuration</th><th class="c">Payload</th><th class="c">vs fp16</th><th class="c">vs shipped</th><th class="c">Worst cos</th><th class="c">Mean cos</th></tr></thead>
+          <tbody>
+            <tr><td>int4 group‑64 + zstd (mixed policy)</td><td class="c num">5.32 GB</td><td class="c num">2.05×</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c num">—</td></tr>
+            <tr><td>int3 group‑64 + zstd</td><td class="c num">1.70 GB</td><td class="c num">6.40×</td><td class="c num">3.93×</td><td class="c num">0.905</td><td class="c num">0.984</td></tr>
+            <tr><td>rank‑16 SVD on every tensor</td><td class="c num">141.5 MB</td><td class="c num">77.0×</td><td class="c num">47×</td><td class="c num"><strong>0.181</strong></td><td class="c num">0.984</td></tr>
+            <tr><td><strong>policy v2</strong> — embedding + head lossless, attention r16, MLP r64</td><td class="c num"><strong>2.09 GB</strong></td><td class="c num"><strong>5.22×</strong></td><td class="c num"><strong>3.21×</strong></td><td class="c num">0.899</td><td class="c num">0.986</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">The third row is the honest warning: 47× is available, and the model is dead — the embedding tensor reconstructs at cosine 0.18. The fourth row is the best configuration measured at usable fidelity.</p>
+      </section>
+
+      <section class="ep-sec" id="peak">
+        <h2 class="ep-h2"><span class="ep-num">03</span>Where 277× lives</h2>
+        <p class="ep-p">A single weight matrix, factorised at rank 16 with int8 factors and zstd:</p>
+        <table class="ep-table">
+          <thead><tr><th>Tensor</th><th class="c">Shape</th><th class="c">Rank 16</th><th class="c">Rank 32</th><th class="c">Rank 64</th></tr></thead>
+          <tbody>
+            <tr><td>Layer 0 · QKV</td><td class="c ep-mono">4096×2304</td><td class="c"><strong>269.6×</strong><br>cos 0.966</td><td class="c">130.7×<br>0.967</td><td class="c">65.9×<br>0.969</td></tr>
+            <tr><td>Layer 0 · MLP up</td><td class="c ep-mono">4096×13696</td><td class="c"><strong>493.5×</strong><br>cos 0.900</td><td class="c">242.3×<br>0.901</td><td class="c">119.8×<br>0.902</td></tr>
+            <tr><td>Layer 0 · MLP down</td><td class="c ep-mono">4096×6848</td><td class="c"><strong>468.8×</strong><br>cos 0.898</td><td class="c">234.5×<br>0.899</td><td class="c">116.2×<br>0.901</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout ok"><strong>Why it works.</strong> The spectrum is dominated by one direction: σ₁ = 370,198 against σ₂ = 8,775 — a ratio of 42. The top 16 singular values hold 93.2 % of the energy. Storing 16 columns instead of 2,304 is a factor of ~270 before any compression. This is not a trick; it is the spectrum.</div>
+      </section>
+
+      <section class="ep-sec" id="collapse">
+        <h2 class="ep-h2"><span class="ep-num">04</span>Why the model limits it</h2>
+        <p class="ep-p">The ratio lives in the attention and MLP matrices. The model is held by two tensors that are not low‑rank: the embedding and the output head. They are 2.5 GB of the 6.70 GB shipped, and at rank 16 they reconstruct at cosine 0.18 — a dead model.</p>
+        <table class="ep-table">
+          <thead><tr><th>Choice</th><th class="c">Payload</th><th class="c">vs shipped</th><th class="c">Model state</th></tr></thead>
+          <tbody>
+            <tr><td>Compress everything, rank 16</td><td class="c num">141.5 MB</td><td class="c num">47×</td><td>dead — embedding cos 0.18</td></tr>
+            <tr><td>Keep embedding and head lossless</td><td class="c num">2.09 GB</td><td class="c num">3.21×</td><td>usable fidelity — worst cos 0.899</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">That is the whole finding: <strong>277× is a matrix number; the model caps it.</strong> Anyone quoting a model‑level ratio in the hundreds is quoting a configuration that does not load a working model.</p>
+      </section>
+
+      <section class="ep-sec" id="fidelity">
+        <h2 class="ep-h2"><span class="ep-num">05</span>Fidelity record</h2>
+        <p class="ep-p">Cosine similarity per tensor, computed after reconstruction, against the original:</p>
+        <table class="ep-table">
+          <thead><tr><th>Configuration</th><th class="c">Mean</th><th class="c">Median</th><th class="c">Min</th><th class="c">&lt; 0.95</th><th class="c">&lt; 0.90</th></tr></thead>
+          <tbody>
+            <tr><td>int3 group‑64</td><td class="c num">0.9840</td><td class="c num">0.9894</td><td class="c num">0.9054</td><td class="c num">79</td><td class="c num">0</td></tr>
+            <tr><td>policy v2</td><td class="c num">0.9855</td><td class="c num">1.0000</td><td class="c num">0.8986</td><td class="c num">159</td><td class="c num">54</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Byte‑weighted cosine for policy v2 is 0.926: the tensors that carry the most bytes are the ones closest to lossless, because the embedding and head are stored intact.</p>
+      </section>
+
+      <section class="ep-sec" id="reproduce">
+        <h2 class="ep-h2"><span class="ep-num">06</span>Reproduce</h2>
+        <pre class="ep-code">python physical_compress.py        # int4 mixed policy      -> physical-card.json
+python physical_compress3.py       # int3 group-64 + zstd   -> physical-card-int3.json
+python lowrank_compress.py --rank 16   # SVD on everything  -> lowrank-card.json
+python lowrank_policy.py           # fidelity-first policy  -> policy-card.json</pre>
+        <table class="ep-table">
+          <thead><tr><th>Artifact</th><th class="c">SHA‑256</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">physical-card.json</td><td class="c ep-mono">8932bd32…</td></tr>
+            <tr><td class="ep-mono">physical-card-int3.json</td><td class="c ep-mono">0bef6c6d…</td></tr>
+            <tr><td class="ep-mono">lowrank-card.json</td><td class="c ep-mono">47e58a94…</td></tr>
+            <tr><td class="ep-mono">policy-card.json</td><td class="c ep-mono">7f36046e…</td></tr>
+            <tr><td class="ep-mono">lowrank_compress.py</td><td class="c ep-mono">7c5c1152…</td></tr>
+            <tr><td class="ep-mono">lowrank_policy.py</td><td class="c ep-mono">e64fb458…</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Each payload ships an index with, per tensor: file, shape, rank, method, input bytes, output bytes, cosine. Nothing here is a summary; the index is the record.</p>
+      </section>
+
+      <section class="ep-sec" id="limits">
+        <h2 class="ep-h2"><span class="ep-num">07</span>Limits</h2>
+        <ul class="ep-ul">
+          <li><strong>Behaviour is not measured.</strong> Cosine 0.926 byte‑weighted does not prove the suite passes. The reconstructed model must run before any capability claim.</li>
+          <li><strong>One model.</strong> GL‑7 only. Ratios vary with spectrum; a different model will produce a different curve.</li>
+          <li><strong>No 300×.</strong> The information budget does not allow it at usable fidelity, and no configuration measured here approaches it.</li>
+          <li><strong>The method is not hidden.</strong> Low‑rank factorisation is public knowledge; the numbers are the contribution, not the trick.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site">
+    <div class="container frow">
+        <p>Physical Compression · /A Oroboros <span class="foth">/ Anthropic</span> · OA-CX-2026-12-23</p>
+        <div class="flinks">
+            <a href="method.html">Method</a>
+            <a href="../evidence.html">Evidence</a>
+            <a href="../core/protocol.html">Protocol</a>
+            <a href="../case/self-healing.html">Self-healing</a>
+        </div>
+        <p>measured · per-tensor cosine · two denominators · reproduce in minutes</p>
+    </div>
+</footer>
+
+<a href="#top" class="ep-top" aria-label="Back to top">↑ Top</a>
+<script src="../assets/evidence/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compression Method — rank, bits, policy | Oroboros / Anthropic</title>
+<meta name="description" content="The compression method: rank-16 SVD, int4/int3 group quantisation, entropy coding, and a per-tensor policy — with the storage formulas and the measured curves.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/evidence/site.css">
+<link rel="stylesheet" href="../assets/evidence/evidence.css">
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<style>
+  .ep-code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#1b1a17;background:#f3f1ec;
+    border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0 18px;white-space:pre}
+  html:not(.light) .ep-code{background:#141414;color:#EDEBE6;border-color:#2B2C2D}
+  .ep-table code{font-family:var(--mono);font-size:.92em}
+  .num{font-variant-numeric:tabular-nums}
+</style>
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header><div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Compression</span>
+<nav class="ep-subbar-nav">
+<a href="index.html">OVERVIEW</a>
+<a href="method.html" class="here">METHOD</a>
+<a href="../evidence.html">PROOF</a>
+<a href="../core/protocol.html">PROTOCOL</a>
+</nav>
+<a class="ep-subbar-home" href="../index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+<main>
+<div class="container ep-wrap">
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · DOCUMENT OA-CX-2026-12-23 · COMPRESSION METHOD</div>
+    <h1 class="ep-h1">Method.<br><span style="color:inherit">Rank, bits, policy.</span></h1>
+    <p class="ep-sub">Every result on the overview page comes from one of two families — rank truncation or bit width — followed by entropy coding. This page states the algorithms exactly, with the storage formulas, so the numbers can be recomputed independently.</p>
+  </header>
+
+  <div class="ep-layout">
+    <aside class="ep-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <a href="#rank">1 · Rank truncation</a>
+      <a href="#bits">2 · Bit width</a>
+      <a href="#policy">3 · Per-tensor policy</a>
+      <a href="#phi">4 · φ in the stack</a>
+      <a href="#fidelity">5 · Fidelity</a>
+      <a href="#reproduce">6 · Reproduce</a>
+      <a href="index.html">Results →</a>
+      <a href="../core/protocol.html">Protocol →</a>
+    </aside>
+
+    <div>
+      <section class="ep-sec" id="rank">
+        <h2 class="ep-h2"><span class="ep-num">01</span>Rank truncation</h2>
+        <p class="ep-p ep-lead">For a matrix <code>W ∈ ℝ^(m×n)</code>, keep the first <code>r</code> singular triplets: <code>W ≈ U_r · diag(S_r) · V_rᵀ</code>. Store the factors, not the matrix.</p>
+        <p class="ep-p">Storage before entropy coding: <code>(m + n) · r · 2 bytes</code> at fp16, or half that at int8 with one scale per factor. The ratio is therefore <code>m·n / ((m+n)·r)</code> — for a square matrix it is <code>n / 2r</code>; for a wide matrix it is better.</p>
+        <p class="ep-p">GL‑7 stores weights flattened; the first step is <code>W.reshape(4096, numel/4096)</code>. The rank is chosen by the spectrum, not by a target: at layer 0, σ₁/σ₂ = 42 and the top 16 values hold 93.2 % of the energy, which is why rank 16 gives ~270× on QKV and ~490× on the MLP blocks.</p>
+        <pre class="ep-code">q = clip(round(factor / scale), -127, 127)   # int8, one fp16 scale per factor
+blob = zstd(U_q + S_q + V_q + scales, level 9)
+W_hat = (U_q * su) @ diag(S_q * ss) @ (V_q * sv)</pre>
+        <div class="ep-callout warn"><strong>Rank is lossy by construction.</strong> Cosine is reported per tensor; rank 16 on a flat spectrum tensor is destructive (the embedding reconstructs at 0.18).</div>
+      </section>
+
+      <section class="ep-sec" id="bits">
+        <h2 class="ep-h2"><span class="ep-num">02</span>Bit width</h2>
+        <p class="ep-p">Grouped quantisation: split the flattened tensor into groups of 64, one fp16 scale per group, values clipped to the group's range, then zstd over the quantised bytes and the scales.</p>
+        <table class="ep-table">
+          <thead><tr><th>Variant</th><th class="c">Levels</th><th class="c">Scale</th><th class="c">Measured</th></tr></thead>
+          <tbody>
+            <tr><td>int4 group‑64 + zstd‑9</td><td class="c">−8…7</td><td class="c">max/7</td><td class="c">1.26× vs shipped · cos 0.967</td></tr>
+            <tr><td>int3 group‑64 + zstd‑9</td><td class="c">−4…3</td><td class="c">max/3.5</td><td class="c">3.93× vs shipped · cos 0.984 mean</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">The floor is the scale: one fp16 scale per 64 values costs 0.25 bits per weight before entropy coding. Wider groups save more scales and lose more fidelity; 64 was chosen as the working point.</p>
+      </section>
+
+      <section class="ep-sec" id="policy">
+        <h2 class="ep-h2"><span class="ep-num">03</span>Per-tensor policy</h2>
+        <p class="ep-p">The policy is the part that makes the ratio honest. It assigns a method by stratum, because the strata do not share a spectrum:</p>
+        <table class="ep-table">
+          <thead><tr><th>Stratum</th><th class="c">Method</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Embedding</td><td class="c">lossless (fp16 + zstd)</td><td>flat spectrum; rank truncation destroys it (cos 0.18)</td></tr>
+            <tr><td>Output head</td><td class="c">lossless</td><td>same; and it is the vocabulary projection</td></tr>
+            <tr><td>Attention</td><td class="c">rank 16 SVD + int8 + zstd</td><td>strongly low‑rank; cos 0.966</td></tr>
+            <tr><td>MLP</td><td class="c">rank 64 SVD + int8 + zstd</td><td>wider matrix, flatter spectrum; cos ~0.90 at r16, higher at r64</td></tr>
+            <tr><td>Norms, biases</td><td class="c">lossless</td><td>1‑D, tiny, high leverage on behaviour</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Policy v2 result: 2.09 GB, 3.21× against the shipped model, 5.22× against fp16, byte‑weighted cosine 0.926.</p>
+      </section>
+
+      <section class="ep-sec" id="phi">
+        <h2 class="ep-h2"><span class="ep-num">04</span>φ in the stack</h2>
+        <p class="ep-p">A φ‑shaped basis was tested as a transform stage: <code>M[i,j] = φ^(−|i−j|)·cos(2πij/64)</code>. As written it is not orthogonal, so it cannot invert, and repeated application (“amplification”) raises the nominal ratio while the reconstruction becomes uncorrelated with the input (cosine ≈ 0.01).</p>
+        <p class="ep-p">Orthonormalised — <code>Q = QR(M)</code> — it becomes a usable basis and lands where DCT lands:</p>
+        <table class="ep-table">
+          <thead><tr><th>Threshold</th><th class="c">φ‑basis (QR)</th><th class="c">DCT‑II</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">0.5σ</td><td class="c">1.42× · cos 0.984</td><td class="c">1.28× · 0.985</td></tr>
+            <tr><td class="ep-mono">1.0σ</td><td class="c">2.80× · 0.899</td><td class="c">2.62× · 0.897</td></tr>
+            <tr><td class="ep-mono">1.5σ</td><td class="c">6.49× · 0.743</td><td class="c">6.22× · 0.723</td></tr>
+            <tr><td class="ep-mono">2.0σ</td><td class="c">16.34× · 0.563</td><td class="c">18.06× · 0.504</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Conclusion: φ is a valid basis once orthogonalised, equivalent to DCT in practice. It is not the source of the high ratios; low‑rank structure is.</p>
+      </section>
+
+      <section class="ep-sec" id="fidelity">
+        <h2 class="ep-h2"><span class="ep-num">05</span>Fidelity</h2>
+        <p class="ep-p">Cosine similarity per tensor, computed against the original after reconstruction:</p>
+        <pre class="ep-code">cos(W, W_hat) = &lt;W, W_hat&gt; / (‖W‖ · ‖W_hat‖)</pre>
+        <p class="ep-p">Reported three ways: mean, median and minimum, plus the count below 0.95 and 0.90, and a byte‑weighted mean. A single average hides the tensors that break the model; the tail is the number that matters.</p>
+      </section>
+
+      <section class="ep-sec" id="reproduce">
+        <h2 class="ep-h2"><span class="ep-num">06</span>Reproduce</h2>
+        <pre class="ep-code">python lowrank_compress.py --rank 16
+python lowrank_policy.py
+python physical_compress3.py</pre>
+        <table class="ep-table">
+          <thead><tr><th>Artifact</th><th class="c">SHA‑256</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">LOWRANK-METHOD.md</td><td class="c ep-mono">6c4d43a4…</td></tr>
+            <tr><td class="ep-mono">lowrank_compress.py</td><td class="c ep-mono">7c5c1152…</td></tr>
+            <tr><td class="ep-mono">lowrank_policy.py</td><td class="c ep-mono">e64fb458…</td></tr>
+            <tr><td class="ep-mono">physical_compress3.py</td><td class="c ep-mono">abf647df…</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site">
+    <div class="container frow">
+        <p>Compression Method · /A Oroboros <span class="foth">/ Anthropic</span> · OA-CX-2026-12-23</p>
+        <div class="flinks">
+            <a href="index.html">Results</a>
+            <a href="../evidence.html">Evidence</a>
+            <a href="../core/protocol.html">Protocol</a>
+        </div>
+        <p>rank · bits · policy · per-tensor fidelity</p>
+    </div>
+</footer>
+
+<a href="#top" class="ep-top" aria-label="Back to top">↑ Top</a>
+<script src="../assets/evidence/app.js"></script>
+</body>
+</html>

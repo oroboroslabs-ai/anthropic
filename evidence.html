@@ -103,6 +103,7 @@
       <a href="#method">12 · Method and limits</a>
       <a href="#exhibits">13 · Exhibit index</a>
       <a href="#verify">14 · Verification</a>
+      <a href="#compression">15 · Compression</a>
       <a href="incident-one.html">Incident I · 512,000 lines →</a>
     </aside>
 
@@ -435,6 +436,24 @@
           line for the exhibit<br>result: match / mismatch</p></div>
         <p class="ep-p ep-small">No personal information, credentials, or machine paths are required for
           verification. The manifests and the files are self-contained in the archive.</p>
+      </section>
+
+      <section class="ep-sec" id="compression">
+        <h2 class="ep-h2"><span class="ep-num">15</span>Compression</h2>
+        <p class="ep-p">Physical compression is measured, not asserted. The compression record covers all 1,084
+          tensors of the model, with a cosine and a byte count per tensor, and reports every ratio against both
+          fp16 and the model as shipped.</p>
+        <table class="ep-table">
+          <thead><tr><th>Configuration</th><th class="c">Payload</th><th class="c">vs shipped</th><th class="c">Worst cos</th></tr></thead>
+          <tbody>
+            <tr><td>int4 group‑64 + zstd</td><td class="c num">5.32 GB</td><td class="c num">1.26×</td><td class="c num">0.967</td></tr>
+            <tr><td>int3 group‑64 + zstd</td><td class="c num">1.70 GB</td><td class="c num">3.93×</td><td class="c num">0.905</td></tr>
+            <tr><td>rank‑16 everywhere</td><td class="c num">141.5 MB</td><td class="c num">47×</td><td class="c num">0.181 (dead)</td></tr>
+            <tr><td>policy v2 — lossless embedding and head</td><td class="c num">2.09 GB</td><td class="c num">3.21×</td><td class="c num">0.899</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Full record: <a href="compression/index.html">Physical Compression — results</a> ·
+          <a href="compression/method.html">method</a>.</p>
       </section>
     </div>
   </div>
