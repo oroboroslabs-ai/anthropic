@@ -1,0 +1,99 @@
+{
+  "document": "OCP-1.0 conformance vectors",
+  "construction": {
+    "kdf": "HKDF-SHA-256",
+    "salt": "OCP-1.0",
+    "info": "label || 0x00 || context",
+    "aead": "AES-256-GCM",
+    "nonce_bits": 96
+  },
+  "inputs": {
+    "room_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "path_id": "706174682d30303031",
+    "window": 1234,
+    "counter": 1,
+    "nonce": "000102030405060708090a0b",
+    "member_pubs": [
+      "e30ba6c4f2c3ea519578ff28ebbf58eca5a2daf450d2263d98b1b916ccf2f66c",
+      "8c7cf67d1e006da73ee520127f76798c2961c96178b2f5e85d05a4b1e20b4226"
+    ],
+    "eph_priv": "f533d53cd0f0dc9a0e1996382665057218018e831764994951e62ad03e5a997d"
+  },
+  "vectors": [
+    {
+      "id": "V01",
+      "kind": "key",
+      "layer": "room",
+      "expect": "18e73d8a88d918124782ba57e47a88645a7ab8dd2f99c77e984198cdf1728026"
+    },
+    {
+      "id": "V02",
+      "kind": "key",
+      "layer": "path",
+      "expect": "b81e29b078d849dbb29b69fe7eb52b1b2ca9e8a118bd884196a9868db8693e17"
+    },
+    {
+      "id": "V03",
+      "kind": "key",
+      "layer": "epoch",
+      "expect": "dc6c2cc2183b4d8a96db7e36d8085411766080e49fc50d37b86eb212f1b8b0b7"
+    },
+    {
+      "id": "V04",
+      "kind": "key",
+      "layer": "msg",
+      "expect": "50f5d865200999f91df7be2813e1d26f11d8ad955914f430ef6bdcdde9d05584"
+    },
+    {
+      "id": "V05",
+      "kind": "epoch",
+      "current": 1234,
+      "frame": 1234,
+      "expect": true
+    },
+    {
+      "id": "V06",
+      "kind": "epoch",
+      "current": 1234,
+      "frame": 1233,
+      "expect": true
+    },
+    {
+      "id": "V07",
+      "kind": "epoch",
+      "current": 1234,
+      "frame": 1232,
+      "expect": false
+    },
+    {
+      "id": "V08",
+      "kind": "frame",
+      "index": 0,
+      "expect": "6206f59e0e0ae1b8c174788f76b81d95f8090ccc27699f176636f999bc6ee7bf"
+    },
+    {
+      "id": "V09",
+      "kind": "frame",
+      "index": 1,
+      "expect": "035d33f632c0be7cf94ef58b8d015d4fd2896a461bbe71e64ea011e6be6163cf"
+    },
+    {
+      "id": "V10",
+      "kind": "frame",
+      "index": 2,
+      "expect": "3f363bccbb5cc67dcae52f60aa79f5b519e7517d440abb102ac3aa3d07f09832"
+    },
+    {
+      "id": "V11",
+      "kind": "wrap",
+      "index": 0,
+      "expect": "df36e52a8db3bd3dc9e04d181f777c3098f10c167a7d137afa09086cb4cb0d5e"
+    },
+    {
+      "id": "V12",
+      "kind": "wrap",
+      "index": 1,
+      "expect": "9e972f7915b9322fdaa38944185a6ee1996bfcace8050c81d96dccd381dc506f"
+    }
+  ]
+}
