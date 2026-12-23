@@ -646,8 +646,9 @@ html.light .tp-page .hero h1.harness-heading,body.light .tp-page .hero h1.harnes
             <a class="btn" href="all-services.html">All services</a>
             <a class="btn" href="core/">Core reference</a>
             <a class="btn" href="tacops-updates.html">Updates</a>
+            <a class="btn" href="tacops-demo/">Open the demo</a>
           </div>
-          <p class="tp-meta"><span>technical operations</span><span>encrypted groups</span><span>local posting</span><span>proprietary</span><span>Windows · Linux · Docker</span><span>beta 2.1</span><span>created by the Architect</span></p>
+          <p class="tp-meta"><span>technical operations</span><span>encrypted groups</span><span>local posting</span><span>AGPL-3.0 client</span><span>Windows · Linux · Docker</span><span>beta 2.1</span><span>created by the Architect</span></p>
         </div>
         <div class="hero-visual">
           <a class="shotframe" href="#manual"><img src="assets/tacops/dashboard-reddit.png" width="1600" height="1000" alt="TacOps charcoal Reddit-style dashboard" decoding="async"></a>
@@ -692,6 +693,18 @@ Microsoft Defender: no threats · Authenticode: NotSigned · VirusTotal not subm
   </div>
 </section>
 
+<section class="tp-section" id="screens">
+  <div class="container">
+    <span class="eyebrow">IN USE</span>
+    <h2>The dashboard, as it runs.</h2>
+    <p class="tp-intro">Three surfaces from the current build. <a href="tacops-demo/">Open the static demo</a> — no server, no telemetry, and everything you do stays in your own browser.</p>
+    <div class="tp-grid two">
+      <div><div class="tp-frame"><a href="tacops-demo/" title="Open the static demo"><img src="assets/tacops/tacops-dashboard-commons.png" alt="TacOps dashboard with a signed group feed" loading="lazy"></a></div><div class="tp-cap">Dashboard — signed group feed</div></div>
+      <div><div class="tp-frame"><a href="tacops-demo/" title="Open the static demo"><img src="assets/tacops/tacops-dashboard-video.png" alt="TacOps dashboard with an inline video post and vault status" loading="lazy"></a></div><div class="tp-cap">Vault-encrypted post, inline video</div></div>
+      <div><div class="tp-frame"><a href="tacops-demo/" title="Open the static demo"><img src="assets/tacops/tacops-composer-vault.png" alt="TacOps composer with cover identity and group vault" loading="lazy"></a></div><div class="tp-cap">Composer, cover identity, vault</div></div>
+    </div>
+  </div>
+</section>
 <section class="tp-section" id="manual">
   <div class="container">
     <span class="eyebrow">MANUAL</span>
@@ -718,12 +731,12 @@ python server.py</div></div>
     <div class="tp-open">
       <span class="eyebrow">SOURCE · BY AGREEMENT</span>
       <h2>Run it. Keep it local. Credit the creator.</h2>
-      <p>TacOps and TotalControl are proprietary products of Oroboros / Anthropic; all rights reserved. They are not licensed for reuse. The communications protocol they implement is published separately under <a href="core/LICENSE-OAL-1.0.md">OAL-1.0</a>: private and noncommercial implementation is free; commercial use is by written agreement. Contributions are accepted by written agreement only.</p>
+      <p>TacOps is dual-licensed. The <strong>client source</strong> is published under <strong>AGPL-3.0-only</strong>: use it, study it, modify it and share it, including commercially, under AGPL terms. The <strong>communications protocol</strong> is published separately under <a href="core/LICENSE-OAL-1.0.md">OAL-1.0</a>: private and noncommercial implementation is free; commercial use is by written agreement. The <strong>name, marks and official builds</strong> are reserved — public forks must rename. A written commercial licence is available for closed-source use.</p>
       <ul>
         <li>Keep the local-first guarantee: no telemetry, no silent posting, no credential collection.</li>
         <li>Keep the group and vault model; proposals that weaken it need maintainer review.</li>
         <li>Credit the Architect / creator of TacOps in any permitted deployment.</li>
-        <li>The name and marks remain reserved; there is no public source license and no fork right.</li>
+        <li>The name and marks remain reserved; the code licence grants no trademark rights, and public forks must rename.</li>
       </ul>
       <div class="tp-actions"><a class="btn primary" href="#manual">Read the manual</a><a class="btn" href="all-services.html">Services</a><a class="btn" href="core/">Core reference</a></div>
     </div>
@@ -734,7 +747,7 @@ python server.py</div></div>
   <div class="container">
     <span class="eyebrow">GET TACOPS</span>
     <h2>Run it locally. Build the binary.</h2>
-    <p class="tp-intro">Documentation and verified digests are published; source is proprietary. Signed binaries require a code-signing certificate and VirusTotal review before they are offered as trusted.</p>
+    <p class="tp-intro">Documentation and verified digests are published; the client source is published under AGPL-3.0. Signed binaries require a code-signing certificate and VirusTotal review before they are offered as trusted.</p>
     <div class="tp-actions"><a class="btn primary" href="#manual">Manual</a><a class="btn" href="#verify">Verified build</a><a class="btn" href="core/">Core reference</a></div>
     <div class="tp-note">TacOps is local-only by design. There is no public hosted tenant. Do not expose the current server beyond 127.0.0.1 without TLS, authentication, and moderation.</div>
   </div>
@@ -744,7 +757,7 @@ python server.py</div></div>
 
 <footer class="site">
     <div class="container frow">
-        <p>TacOps · technical operations · decentralized communications · proprietary · local-first</p>
+        <p>TacOps · technical operations · decentralized communications · AGPL-3.0 client · OAL-1.0 protocol · local-first</p>
         <div class="flinks">
             <a href="index.html">Harness</a>
             <a href="harness.html">Download</a> <a href="jhanna.html">JHANNA</a> <a href="shop.html">SHOP</a>
