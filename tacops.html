@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TacOps — Technical Operations | Decentralized Communications Dashboard</title>
-<meta name="description" content="TacOps — Technical Operations for decentralized communications. A local-first dashboard with encrypted groups, local posting and native TikTok/YouTube/Drive playback. Self-hosted, no accounts, no telemetry.">
+<title>TacOps Beta 2.1 — Technical Operations | Decentralized Communications Dashboard</title>
+<meta name="description" content="TacOps Beta 2.1 — Technical Operations for decentralized communications. A local-first dashboard with encrypted groups, local posting and native TikTok/YouTube/Drive playback. Self-hosted, no accounts, no telemetry.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
 <script>try{var v=null;try{v=localStorage.getItem("oa-theme")}catch(e){}if(v!=="light"&&v!=="dark"){try{var m=document.cookie.match(/(?:^|;\s*)oa-theme=(light|dark)/);v=m?m[1]:null}catch(e){v=null}}if(v==="light")document.documentElement.classList.add("light")}catch(e){}</script>
@@ -638,7 +638,7 @@ html.light .tp-page .hero h1.harness-heading,body.light .tp-page .hero h1.harnes
     <div class="hero tp-hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow tp-kicker">TACOPS · TECHNICAL OPERATIONS · LOCAL-FIRST</span>
+          <span class="eyebrow tp-kicker">TACOPS · TECHNICAL OPERATIONS · BETA 2.1</span>
           <h1 class="harness-heading">TacOps</h1>
           <p class="ds-text-body hero-lede tp-lede">Technical Operations for decentralized communications. A charcoal Reddit-style dashboard for groups that own their posts, their keys, and their feed.</p>
           <div class="hero-cta">
@@ -646,17 +646,17 @@ html.light .tp-page .hero h1.harness-heading,body.light .tp-page .hero h1.harnes
             <a class="btn" href="all-services.html">All services</a>
             <a class="btn" href="core/">Core reference</a>
           </div>
-          <p class="tp-meta"><span>technical operations</span><span>encrypted groups</span><span>local posting</span><span>proprietary</span><span>Windows · Linux · Docker</span><span>created by the Architect</span></p>
+          <p class="tp-meta"><span>technical operations</span><span>encrypted groups</span><span>local posting</span><span>proprietary</span><span>Windows · Linux · Docker</span><span>beta 2.1</span><span>created by the Architect</span></p>
         </div>
         <div class="hero-visual">
           <a class="shotframe" href="#manual"><img src="assets/tacops/dashboard-reddit.png" width="1600" height="1000" alt="TacOps charcoal Reddit-style dashboard" decoding="async"></a>
         </div>
       <div id="verify" style="max-width:760px;margin:20px 0 0;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--text-muted);text-align:left;word-break:break-all">
-<b style="color:var(--text-secondary)">VERIFIED BUILD · SHA-256</b><br>
+<b style="color:var(--text-secondary)">RELEASE · BETA 2.1</b><br>Windows EXE (installer) · Windows ZIP (portable) · Linux source (tarball). Digests below are for the last published artifacts; the 2.1 archives publish their own.<br><br><b style="color:var(--text-secondary)">VERIFIED BUILD · SHA-256</b><br>
 Windows EXE&nbsp; 0F9F2957EA28EA19137A086FF1B94F4A689F6A536A0F6369CBA6EBB0D0EEB63B<br>
 Windows ZIP&nbsp; BE2C4A8AE8D3BC6F37637BC479FA6A7FCC492B065EB0E874D585C294400249B1<br>
 Linux source&nbsp; AE39CD40607271A4EAFB756EC2DD6F0F7A2CF6A19F77ECB2B3FDE830821B2173<br>
-Microsoft Defender: no threats · Authenticode: NotSigned · VirusTotal not submitted
+Microsoft Defender: no threats · Authenticode: NotSigned · VirusTotal not submitted<br><br><b style="color:var(--text-secondary)">VERIFY LOCALLY</b><br>certutil -hashfile TacOps-Setup.exe SHA256<br>Get-FileHash .\TacOps.zip -Algorithm SHA256
 </div>
       </div>
       <div class="hero-edge" aria-hidden="true"></div>
@@ -673,7 +673,7 @@ Microsoft Defender: no threats · Authenticode: NotSigned · VirusTotal not subm
       <div class="tp-card"><h3>Charcoal Reddit feel</h3><p>Communities rail, vote rails, Hot / New / Top, post cards, and a Shorts filter. The same app switches to the original Glass skin.</p><div class="tp-small">reddit / glass</div></div>
       <div class="tp-card"><h3>Encrypted groups</h3><p>Group keys are generated automatically, wrapped to members with X25519, and used to seal local posts with AES-256-GCM.</p><div class="tp-small">X25519 · HKDF ×4 · AES-256-GCM</div></div>
       <div class="tp-card"><h3>Local by default</h3><p>No telemetry, no hosted tenant, no silent posting. The server binds to 127.0.0.1; the EXE starts it and opens the dashboard.</p><div class="tp-small">local-first · no accounts</div></div>
-      <div class="tp-card"><h3>P2P, key to key · BETA</h3><p>Room-code WebRTC chat derives its own quad-layer HKDF session key from ECDH. Signaling passes through the local server; messages do not.</p><div class="tp-small">ECDH · HKDF ×4 · AES-256-GCM</div></div>
+      <div class="tp-card"><h3>P2P, key to key · BETA 2.1</h3><p>Room-code WebRTC chat derives its own quad-layer HKDF session key from ECDH. Signaling passes through the local server; messages do not.</p><div class="tp-small">ECDH · HKDF ×4 · AES-256-GCM</div></div>
     </div>
   </div>
 </section>
