@@ -1,5 +1,5 @@
 OCP-1.0 spec freeze
 file: core/protocol.html
-sha256: c973c1a45d89028b8d0c809e95a2b3e4c1b4de4bdfb1439cfcc239f23de673dc
+sha256: efde4bfda6483371836d709dc4d19288fa8989ac04156d9400b184de6de55597
 frozen: 2026-12-23
 rule: any edit requires v1.1
