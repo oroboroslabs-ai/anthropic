@@ -27,6 +27,7 @@
     { label: 'VOICE', href: 'claude-communications/', key: 'voice' },
     { label: 'CHAT', href: 'chat-anthropic.html', key: 'chat' },
     { label: 'CLAUDE DESKTOP', href: 'claude-desktop.html', key: 'desktop' },
+    { label: 'TACOPS', href: 'tacops.html', key: 'tacops' },
     { label: 'MANUAL', href: 'operations.html', key: 'manual' },
     { label: 'SHOP', href: 'shop.html', key: 'shop' },
   { label: keepLegacy ? 'DOCKER SUBSTRATA ACCESS LAYER (DSAL)' : 'DSAL', href: 'dslc.html', key: 'dslc' }

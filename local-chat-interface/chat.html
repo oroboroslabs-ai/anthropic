@@ -1612,7 +1612,7 @@ async function generateWebsite() {
     let html = full.replace(/^```html\s*\n?/i,'').replace(/^```\s*\n?/m,'').replace(/```\s*$/m,'').trim();
     if (!html.toLowerCase().includes('<!doctype') && !html.toLowerCase().includes('<html')) {
       html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Generated</title><link rel="stylesheet" href="../shared-header.css">
-</head><body data-app="true">${html}<script src="../shared-header.js?v=20261222" defer></script>
+</head><body data-app="true">${html}<script src="../shared-header.js?v=20261223" defer></script>
 </body></html>`;
     }
     lastWebsiteHtml = html;
@@ -1700,6 +1700,6 @@ const _orig_appendBubble = appendBubble;
   document.querySelectorAll('[data-theme-toggle]').forEach(function(b){ paint(b); b.addEventListener('click',cycle); });
 })();
 </script>
-<script src="../shared-header.js?v=20261222" defer></script>
+<script src="../shared-header.js?v=20261223" defer></script>
 </body>
 </html>
