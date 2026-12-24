@@ -163,7 +163,7 @@ python lowrank_policy.py           # fidelity-first policy  -> policy-card.json<
           </tbody>
         </table>
         <p class="ep-p ep-small">Each payload ships an index with, per tensor: file, shape, rank, method, input bytes, output bytes, cosine. Nothing here is a summary; the index is the record.</p>
-        <div class="ep-callout"><strong>Portable copies.</strong> This record also exists independently of the site: <a href="standalone.html">standalone single file</a> (self&#8209;contained, no assets) and <a href="STANDARD.md">STANDARD.md</a> (plain text, SHA&#8209;256 <span class="ep-mono">68526efc&hellip;</span>).</div>
+        <div class="ep-callout"><strong>Portable copies.</strong> This record also exists independently of the site: <a href="standalone.html">standalone single file</a> (self&#8209;contained, no assets) and <a href="STANDARD.md">STANDARD.md</a> (plain text, SHA&#8209;256 <span class="ep-mono">c02806ac&hellip;</span>).</div>
       </section>
 
       <section class="ep-sec" id="limits">
@@ -189,6 +189,19 @@ python lowrank_policy.py           # fidelity-first policy  -> policy-card.json<
         </table>
         <div class="ep-callout warn"><strong>Why no model-level row.</strong> The embedding, the output head and the 1‑D tensors are stored lossless and total ~2.0 GB. That is a hard floor of about 3.3× against the shipped model. No configuration at 127×, 147× or 247× can exist model-wide — the floor is above the target.</div>
         <p class="ep-p ep-small">So “247× may function” is right about the matrix and wrong about the model. 247× and 277× are the same geometry: QKV ~0.965, MLP ~0.900. Whether that is functional is a behaviour question, and the embedding is what stops it from being a model.</p>
+
+        <h3 class="ep-h3" style="margin-top:26px">The MLP ceiling</h3>
+        <p class="ep-p">The MLP cosine is not a tuning point — it is the shape of the spectrum. Measured on layer 0, pushing rank up buys almost nothing while costing ratio:</p>
+        <table class="ep-table">
+          <thead><tr><th>Rank</th><th class="c">MLP up ratio</th><th class="c">cos</th><th class="c">MLP down ratio</th><th class="c">cos</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">48</td><td class="c num">161×</td><td class="c num">0.902</td><td class="c num">157×</td><td class="c num">0.901</td></tr>
+            <tr><td class="ep-mono">64</td><td class="c num">121×</td><td class="c num">0.903</td><td class="c num">118×</td><td class="c num">0.902</td></tr>
+            <tr><td class="ep-mono">128</td><td class="c num">61×</td><td class="c num">0.906</td><td class="c num">59×</td><td class="c num">0.906</td></tr>
+            <tr><td class="ep-mono">256</td><td class="c num">30×</td><td class="c num">0.912</td><td class="c num">29×</td><td class="c num">0.912</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>Verdict on 127–147×.</strong> Not viable. The MLP is two‑thirds of the weights and plateaus at cosine 0.91 even at 30× — the tail beyond 256 singular values still holds ~9 % of the energy. And at equal size, int3 beats low‑rank outright: 1.70 GB at mean cosine 0.984, against 2.05 GB at 0.900. Rank truncation is the wrong tool for this model.</div>
       </section>
     </div>
   </div>

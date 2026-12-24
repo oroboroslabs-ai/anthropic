@@ -87,6 +87,19 @@ spectral tail, not the rank. No model-level row exists because embedding, output
 and 1-D tensors are stored lossless at ~2.0 GB, a hard floor of about 3.3x against the
 shipped model.
 
+### The MLP ceiling (layer 0)
+
+| Rank | MLP up ratio | cos | MLP down ratio | cos |
+|---|---|---|---|---|
+| 48 | 161x | 0.902 | 157x | 0.901 |
+| 64 | 121x | 0.903 | 118x | 0.902 |
+| 128 | 61x | 0.906 | 59x | 0.906 |
+| 256 | 30x | 0.912 | 29x | 0.912 |
+
+Verdict on 127-147x: not viable. The MLP is two-thirds of the weights and plateaus at
+cosine 0.91 even at 30x. At equal size int3 wins outright: 1.70 GB at mean 0.984 vs 2.05 GB
+at 0.900. Rank truncation is the wrong tool for this model.
+
 ## Links
 
 - Results: https://oroboroslabs-ai.github.io/anthropic/compression/
