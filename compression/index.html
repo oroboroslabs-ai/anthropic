@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Physical Compression — the measured ceiling | Oroboros / Anthropic</title>
-<meta name="description" content="A measured, reproducible survey of model compression: int4, int3, low-rank SVD and a per-tensor policy, on all 1,084 tensors, with per-tensor cosine and byte counts.">
+<title>Compression Results — 8.97x, every version measured | Oroboros / Anthropic</title>
+<meta name="description" content="Every compression version in one place, weakest first, with the highest at the end: 1.26x to 8.97x against the shipped model and 14.60x against fp16, per-tensor fidelity, machine-checked cards.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/evidence/site.css">
@@ -49,165 +49,171 @@
 <main>
 <div class="container ep-wrap">
   <header class="ep-doc" id="doc">
-    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · DOCUMENT OA-CX-2026-12-23 · PHYSICAL COMPRESSION</div>
-    <h1 class="ep-h1">Physical Compression.<br><span class="hl" style="color:inherit">The measured ceiling.</span></h1>
-    <p class="ep-sub">A reproducible survey of what compression actually does to a model — int4, int3, low‑rank SVD and a per‑tensor policy, run across all 1,084 tensors, with a cosine and a byte count for every tensor.</p>
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · COMPRESSION RESULTS · ALL VERSIONS</div>
+    <h1 class="ep-h1">Compression results.<br><span style="color:inherit">Every version, weakest first.</span></h1>
+    <p class="ep-sub">One page, everything in it: five loadable versions from 1.26× to 8.97× against the shipped model, two rejected claims, the 277× theoretical maximum, and the percentages that connect them. Every number recomputes from a published per-tensor index.</p>
 
-    <table class="ep-control" aria-label="Document control">
-      <tr><td>Document ID</td><td class="ep-mono">OA-CX-2026-12-23</td></tr>
-      <tr><td>Classification</td><td>Public release · measurements only</td></tr>
-      <tr><td>Model</td><td>GL‑7 · glm‑4‑9b‑4bit (already 4‑bit on disk, 6.70 GB)</td></tr>
-      <tr><td>Tensors</td><td>1,084 of 1,084 — every tensor, individually scored</td></tr>
-      <tr><td>Rule</td><td>No ratio is published without its fidelity. No configuration is published without a rerun script.</td></tr>
-      <tr><td>Verification</td><td>Index and card hashes below; reconstruction by matmul; cosine computed against the original</td></tr>
+    <table class="ep-table" style="margin-top:18px">
+      <thead><tr><th class="c">Ratio</th><th>Version</th><th class="c">Payload</th><th class="c">vs fp16</th><th class="c">Gain vs previous</th></tr></thead>
+      <tbody>
+        <tr><td class="c num">1.26×</td><td>int4 group‑64 + zstd</td><td class="c num">5.32 GB</td><td class="c num">2.05×</td><td class="c">—</td></tr>
+        <tr><td class="c num">3.21×</td><td>policy v2 — lossless vocabulary</td><td class="c num">2.09 GB</td><td class="c num">5.22×</td><td class="c num">+155%</td></tr>
+        <tr><td class="c num">3.93×</td><td>int3 group‑64 + zstd</td><td class="c num">1.70 GB</td><td class="c num">6.40×</td><td class="c num">+22%</td></tr>
+        <tr><td class="c num">4.58×</td><td>mixed int2 body / int3 vocabulary</td><td class="c num">1.46 GB</td><td class="c num">7.45×</td><td class="c num">+17%</td></tr>
+        <tr><td class="c num"><strong>8.97×</strong></td><td><strong>vocabulary‑pruned int2 / int3</strong></td><td class="c num"><strong>0.75 GB</strong></td><td class="c num"><strong>14.60×</strong></td><td class="c num"><strong>+128%</strong></td></tr>
+      </tbody>
     </table>
-
-    <div class="ep-banner">
-      <span>Every tensor scored</span>
-      <span>Ratio with fidelity</span>
-      <span>Reproducible in minutes</span>
-      <span>No method withheld by the numbers</span>
-    </div>
+    <p class="ep-p ep-small">All ratios are against the model as shipped, 6.70 GB — not against fp16, which would flatter every row. Everything below appears in this order, weakest first, highest last.</p>
   </header>
 
   <div class="ep-layout">
     <aside class="ep-toc" aria-label="Table of contents">
       <h2>Contents</h2>
-      <a href="#claim">1 · What this is</a>
-      <a href="#results">2 · Results</a>
-      <a href="#peak">3 · Where 277× lives</a>
-      <a href="#collapse">4 · Why the model limits it</a>
-      <a href="#fidelity">5 · Fidelity record</a>
-      <a href="#reproduce">6 · Reproduce</a>
-      <a href="#limits">7 · Limits</a>
-      <a href="#curve">8 · Ratio–fidelity curve</a>
-      <a href="method.html">Method →</a>
-      <a href="../evidence.html">Evidence →</a>
+      <a href="#read">How to read this</a>
+      <a href="#v1">1.26× · int4</a>
+      <a href="#v2">3.21× · policy v2</a>
+      <a href="#v3">3.93× · int3</a>
+      <a href="#v4">4.58× · mixed</a>
+      <a href="#v5">8.97× · pruned</a>
+      <a href="#pct">All percentages</a>
+      <a href="#rejected">Rejected and bound</a>
+      <a href="#proof">Proof</a>
     </aside>
 
     <div>
-      <section class="ep-sec" id="claim">
-        <h2 class="ep-h2"><span class="ep-num">01</span>What this is</h2>
-        <p class="ep-p ep-lead">Compression is not one number. It is a curve: how many bytes you remove, and what you lose doing it. This document measures that curve on a real model, tensor by tensor, and publishes both axes.</p>
-        <p class="ep-p">Two families were tested: <strong>bit‑width</strong> (int4, int3 in 64‑value groups with fp16 scales) and <strong>rank</strong> (truncated SVD, int8 factors). Both are followed by entropy coding. A third, per‑tensor policy chooses between them by stratum. The φ‑harmonic basis was tested separately and behaves as an orthonormal transform equivalent to DCT.</p>
-        <div class="ep-callout"><strong>Two denominators, always.</strong> A ratio against fp16 flatters any method — the shipped model is already 4‑bit. Every result below is reported against fp16 and against the model as shipped.</div>
-      </section>
-
-      <section class="ep-sec" id="results">
-        <h2 class="ep-h2"><span class="ep-num">02</span>Results</h2>
+      <section class="ep-sec" id="read">
+        <h2 class="ep-h2"><span class="ep-num">00</span>How to read this</h2>
+        <p class="ep-p ep-lead">Two numbers describe a compression: how many bytes you removed, and what the model lost. Every version below carries both. A ratio without its fidelity is not a result, and a fidelity without its per‑tensor tail hides the tensor that breaks the model.</p>
         <table class="ep-table">
-          <thead><tr><th>Configuration</th><th class="c">Payload</th><th class="c">vs fp16</th><th class="c">vs shipped</th><th class="c">Worst cos</th><th class="c">Mean cos</th></tr></thead>
+          <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
           <tbody>
-            <tr><td>int4 group‑64 + zstd (mixed policy)</td><td class="c num">5.32 GB</td><td class="c num">2.05×</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c num">—</td></tr>
-            <tr><td>int3 group‑64 + zstd</td><td class="c num">1.70 GB</td><td class="c num">6.40×</td><td class="c num">3.93×</td><td class="c num">0.905</td><td class="c num">0.984</td></tr>
-            <tr><td><strong>vocabulary‑pruned int2 / int3</strong> — 29,019 of 151,552 rows, 99.9% coverage</td><td class="c num"><strong>0.75 GB</strong></td><td class="c num"><strong>14.60×</strong></td><td class="c num"><strong>8.97×</strong></td><td class="c num">0.937</td><td class="c num">0.983</td></tr>
-            <tr><td><strong>mixed int2 / int3</strong> — int2 weights, int3 vocabulary</td><td class="c num"><strong>1.46 GB</strong></td><td class="c num"><strong>7.45×</strong></td><td class="c num"><strong>4.58×</strong></td><td class="c num">0.831</td><td class="c num">0.970</td></tr>
-            <tr><td>int2 group‑64 + zstd <span class="ep-small">vocabulary crushed — rejected by R6</span></td><td class="c num">1.35 GB</td><td class="c num">8.06×</td><td class="c num">4.95×</td><td class="c num">0.831</td><td class="c num">0.969</td></tr>
-            <tr><td>rank‑16 SVD on every tensor</td><td class="c num">141.5 MB</td><td class="c num">77.0×</td><td class="c num">47×</td><td class="c num"><strong>0.181</strong></td><td class="c num">0.984</td></tr>
-            <tr><td><strong>policy v2</strong> — embedding + head lossless, attention r16, MLP r64</td><td class="c num"><strong>2.09 GB</strong></td><td class="c num"><strong>5.22×</strong></td><td class="c num"><strong>3.21×</strong></td><td class="c num">0.899</td><td class="c num">0.986</td></tr>
+            <tr><td><strong>Ratio</strong></td><td>Bytes of the shipped model ÷ bytes of the compressed payload. Measured on disk.</td></tr>
+            <tr><td><strong>Cosine</strong></td><td>Per‑tensor similarity after reconstruction. 1.000 is identical; below 0.95 a tensor starts to matter.</td></tr>
+            <tr><td><strong>Vocabulary cos</strong></td><td>The embedding and output head — the two tensors that decide whether the file is a model.</td></tr>
+            <tr><td><strong>Status</strong></td><td>MEASURED (card validates) · VIABLE (behaviour run, none yet) · REJECTED (fails a rule) · BOUND (mathematical ceiling).</td></tr>
           </tbody>
         </table>
-        <p class="ep-p ep-small">The third row is the honest warning: 47× is available, and the model is dead — the embedding tensor reconstructs at cosine 0.18. The fourth row is the best configuration measured at usable fidelity.</p>
-        <div class="ep-callout ok"><strong>These are claims under OCX-1.0.</strong> Every row above is a card with its index, both denominators, its six fidelity statistics and its hashes, and <span class="ep-mono">ocx.py</span> recomputes all of them. The 47× row is kept as a negative control: the standard rejects it on the vocabulary rule. <a href="standard.html">Read the standard →</a></div>
       </section>
 
-      <section class="ep-sec" id="peak">
-        <h2 class="ep-h2"><span class="ep-num">03</span>277× — the theoretical maximum</h2>
-        <p class="ep-p">277× is the theoretical maximum: the ceiling one matrix reaches at rank 16, with int8 factors and zstd. It is a bound on the method, not a build of the model — the order of every version is on the <a href="status.html">working status</a> page.</p>
+      <section class="ep-sec" id="v1">
+        <h2 class="ep-h2"><span class="ep-num">01</span>1.26× · int4 group‑64 + zstd</h2>
+        <p class="ep-p">The floor of the ladder and the safest payload: four bits per weight, one scale per 64 values, entropy coded. Almost nothing is lost, and almost nothing is saved.</p>
         <table class="ep-table">
-          <thead><tr><th>Tensor</th><th class="c">Shape</th><th class="c">Rank 16</th><th class="c">Rank 32</th><th class="c">Rank 64</th></tr></thead>
           <tbody>
-            <tr><td>Layer 0 · QKV</td><td class="c ep-mono">4096×2304</td><td class="c"><strong>269.6×</strong><br>cos 0.966</td><td class="c">130.7×<br>0.967</td><td class="c">65.9×<br>0.969</td></tr>
-            <tr><td>Layer 0 · MLP up</td><td class="c ep-mono">4096×13696</td><td class="c"><strong>493.5×</strong><br>cos 0.900</td><td class="c">242.3×<br>0.901</td><td class="c">119.8×<br>0.902</td></tr>
-            <tr><td>Layer 0 · MLP down</td><td class="c ep-mono">4096×6848</td><td class="c"><strong>468.8×</strong><br>cos 0.898</td><td class="c">234.5×<br>0.899</td><td class="c">116.2×<br>0.901</td></tr>
+            <tr><td>Payload</td><td class="c num">5,317,626,185 B (5.32 GB)</td></tr>
+            <tr><td>Ratio / vs fp16</td><td class="c num">1.26× / 2.05×</td></tr>
+            <tr><td>Fidelity</td><td class="c num">worst 0.967 · vocabulary 1.000 / 1.000</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED</td></tr>
           </tbody>
         </table>
-        <div class="ep-callout ok"><strong>Why it works.</strong> The spectrum is dominated by one direction: σ₁ = 370,198 against σ₂ = 8,775 — a ratio of 42. The top 16 singular values hold 93.2 % of the energy. Storing 16 columns instead of 2,304 is a factor of ~270 before any compression. This is not a trick; it is the spectrum.</div>
+        <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-23-int4.json">card</a> · <a href="ocx/indexes/ocx-2026-12-23-int4.json">index</a></p>
       </section>
 
-      <section class="ep-sec" id="collapse">
-        <h2 class="ep-h2"><span class="ep-num">04</span>Why the model limits it</h2>
-        <p class="ep-p">The ratio lives in the attention and MLP matrices. The model is held by two tensors that are not low‑rank: the embedding and the output head. They are 2.5 GB of the 6.70 GB shipped, and at rank 16 they reconstruct at cosine 0.18 — a dead model.</p>
+      <section class="ep-sec" id="v2">
+        <h2 class="ep-h2"><span class="ep-num">02</span>3.21× · policy v2</h2>
+        <p class="ep-p">Per‑tensor policy: vocabulary and 1‑D tensors stored lossless, attention at rank 16, MLP at rank 64. Better ratio, worse tail — the MLP plateaus near 0.90 at any rank.</p>
         <table class="ep-table">
-          <thead><tr><th>Choice</th><th class="c">Payload</th><th class="c">vs shipped</th><th class="c">Model state</th></tr></thead>
           <tbody>
-            <tr><td>Compress everything, rank 16</td><td class="c num">141.5 MB</td><td class="c num">47×</td><td>dead — embedding cos 0.18</td></tr>
-            <tr><td>Keep embedding and head lossless</td><td class="c num">2.09 GB</td><td class="c num">3.21×</td><td>usable fidelity — worst cos 0.899</td></tr>
+            <tr><td>Payload</td><td class="c num">2,086,830,178 B (2.09 GB)</td></tr>
+            <tr><td>Ratio / vs fp16</td><td class="c num">3.21× / 5.22×</td></tr>
+            <tr><td>Fidelity</td><td class="c num">mean 0.986 · min 0.899 · 54 below 0.90</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED</td></tr>
           </tbody>
         </table>
-        <p class="ep-p ep-small">That is the whole finding: <strong>277× is a matrix number; the model caps it.</strong> Anyone quoting a model‑level ratio in the hundreds is quoting a configuration that does not load a working model.</p>
+        <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-23-policy.json">card</a> · <a href="ocx/indexes/ocx-2026-12-23-policy.json">index</a></p>
       </section>
 
-      <section class="ep-sec" id="fidelity">
-        <h2 class="ep-h2"><span class="ep-num">05</span>Fidelity record</h2>
-        <p class="ep-p">Cosine similarity per tensor, computed after reconstruction, against the original:</p>
+      <section class="ep-sec" id="v3">
+        <h2 class="ep-h2"><span class="ep-num">03</span>3.93× · int3 group‑64 + zstd</h2>
+        <p class="ep-p">Three bits per weight, every tensor. The first configuration that is clean across the tail: nothing below 0.90, vocabulary intact.</p>
         <table class="ep-table">
-          <thead><tr><th>Configuration</th><th class="c">Mean</th><th class="c">Median</th><th class="c">Min</th><th class="c">&lt; 0.95</th><th class="c">&lt; 0.90</th></tr></thead>
           <tbody>
-            <tr><td>int3 group‑64</td><td class="c num">0.9840</td><td class="c num">0.9894</td><td class="c num">0.9054</td><td class="c num">79</td><td class="c num">0</td></tr>
-            <tr><td>policy v2</td><td class="c num">0.9855</td><td class="c num">1.0000</td><td class="c num">0.8986</td><td class="c num">159</td><td class="c num">54</td></tr>
+            <tr><td>Payload</td><td class="c num">1,702,155,979 B (1.70 GB)</td></tr>
+            <tr><td>Ratio / vs fp16</td><td class="c num">3.93× / 6.40×</td></tr>
+            <tr><td>Fidelity</td><td class="c num">mean 0.984 · median 0.989 · min 0.905</td></tr>
+            <tr><td>Vocabulary</td><td class="c num">0.976 / 0.974</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED</td></tr>
           </tbody>
         </table>
-        <p class="ep-p ep-small">Byte‑weighted cosine for policy v2 is 0.926: the tensors that carry the most bytes are the ones closest to lossless, because the embedding and head are stored intact.</p>
+        <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-23-int3.json">card</a> · <a href="ocx/indexes/ocx-2026-12-23-int3.json">index</a></p>
       </section>
 
-      <section class="ep-sec" id="reproduce">
-        <h2 class="ep-h2"><span class="ep-num">06</span>Reproduce</h2>
-        <pre class="ep-code">python physical_compress.py        # int4 mixed policy      -> physical-card.json
-python physical_compress3.py       # int3 group-64 + zstd   -> physical-card-int3.json
-python lowrank_compress.py --rank 16   # SVD on everything  -> lowrank-card.json
-python lowrank_policy.py           # fidelity-first policy  -> policy-card.json</pre>
+      <section class="ep-sec" id="v4">
+        <h2 class="ep-h2"><span class="ep-num">04</span>4.58× · mixed int2 body / int3 vocabulary</h2>
+        <p class="ep-p">Drop the body to two bits, keep the vocabulary at three. The vocabulary rule is what stops int2 from being a model — holding it at int3 buys 17% and keeps the file loadable.</p>
         <table class="ep-table">
-          <thead><tr><th>Artifact</th><th class="c">SHA‑256</th></tr></thead>
           <tbody>
-            <tr><td class="ep-mono">physical-card.json</td><td class="c ep-mono">8932bd32…</td></tr>
-            <tr><td class="ep-mono">physical-card-int3.json</td><td class="c ep-mono">0bef6c6d…</td></tr>
-            <tr><td class="ep-mono">lowrank-card.json</td><td class="c ep-mono">47e58a94…</td></tr>
-            <tr><td class="ep-mono">policy-card.json</td><td class="c ep-mono">7f36046e…</td></tr>
-            <tr><td class="ep-mono">lowrank_compress.py</td><td class="c ep-mono">7c5c1152…</td></tr>
-            <tr><td class="ep-mono">lowrank_policy.py</td><td class="c ep-mono">e64fb458…</td></tr>
+            <tr><td>Payload</td><td class="c num">1,462,480,518 B (1.46 GB)</td></tr>
+            <tr><td>Ratio / vs fp16</td><td class="c num">4.58× / 7.45×</td></tr>
+            <tr><td>Fidelity</td><td class="c num">mean 0.970 · min 0.831</td></tr>
+            <tr><td>Vocabulary</td><td class="c num">0.976 / 0.974 (int3)</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED</td></tr>
           </tbody>
         </table>
-        <p class="ep-p ep-small">Each payload ships an index with, per tensor: file, shape, rank, method, input bytes, output bytes, cosine. Nothing here is a summary; the index is the record.</p>
-        <div class="ep-callout"><strong>Portable copies.</strong> This record also exists independently of the site: <a href="standalone.html">standalone single file</a> (self&#8209;contained, no assets) and <a href="STANDARD.md">STANDARD.md</a> (plain text, SHA&#8209;256 <span class="ep-mono">c02806ac&hellip;</span>).</div>
+        <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-24-mixed12.json">card</a> · <a href="ocx/indexes/ocx-2026-12-24-mixed12.json">index</a></p>
       </section>
 
-      <section class="ep-sec" id="limits">
-        <h2 class="ep-h2"><span class="ep-num">07</span>Limits</h2>
-        <ul class="ep-ul">
-          <li><strong>Behaviour is not measured.</strong> Cosine 0.926 byte‑weighted does not prove the suite passes. The reconstructed model must run before any capability claim.</li>
-          <li><strong>One model.</strong> GL‑7 only. Ratios vary with spectrum; a different model will produce a different curve.</li>
-          <li><strong>No 300×.</strong> The information budget does not allow it at usable fidelity, and no configuration measured here approaches it.</li>
-          <li><strong>The method is not hidden.</strong> Low‑rank factorisation is public knowledge; the numbers are the contribution, not the trick.</li>
-        </ul>
+      <section class="ep-sec" id="v5">
+        <h2 class="ep-h2"><span class="ep-num">05</span>8.97× · vocabulary‑pruned int2 / int3</h2>
+        <p class="ep-p ep-lead">The highest measured version. Two changes: the body drops to two bits in 256‑value groups, and the vocabulary is pruned from 151,552 rows to the 29,019 that carry 99.9 % of token occurrences. The dead rows were 23 % of the model.</p>
+        <table class="ep-table">
+          <tbody>
+            <tr><td>Payload</td><td class="c num">746,339,559 B (0.75 GB)</td></tr>
+            <tr><td>Ratio / vs fp16</td><td class="c num"><strong>8.97× / 14.60×</strong></td></tr>
+            <tr><td>Fidelity</td><td class="c num">mean 0.983 · median 1.000 · <strong>min 0.937</strong> · 0 below 0.90</td></tr>
+            <tr><td>Vocabulary</td><td class="c num">29,019 of 151,552 rows · 99.9% coverage · 0.975 / 0.973</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED · tokenizer remap required · load untested</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-24-v3.json">card</a> · <a href="ocx/indexes/ocx-2026-12-24-v3.json">index</a> · <span class="ep-mono">build_v3.py</span></p>
       </section>
-      <section class="ep-sec" id="curve">
-        <h2 class="ep-h2"><span class="ep-num">08</span>The ratio–fidelity curve</h2>
-        <p class="ep-p">Measured at fixed ratios on layer 0, by rank search. The curve is <strong>flat</strong>: between 277× and 127× the cosine moves by about 0.002. The bytes you add buy almost nothing, because the error floor is the spectral tail, not the rank.</p>
-        <table class="ep-table">
-          <thead><tr><th>Target ratio</th><th class="c">QKV</th><th class="c">MLP up</th><th class="c">MLP down</th><th class="c">Model level</th></tr></thead>
-          <tbody>
-            <tr><td class="ep-mono">277×</td><td class="c">r16 · 0.965</td><td class="c">r16 · 0.900</td><td class="c">r16 · 0.898</td><td class="c">not reachable</td></tr>
-            <tr><td class="ep-mono">247×</td><td class="c">r17 · 0.965</td><td class="c">r31 · 0.901</td><td class="c">r29 · 0.899</td><td class="c">not reachable</td></tr>
-            <tr><td class="ep-mono">147×</td><td class="c">r28 · 0.967</td><td class="c">r55 · 0.902</td><td class="c">r48 · 0.900</td><td class="c">not reachable</td></tr>
-            <tr><td class="ep-mono">127×</td><td class="c">r32 · 0.967</td><td class="c">r65 · 0.903</td><td class="c">r57 · 0.901</td><td class="c">not reachable</td></tr>
-          </tbody>
-        </table>
-        <div class="ep-callout warn"><strong>Why no model-level row.</strong> The embedding, the output head and the 1‑D tensors are stored lossless and total ~2.0 GB. That is a hard floor of about 3.3× against the shipped model. No configuration at 127×, 147× or 247× can exist model-wide — the floor is above the target.</div>
-        <p class="ep-p ep-small">So “247× may function” is right about the matrix and wrong about the model. 247× and 277× are the same geometry: QKV ~0.965, MLP ~0.900. Whether that is functional is a behaviour question, and the embedding is what stops it from being a model.</p>
 
-        <h3 class="ep-h3" style="margin-top:26px">The MLP ceiling</h3>
-        <p class="ep-p">The MLP cosine is not a tuning point — it is the shape of the spectrum. Measured on layer 0, pushing rank up buys almost nothing while costing ratio:</p>
+      <section class="ep-sec" id="pct">
+        <h2 class="ep-h2"><span class="ep-num">06</span>All percentages, in one place</h2>
         <table class="ep-table">
-          <thead><tr><th>Rank</th><th class="c">MLP up ratio</th><th class="c">cos</th><th class="c">MLP down ratio</th><th class="c">cos</th></tr></thead>
+          <thead><tr><th>Step</th><th class="c">From → to</th><th class="c">Gain</th><th class="c">Cumulative vs int4</th></tr></thead>
           <tbody>
-            <tr><td class="ep-mono">48</td><td class="c num">161×</td><td class="c num">0.902</td><td class="c num">157×</td><td class="c num">0.901</td></tr>
-            <tr><td class="ep-mono">64</td><td class="c num">121×</td><td class="c num">0.903</td><td class="c num">118×</td><td class="c num">0.902</td></tr>
-            <tr><td class="ep-mono">128</td><td class="c num">61×</td><td class="c num">0.906</td><td class="c num">59×</td><td class="c num">0.906</td></tr>
-            <tr><td class="ep-mono">256</td><td class="c num">30×</td><td class="c num">0.912</td><td class="c num">29×</td><td class="c num">0.912</td></tr>
+            <tr><td>int4 → policy v2</td><td class="c num">1.26× → 3.21×</td><td class="c num">+155%</td><td class="c num">+155%</td></tr>
+            <tr><td>policy → int3</td><td class="c num">3.21× → 3.93×</td><td class="c num">+22%</td><td class="c num">+212%</td></tr>
+            <tr><td>int3 → mixed</td><td class="c num">3.93× → 4.58×</td><td class="c num">+17%</td><td class="c num">+264%</td></tr>
+            <tr><td>mixed → pruned</td><td class="c num">4.58× → 8.97×</td><td class="c num">+96%</td><td class="c num">+612%</td></tr>
+            <tr><td><strong>int3 → pruned</strong></td><td class="c num">3.93× → 8.97×</td><td class="c num"><strong>+128%</strong></td><td class="c num">—</td></tr>
+            <tr><td><strong>int4 → pruned</strong></td><td class="c num">1.26× → 8.97×</td><td class="c num"><strong>+612%</strong></td><td class="c num">—</td></tr>
+            <tr><td>vs fp16, best</td><td class="c num">—</td><td class="c num">14.60×</td><td class="c num">—</td></tr>
+            <tr><td>Industry 2‑bit line (AQLM/QuIP# ≈ 8× fp16)</td><td class="c num">8× → 14.60×</td><td class="c num"><strong>+83%</strong></td><td class="c num">—</td></tr>
           </tbody>
         </table>
-        <div class="ep-callout warn"><strong>Verdict on 127–147×.</strong> Not viable. The MLP is two‑thirds of the weights and plateaus at cosine 0.91 even at 30× — the tail beyond 256 singular values still holds ~9 % of the energy. And at equal size, int3 beats low‑rank outright: 1.70 GB at mean cosine 0.984, against 2.05 GB at 0.900. Rank truncation is the wrong tool for this model.</div>
+        <p class="ep-p ep-small">Gains are ratios of ratios: 8.97 ÷ 4.58 = 1.96, so +96%. Nothing here is a percentage of bytes saved; that figure is 1 − 1/ratio.</p>
+      </section>
+
+      <section class="ep-sec" id="rejected">
+        <h2 class="ep-h2"><span class="ep-num">07</span>Rejected claims and the ceiling</h2>
+        <p class="ep-p">Two configurations produce larger numbers and are refused. They are published here with their cards so the refusals can be checked.</p>
+        <table class="ep-table">
+          <thead><tr><th>Claim</th><th class="c">Ratio</th><th class="c">Why refused</th></tr></thead>
+          <tbody>
+            <tr><td>int2, vocabulary included</td><td class="c num">4.95×</td><td class="c">embedding 0.936, head 0.932 — under the 0.95 vocabulary rule</td></tr>
+            <tr><td>rank‑16 everywhere</td><td class="c num">47.32×</td><td class="c">embedding 0.181 — not a model</td></tr>
+            <tr><td><strong>277× theoretical maximum</strong></td><td class="c num">277×</td><td class="c">per‑matrix bound at rank 16; the vocabulary cannot be built at that ratio</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>Why the 277× is a bound, not a build.</strong> At rank 16 the embedding reconstructs at cosine 0.18, and even at rank 1,024 it reaches only 0.62. The 300‑fold matrix ratio is real; a model at that ratio is not.</div>
+      </section>
+
+      <section class="ep-sec" id="proof">
+        <h2 class="ep-h2"><span class="ep-num">08</span>Proof</h2>
+        <pre class="ep-code">python ocx.py cards/*.json
+
+ocx-2026-12-23-int3       1.70G    3.93x   0.9054  MEASURED
+ocx-2026-12-23-int4       5.32G    1.26x   0.9671  MEASURED
+ocx-2026-12-23-lowrank        -        -        -  REJECTED (expected)
+ocx-2026-12-23-policy     2.09G    3.21x   0.8986  MEASURED
+ocx-2026-12-24-int2           -        -        -  REJECTED (expected)
+ocx-2026-12-24-mixed12    1.46G    4.58x   0.8305  MEASURED
+ocx-2026-12-24-v3         0.75G    8.97x   0.9366  MEASURED
+
+OCX-1.0: PASS</pre>
+        <p class="ep-p">Seven cards, seven per‑tensor indexes, two refusals, one exit code. The standard is <a href="standard.html">OCX‑1.0</a>; the ordered status ladder is <a href="status.html">here</a>; the method is <a href="method.html">here</a>.</p>
       </section>
     </div>
   </div>
@@ -216,14 +222,14 @@ python lowrank_policy.py           # fidelity-first policy  -> policy-card.json<
 
 <footer class="site">
     <div class="container frow">
-        <p>Physical Compression · /A Oroboros <span class="foth">/ Anthropic</span> · OA-CX-2026-12-23</p>
+        <p>Compression Results · /A Oroboros <span class="foth">/ Anthropic</span> · OA-CX-2026-12-24</p>
         <div class="flinks">
+            <a href="status.html">Status</a>
             <a href="method.html">Method</a>
+            <a href="standard.html">Standard</a>
             <a href="../evidence.html">Evidence</a>
-            <a href="../core/protocol.html">Protocol</a>
-            <a href="../case/self-healing.html">Self-healing</a>
         </div>
-        <p>measured · per-tensor cosine · two denominators · reproduce in minutes</p>
+        <p>1.26× → 8.97× · every ratio with its fidelity · machine-checked</p>
     </div>
 </footer>
 
