@@ -1,0 +1,30 @@
+{
+  "key": "transformer.encoder.layers.0.self_attention.query_key_value.weight",
+  "shape": [
+    4096,
+    2304
+  ],
+  "domain": "nested_nf4_codes",
+  "stages": [
+    {
+      "stage": 1,
+      "bytes_cum": 72992,
+      "ratio_vs_fp16_cum": 258.6,
+      "cos_stored_cum": 0.9652
+    },
+    {
+      "stage": 2,
+      "bytes_cum": 154001,
+      "ratio_vs_fp16_cum": 122.6,
+      "cos_stored_cum": 0.9666
+    },
+    {
+      "stage": 3,
+      "bytes_cum": 235898,
+      "ratio_vs_fp16_cum": 80.0,
+      "cos_stored_cum": 0.9679
+    }
+  ],
+  "seconds": 0.8,
+  "device": "cuda"
+}

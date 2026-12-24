@@ -93,6 +93,7 @@
       <a href="#v5">8.97× · pruned</a>
       <a href="#pct">All percentages</a>
       <a href="#industry">Industry comparison</a>
+      <a href="#stage3">Three-stage</a>
       <a href="#matrix">Matrix rates</a>
       <a href="#rejected">Rejected and bound</a>
       <a href="#proof">Proof</a>
@@ -285,6 +286,43 @@ int2 · 9.52× · mean cosine 0.905
           </tbody>
         </table>
         <div class="ep-callout"><strong>Read the last column of the first table carefully.</strong> +83% against 2‑bit state of the art is the honest headline: we hold 6.85% of the model where AQLM and QuIP# hold 12.5%, and we do it post‑hoc on an already‑quantised 9B model, not during training, and not at 70B where quantisation is easier.</div>
+      </section>
+
+      <section class="ep-sec" id="stage3">
+        <h2 class="ep-h2"><span class="ep-num">S</span>Three-stage compression — measured</h2>
+        <p class="ep-p">The three-stage pipeline, run as specified: SVD, int8 and zstd applied in sequence, each stage on the residual of the previous stored reconstruction, stock shards read-only. Artifacts: <a href="stage3/STAGE3.md">STAGE3.md</a>, <a href="stage3/flash-stage3.json">flash-stage3.json</a>, <a href="stage3/flash-nested3.json">flash-nested3.json</a>, <a href="stage3/glm4-stage3-control.json">glm4-stage3-control.json</a>.</p>
+
+        <h3 class="ep-h3">Control — GLM‑4‑9B nested NF4 QKV codes, 4096×2304</h3>
+        <table class="ep-table">
+          <thead><tr><th>Stage</th><th class="c">Ratio vs fp16</th><th class="c">Stored cosine</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="c num"><strong>258.6×</strong></td><td class="c num">0.9652</td></tr>
+            <tr><td>2 · cumulative</td><td class="c num">122.6×</td><td class="c num">0.9666</td></tr>
+            <tr><td>3 · cumulative</td><td class="c num">80.0×</td><td class="c num">0.9679</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Stage 1 <em>is</em> the 277×‑class rate — 258.6× at cosine 0.9652. Stages 2 and 3 spend 3× the bytes to gain +0.0027 cosine.</p>
+
+        <h3 class="ep-h3">GLM‑5.3‑Flash blk.0 — residual triple vs one shot</h3>
+        <table class="ep-table">
+          <thead><tr><th>Encoding</th><th class="c">Mean ratio vs fp16</th><th class="c">Mean weight cosine</th></tr></thead>
+          <tbody>
+            <tr><td>Three residual stages (rank 16 each)</td><td class="c num">149.3×</td><td class="c num"><strong>0.2028</strong></td></tr>
+            <tr><td>One-shot rank‑48</td><td class="c num">163.0×</td><td class="c num"><strong>0.2927</strong></td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Per tensor the staged curve climbs — attn_q 0.2023 → 0.2550 → 0.2902 — and lands just under the one-shot rank‑48 value on that tensor (0.2927) for more bytes. Same subspace, more overhead: the stages are additive in rank, not multiplicative.</p>
+
+        <h3 class="ep-h3">Nested stack — group int8 → nested absmax → SVD of the codes</h3>
+        <table class="ep-table">
+          <thead><tr><th>Stage</th><th class="c">Ratio vs fp16</th><th class="c">Weight cosine</th></tr></thead>
+          <tbody>
+            <tr><td>1 · group‑int8 of the weights</td><td class="c num">2.14×</td><td class="c num">1.0000</td></tr>
+            <tr><td>2 · nested absmax of the scales</td><td class="c num">—</td><td class="c num">1.0000</td></tr>
+            <tr><td>3 · SVD‑16 of the stage‑1 codes</td><td class="c num">127–158×</td><td class="c num"><strong>0.1269</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>What the numbers say.</strong> Stage 1 of the sequential stack is near-lossless at 2.14×. Compressing its codes at rank 16 (stage 3) produces the high ratio — 127–158× — at weight cosine 0.127, i.e. a reconstruction unrelated to the weights. The residual triple behaves the same way: 149× at 0.203 against 163× at 0.293 for one shot. Staging refines fidelity stage by stage but cannot multiply a ratio.</div>
       </section>
 
       <section class="ep-sec" id="matrix">

@@ -1,0 +1,836 @@
+{
+  "model": "GLM-5.3-Flash",
+  "source": "Q:\\MODELS\\glm-original\\GLM-5.3-Flash-UD-IQ4_XS-00002-of-00005.gguf",
+  "method": "triple residual: our compressor x3 (svd16 then int8 then zstd, each stage on residual of stored reconstruction)",
+  "rejected": "one-shot svd+int8+zstd of the original matrix",
+  "device": "cuda",
+  "H": 4096,
+  "rank_per_stage": 16,
+  "stages": 3,
+  "note": "stock shards read-only",
+  "tensors": {
+    "blk.0.attn_q.weight": {
+      "weight": {
+        "domain": "true_weight",
+        "shape": [
+          4096,
+          8192
+        ],
+        "fp16_bytes": 67108864,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 141231,
+            "bytes_cum": 141231,
+            "ratio_vs_fp16_cum": 475.2,
+            "cos_float_cum": 0.2026,
+            "cos_stored_cum": 0.2023,
+            "resid_rel": 0.979
+          },
+          {
+            "stage": 2,
+            "bytes": 164260,
+            "bytes_cum": 305491,
+            "ratio_vs_fp16_cum": 219.7,
+            "cos_float_cum": 0.2552,
+            "cos_stored_cum": 0.255,
+            "resid_rel": 0.9667
+          },
+          {
+            "stage": 3,
+            "bytes": 163137,
+            "bytes_cum": 468628,
+            "ratio_vs_fp16_cum": 143.2,
+            "cos_float_cum": 0.2904,
+            "cos_stored_cum": 0.2902,
+            "resid_rel": 0.9567
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 163137,
+          "bytes_cum": 468628,
+          "ratio_vs_fp16_cum": 143.2,
+          "cos_float_cum": 0.2904,
+          "cos_stored_cum": 0.2902,
+          "resid_rel": 0.9567
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 411727,
+          "ratio_vs_fp16": 163.0,
+          "cos_float": 0.2931,
+          "cos_stored": 0.2927
+        },
+        "gguf_shape": [
+          4096,
+          8192
+        ]
+      },
+      "codes": {
+        "domain": "q8_0_codes",
+        "shape": [
+          4096,
+          8192
+        ],
+        "fp16_bytes": 67108864,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 153234,
+            "bytes_cum": 153234,
+            "ratio_vs_fp16_cum": 438.0,
+            "cos_float_cum": 0.1877,
+            "cos_stored_cum": 0.1876,
+            "resid_rel": 0.982
+          },
+          {
+            "stage": 2,
+            "bytes": 167144,
+            "bytes_cum": 320378,
+            "ratio_vs_fp16_cum": 209.5,
+            "cos_float_cum": 0.2392,
+            "cos_stored_cum": 0.2391,
+            "resid_rel": 0.9707
+          },
+          {
+            "stage": 3,
+            "bytes": 169392,
+            "bytes_cum": 489770,
+            "ratio_vs_fp16_cum": 137.0,
+            "cos_float_cum": 0.2753,
+            "cos_stored_cum": 0.2753,
+            "resid_rel": 0.9611
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 169392,
+          "bytes_cum": 489770,
+          "ratio_vs_fp16_cum": 137.0,
+          "cos_float_cum": 0.2753,
+          "cos_stored_cum": 0.2753,
+          "resid_rel": 0.9611
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 460885,
+          "ratio_vs_fp16": 145.6,
+          "cos_float": 0.2774,
+          "cos_stored": 0.2773
+        },
+        "gguf_shape": [
+          4096,
+          8192
+        ],
+        "scale_bytes_lossless": 4194304
+      }
+    },
+    "blk.0.attn_k.weight": {
+      "weight": {
+        "domain": "true_weight",
+        "shape": [
+          4096,
+          8192
+        ],
+        "fp16_bytes": 67108864,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 139150,
+            "bytes_cum": 139150,
+            "ratio_vs_fp16_cum": 482.3,
+            "cos_float_cum": 0.1943,
+            "cos_stored_cum": 0.1939,
+            "resid_rel": 0.9807
+          },
+          {
+            "stage": 2,
+            "bytes": 163924,
+            "bytes_cum": 303074,
+            "ratio_vs_fp16_cum": 221.4,
+            "cos_float_cum": 0.246,
+            "cos_stored_cum": 0.2457,
+            "resid_rel": 0.9691
+          },
+          {
+            "stage": 3,
+            "bytes": 165975,
+            "bytes_cum": 469049,
+            "ratio_vs_fp16_cum": 143.1,
+            "cos_float_cum": 0.2816,
+            "cos_stored_cum": 0.2813,
+            "resid_rel": 0.9593
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 165975,
+          "bytes_cum": 469049,
+          "ratio_vs_fp16_cum": 143.1,
+          "cos_float_cum": 0.2816,
+          "cos_stored_cum": 0.2813,
+          "resid_rel": 0.9593
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 403831,
+          "ratio_vs_fp16": 166.2,
+          "cos_float": 0.2838,
+          "cos_stored": 0.2832
+        },
+        "gguf_shape": [
+          4096,
+          8192
+        ]
+      },
+      "codes": {
+        "domain": "q8_0_codes",
+        "shape": [
+          4096,
+          8192
+        ],
+        "fp16_bytes": 67108864,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 153525,
+            "bytes_cum": 153525,
+            "ratio_vs_fp16_cum": 437.1,
+            "cos_float_cum": 0.1797,
+            "cos_stored_cum": 0.1796,
+            "resid_rel": 0.9834
+          },
+          {
+            "stage": 2,
+            "bytes": 166642,
+            "bytes_cum": 320167,
+            "ratio_vs_fp16_cum": 209.6,
+            "cos_float_cum": 0.2311,
+            "cos_stored_cum": 0.2311,
+            "resid_rel": 0.9727
+          },
+          {
+            "stage": 3,
+            "bytes": 168118,
+            "bytes_cum": 488285,
+            "ratio_vs_fp16_cum": 137.4,
+            "cos_float_cum": 0.2671,
+            "cos_stored_cum": 0.267,
+            "resid_rel": 0.9634
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 168118,
+          "bytes_cum": 488285,
+          "ratio_vs_fp16_cum": 137.4,
+          "cos_float_cum": 0.2671,
+          "cos_stored_cum": 0.267,
+          "resid_rel": 0.9634
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 457752,
+          "ratio_vs_fp16": 146.6,
+          "cos_float": 0.2689,
+          "cos_stored": 0.2688
+        },
+        "gguf_shape": [
+          4096,
+          8192
+        ],
+        "scale_bytes_lossless": 4194304
+      }
+    },
+    "blk.0.attn_v.weight": {
+      "weight": {
+        "domain": "true_weight",
+        "shape": [
+          4096,
+          8192
+        ],
+        "fp16_bytes": 67108864,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 137553,
+            "bytes_cum": 137553,
+            "ratio_vs_fp16_cum": 487.9,
+            "cos_float_cum": 0.1522,
+            "cos_stored_cum": 0.1518,
+            "resid_rel": 0.9882
+          },
+          {
+            "stage": 2,
+            "bytes": 165966,
+            "bytes_cum": 303519,
+            "ratio_vs_fp16_cum": 221.1,
+            "cos_float_cum": 0.1982,
+            "cos_stored_cum": 0.1979,
+            "resid_rel": 0.98
+          },
+          {
+            "stage": 3,
+            "bytes": 166637,
+            "bytes_cum": 470156,
+            "ratio_vs_fp16_cum": 142.7,
+            "cos_float_cum": 0.2326,
+            "cos_stored_cum": 0.2324,
+            "resid_rel": 0.9724
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 166637,
+          "bytes_cum": 470156,
+          "ratio_vs_fp16_cum": 142.7,
+          "cos_float_cum": 0.2326,
+          "cos_stored_cum": 0.2324,
+          "resid_rel": 0.9724
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 399863,
+          "ratio_vs_fp16": 167.8,
+          "cos_float": 0.2338,
+          "cos_stored": 0.2332
+        },
+        "gguf_shape": [
+          4096,
+          8192
+        ]
+      },
+      "codes": {
+        "domain": "q8_0_codes",
+        "shape": [
+          4096,
+          8192
+        ],
+        "fp16_bytes": 67108864,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 150763,
+            "bytes_cum": 150763,
+            "ratio_vs_fp16_cum": 445.1,
+            "cos_float_cum": 0.1482,
+            "cos_stored_cum": 0.1481,
+            "resid_rel": 0.9887
+          },
+          {
+            "stage": 2,
+            "bytes": 167633,
+            "bytes_cum": 318396,
+            "ratio_vs_fp16_cum": 210.8,
+            "cos_float_cum": 0.1951,
+            "cos_stored_cum": 0.1951,
+            "resid_rel": 0.9805
+          },
+          {
+            "stage": 3,
+            "bytes": 165696,
+            "bytes_cum": 484092,
+            "ratio_vs_fp16_cum": 138.6,
+            "cos_float_cum": 0.229,
+            "cos_stored_cum": 0.2289,
+            "resid_rel": 0.9732
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 165696,
+          "bytes_cum": 484092,
+          "ratio_vs_fp16_cum": 138.6,
+          "cos_float_cum": 0.229,
+          "cos_stored_cum": 0.2289,
+          "resid_rel": 0.9732
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 445630,
+          "ratio_vs_fp16": 150.6,
+          "cos_float": 0.2309,
+          "cos_stored": 0.2308
+        },
+        "gguf_shape": [
+          4096,
+          8192
+        ],
+        "scale_bytes_lossless": 4194304
+      }
+    },
+    "blk.0.attn_output.weight": {
+      "weight": {
+        "domain": "true_weight",
+        "shape": [
+          4096,
+          8192
+        ],
+        "fp16_bytes": 67108864,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 135524,
+            "bytes_cum": 135524,
+            "ratio_vs_fp16_cum": 495.2,
+            "cos_float_cum": 0.1001,
+            "cos_stored_cum": 0.1,
+            "resid_rel": 0.9947
+          },
+          {
+            "stage": 2,
+            "bytes": 165458,
+            "bytes_cum": 300982,
+            "ratio_vs_fp16_cum": 223.0,
+            "cos_float_cum": 0.1379,
+            "cos_stored_cum": 0.1379,
+            "resid_rel": 0.9901
+          },
+          {
+            "stage": 3,
+            "bytes": 162078,
+            "bytes_cum": 463060,
+            "ratio_vs_fp16_cum": 144.9,
+            "cos_float_cum": 0.1667,
+            "cos_stored_cum": 0.1667,
+            "resid_rel": 0.9857
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 162078,
+          "bytes_cum": 463060,
+          "ratio_vs_fp16_cum": 144.9,
+          "cos_float_cum": 0.1667,
+          "cos_stored_cum": 0.1667,
+          "resid_rel": 0.9857
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 392709,
+          "ratio_vs_fp16": 170.9,
+          "cos_float": 0.168,
+          "cos_stored": 0.1678
+        },
+        "gguf_shape": [
+          8192,
+          4096
+        ]
+      },
+      "codes": {
+        "domain": "q8_0_codes",
+        "shape": [
+          4096,
+          8192
+        ],
+        "fp16_bytes": 67108864,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 135932,
+            "bytes_cum": 135932,
+            "ratio_vs_fp16_cum": 493.7,
+            "cos_float_cum": 0.1255,
+            "cos_stored_cum": 0.1254,
+            "resid_rel": 0.9918
+          },
+          {
+            "stage": 2,
+            "bytes": 163409,
+            "bytes_cum": 299341,
+            "ratio_vs_fp16_cum": 224.2,
+            "cos_float_cum": 0.1705,
+            "cos_stored_cum": 0.1704,
+            "resid_rel": 0.9851
+          },
+          {
+            "stage": 3,
+            "bytes": 165840,
+            "bytes_cum": 465181,
+            "ratio_vs_fp16_cum": 144.3,
+            "cos_float_cum": 0.2036,
+            "cos_stored_cum": 0.2035,
+            "resid_rel": 0.9788
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 165840,
+          "bytes_cum": 465181,
+          "ratio_vs_fp16_cum": 144.3,
+          "cos_float_cum": 0.2036,
+          "cos_stored_cum": 0.2035,
+          "resid_rel": 0.9788
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 398097,
+          "ratio_vs_fp16": 168.6,
+          "cos_float": 0.2044,
+          "cos_stored": 0.2043
+        },
+        "gguf_shape": [
+          8192,
+          4096
+        ],
+        "scale_bytes_lossless": 4194304
+      }
+    },
+    "blk.0.ffn_up.weight": {
+      "weight": {
+        "domain": "true_weight",
+        "shape": [
+          4096,
+          12288
+        ],
+        "fp16_bytes": 100663296,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 221076,
+            "bytes_cum": 221076,
+            "ratio_vs_fp16_cum": 455.3,
+            "cos_float_cum": 0.0871,
+            "cos_stored_cum": 0.0871,
+            "resid_rel": 0.9956
+          },
+          {
+            "stage": 2,
+            "bytes": 221426,
+            "bytes_cum": 442502,
+            "ratio_vs_fp16_cum": 227.5,
+            "cos_float_cum": 0.123,
+            "cos_stored_cum": 0.123,
+            "resid_rel": 0.9918
+          },
+          {
+            "stage": 3,
+            "bytes": 224282,
+            "bytes_cum": 666784,
+            "ratio_vs_fp16_cum": 151.0,
+            "cos_float_cum": 0.1505,
+            "cos_stored_cum": 0.1505,
+            "resid_rel": 0.9881
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 224282,
+          "bytes_cum": 666784,
+          "ratio_vs_fp16_cum": 151.0,
+          "cos_float_cum": 0.1505,
+          "cos_stored_cum": 0.1505,
+          "resid_rel": 0.9881
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 655973,
+          "ratio_vs_fp16": 153.5,
+          "cos_float": 0.1505,
+          "cos_stored": 0.1505
+        },
+        "gguf_shape": [
+          4096,
+          12288
+        ]
+      },
+      "codes": {
+        "domain": "q8_0_codes",
+        "shape": [
+          4096,
+          12288
+        ],
+        "fp16_bytes": 100663296,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 196441,
+            "bytes_cum": 196441,
+            "ratio_vs_fp16_cum": 512.4,
+            "cos_float_cum": 0.0894,
+            "cos_stored_cum": 0.0893,
+            "resid_rel": 0.9955
+          },
+          {
+            "stage": 2,
+            "bytes": 220141,
+            "bytes_cum": 416582,
+            "ratio_vs_fp16_cum": 241.6,
+            "cos_float_cum": 0.125,
+            "cos_stored_cum": 0.125,
+            "resid_rel": 0.9917
+          },
+          {
+            "stage": 3,
+            "bytes": 223120,
+            "bytes_cum": 639702,
+            "ratio_vs_fp16_cum": 157.4,
+            "cos_float_cum": 0.1521,
+            "cos_stored_cum": 0.1521,
+            "resid_rel": 0.9879
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 223120,
+          "bytes_cum": 639702,
+          "ratio_vs_fp16_cum": 157.4,
+          "cos_float_cum": 0.1521,
+          "cos_stored_cum": 0.1521,
+          "resid_rel": 0.9879
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 576751,
+          "ratio_vs_fp16": 174.5,
+          "cos_float": 0.1527,
+          "cos_stored": 0.1527
+        },
+        "gguf_shape": [
+          4096,
+          12288
+        ],
+        "scale_bytes_lossless": 6291456
+      }
+    },
+    "blk.0.ffn_down.weight": {
+      "weight": {
+        "domain": "true_weight",
+        "shape": [
+          4096,
+          12288
+        ],
+        "fp16_bytes": 100663296,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 198376,
+            "bytes_cum": 198376,
+            "ratio_vs_fp16_cum": 507.4,
+            "cos_float_cum": 0.0814,
+            "cos_stored_cum": 0.0813,
+            "resid_rel": 0.9962
+          },
+          {
+            "stage": 2,
+            "bytes": 209073,
+            "bytes_cum": 407449,
+            "ratio_vs_fp16_cum": 247.1,
+            "cos_float_cum": 0.1113,
+            "cos_stored_cum": 0.1113,
+            "resid_rel": 0.9933
+          },
+          {
+            "stage": 3,
+            "bytes": 218537,
+            "bytes_cum": 625986,
+            "ratio_vs_fp16_cum": 160.8,
+            "cos_float_cum": 0.1344,
+            "cos_stored_cum": 0.1344,
+            "resid_rel": 0.9904
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 218537,
+          "bytes_cum": 625986,
+          "ratio_vs_fp16_cum": 160.8,
+          "cos_float_cum": 0.1344,
+          "cos_stored_cum": 0.1344,
+          "resid_rel": 0.9904
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 567812,
+          "ratio_vs_fp16": 177.3,
+          "cos_float": 0.1351,
+          "cos_stored": 0.1351
+        },
+        "gguf_shape": [
+          12288,
+          4096
+        ]
+      },
+      "codes": {
+        "domain": "q8_0_codes",
+        "shape": [
+          4096,
+          12288
+        ],
+        "fp16_bytes": 100663296,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 189497,
+            "bytes_cum": 189497,
+            "ratio_vs_fp16_cum": 531.2,
+            "cos_float_cum": 0.0824,
+            "cos_stored_cum": 0.0824,
+            "resid_rel": 0.9961
+          },
+          {
+            "stage": 2,
+            "bytes": 213723,
+            "bytes_cum": 403220,
+            "ratio_vs_fp16_cum": 249.6,
+            "cos_float_cum": 0.1128,
+            "cos_stored_cum": 0.1127,
+            "resid_rel": 0.9931
+          },
+          {
+            "stage": 3,
+            "bytes": 213721,
+            "bytes_cum": 616941,
+            "ratio_vs_fp16_cum": 163.2,
+            "cos_float_cum": 0.1362,
+            "cos_stored_cum": 0.1361,
+            "resid_rel": 0.9902
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 213721,
+          "bytes_cum": 616941,
+          "ratio_vs_fp16_cum": 163.2,
+          "cos_float_cum": 0.1362,
+          "cos_stored_cum": 0.1361,
+          "resid_rel": 0.9902
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 544996,
+          "ratio_vs_fp16": 184.7,
+          "cos_float": 0.1368,
+          "cos_stored": 0.1367
+        },
+        "gguf_shape": [
+          12288,
+          4096
+        ],
+        "scale_bytes_lossless": 6291456
+      }
+    },
+    "blk.0.ffn_gate.weight": {
+      "weight": {
+        "domain": "true_weight",
+        "shape": [
+          4096,
+          12288
+        ],
+        "fp16_bytes": 100663296,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 195558,
+            "bytes_cum": 195558,
+            "ratio_vs_fp16_cum": 514.7,
+            "cos_float_cum": 0.0989,
+            "cos_stored_cum": 0.0988,
+            "resid_rel": 0.9946
+          },
+          {
+            "stage": 2,
+            "bytes": 211527,
+            "bytes_cum": 407085,
+            "ratio_vs_fp16_cum": 247.3,
+            "cos_float_cum": 0.1359,
+            "cos_stored_cum": 0.1358,
+            "resid_rel": 0.9902
+          },
+          {
+            "stage": 3,
+            "bytes": 223657,
+            "bytes_cum": 630742,
+            "ratio_vs_fp16_cum": 159.6,
+            "cos_float_cum": 0.1643,
+            "cos_stored_cum": 0.1642,
+            "resid_rel": 0.9859
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 223657,
+          "bytes_cum": 630742,
+          "ratio_vs_fp16_cum": 159.6,
+          "cos_float_cum": 0.1643,
+          "cos_stored_cum": 0.1642,
+          "resid_rel": 0.9859
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 564838,
+          "ratio_vs_fp16": 178.2,
+          "cos_float": 0.1648,
+          "cos_stored": 0.1647
+        },
+        "gguf_shape": [
+          4096,
+          12288
+        ]
+      },
+      "codes": {
+        "domain": "q8_0_codes",
+        "shape": [
+          4096,
+          12288
+        ],
+        "fp16_bytes": 100663296,
+        "stages": [
+          {
+            "stage": 1,
+            "bytes": 193916,
+            "bytes_cum": 193916,
+            "ratio_vs_fp16_cum": 519.1,
+            "cos_float_cum": 0.1166,
+            "cos_stored_cum": 0.1165,
+            "resid_rel": 0.9927
+          },
+          {
+            "stage": 2,
+            "bytes": 224945,
+            "bytes_cum": 418861,
+            "ratio_vs_fp16_cum": 240.3,
+            "cos_float_cum": 0.1467,
+            "cos_stored_cum": 0.1466,
+            "resid_rel": 0.9887
+          },
+          {
+            "stage": 3,
+            "bytes": 225022,
+            "bytes_cum": 643883,
+            "ratio_vs_fp16_cum": 156.3,
+            "cos_float_cum": 0.1715,
+            "cos_stored_cum": 0.1714,
+            "resid_rel": 0.9847
+          }
+        ],
+        "final": {
+          "stage": 3,
+          "bytes": 225022,
+          "bytes_cum": 643883,
+          "ratio_vs_fp16_cum": 156.3,
+          "cos_float_cum": 0.1715,
+          "cos_stored_cum": 0.1714,
+          "resid_rel": 0.9847
+        },
+        "oneshot_r48": {
+          "rank": 48,
+          "bytes": 564455,
+          "ratio_vs_fp16": 178.3,
+          "cos_float": 0.1725,
+          "cos_stored": 0.1724
+        },
+        "gguf_shape": [
+          4096,
+          12288
+        ],
+        "scale_bytes_lossless": 6291456
+      }
+    }
+  },
+  "mean_weight_cos_3stage": 0.2028,
+  "mean_code_cos_3stage": 0.2049,
+  "mean_weight_ratio_3stage": 149.3,
+  "seconds": 46.9
+}

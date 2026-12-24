@@ -1,0 +1,221 @@
+{
+  "model": "GLM-5.3-Flash",
+  "source": "Q:\\MODELS\\glm-original\\GLM-5.3-Flash-UD-IQ4_XS-00002-of-00005.gguf",
+  "method": "3 sequential stages: group-int8 codes, then nested absmax, then svd16 of those codes",
+  "rejected": "one-shot svd+int8+zstd on dequant floats",
+  "device": "cuda",
+  "H": 4096,
+  "group": 64,
+  "nest": 256,
+  "rank": 16,
+  "note": "stock shards read-only; each stage consumes the previous stage's output",
+  "tensors": {
+    "blk.0.attn_q.weight": {
+      "gguf_shape": [
+        4096,
+        8192
+      ],
+      "fp16_bytes": 67108864,
+      "stage1_group_int8": {
+        "bytes": 31307500,
+        "ratio_vs_fp16": 2.144,
+        "weight_cos": 1.0
+      },
+      "stage2_nested_absmax": {
+        "bytes": 281548,
+        "weight_cos": 1.0
+      },
+      "stage3_svd16_codes": {
+        "bytes": 152326,
+        "code_shape": [
+          4096,
+          8192
+        ],
+        "code_cos": 0.1883,
+        "weight_cos": 0.1993
+      },
+      "payload_bytes_stage2plus3": 433874,
+      "ratio_vs_fp16_after_stage3": 154.7,
+      "weight_cos_after_stage3": 0.1993,
+      "code_cos_after_stage3": 0.1883
+    },
+    "blk.0.attn_k.weight": {
+      "gguf_shape": [
+        4096,
+        8192
+      ],
+      "fp16_bytes": 67108864,
+      "stage1_group_int8": {
+        "bytes": 31310176,
+        "ratio_vs_fp16": 2.143,
+        "weight_cos": 1.0
+      },
+      "stage2_nested_absmax": {
+        "bytes": 278133,
+        "weight_cos": 1.0
+      },
+      "stage3_svd16_codes": {
+        "bytes": 152622,
+        "code_shape": [
+          4096,
+          8192
+        ],
+        "code_cos": 0.1795,
+        "weight_cos": 0.1904
+      },
+      "payload_bytes_stage2plus3": 430755,
+      "ratio_vs_fp16_after_stage3": 155.8,
+      "weight_cos_after_stage3": 0.1904,
+      "code_cos_after_stage3": 0.1795
+    },
+    "blk.0.attn_v.weight": {
+      "gguf_shape": [
+        4096,
+        8192
+      ],
+      "fp16_bytes": 67108864,
+      "stage1_group_int8": {
+        "bytes": 31332047,
+        "ratio_vs_fp16": 2.142,
+        "weight_cos": 1.0
+      },
+      "stage2_nested_absmax": {
+        "bytes": 276443,
+        "weight_cos": 1.0
+      },
+      "stage3_svd16_codes": {
+        "bytes": 149241,
+        "code_shape": [
+          4096,
+          8192
+        ],
+        "code_cos": 0.1485,
+        "weight_cos": 0.1495
+      },
+      "payload_bytes_stage2plus3": 425684,
+      "ratio_vs_fp16_after_stage3": 157.6,
+      "weight_cos_after_stage3": 0.1495,
+      "code_cos_after_stage3": 0.1485
+    },
+    "blk.0.attn_output.weight": {
+      "gguf_shape": [
+        8192,
+        4096
+      ],
+      "fp16_bytes": 67108864,
+      "stage1_group_int8": {
+        "bytes": 31160148,
+        "ratio_vs_fp16": 2.154,
+        "weight_cos": 1.0
+      },
+      "stage2_nested_absmax": {
+        "bytes": 324894,
+        "weight_cos": 1.0
+      },
+      "stage3_svd16_codes": {
+        "bytes": 135070,
+        "code_shape": [
+          4096,
+          8192
+        ],
+        "code_cos": 0.1254,
+        "weight_cos": 0.1011
+      },
+      "payload_bytes_stage2plus3": 459964,
+      "ratio_vs_fp16_after_stage3": 145.9,
+      "weight_cos_after_stage3": 0.1011,
+      "code_cos_after_stage3": 0.1254
+    },
+    "blk.0.ffn_up.weight": {
+      "gguf_shape": [
+        4096,
+        12288
+      ],
+      "fp16_bytes": 100663296,
+      "stage1_group_int8": {
+        "bytes": 47156225,
+        "ratio_vs_fp16": 2.135,
+        "weight_cos": 1.0
+      },
+      "stage2_nested_absmax": {
+        "bytes": 567570,
+        "weight_cos": 1.0
+      },
+      "stage3_svd16_codes": {
+        "bytes": 207339,
+        "code_shape": [
+          4096,
+          12288
+        ],
+        "code_cos": 0.0893,
+        "weight_cos": 0.0779
+      },
+      "payload_bytes_stage2plus3": 774909,
+      "ratio_vs_fp16_after_stage3": 129.9,
+      "weight_cos_after_stage3": 0.0779,
+      "code_cos_after_stage3": 0.0893
+    },
+    "blk.0.ffn_down.weight": {
+      "gguf_shape": [
+        12288,
+        4096
+      ],
+      "fp16_bytes": 100663296,
+      "stage1_group_int8": {
+        "bytes": 47059974,
+        "ratio_vs_fp16": 2.139,
+        "weight_cos": 1.0
+      },
+      "stage2_nested_absmax": {
+        "bytes": 519238,
+        "weight_cos": 1.0
+      },
+      "stage3_svd16_codes": {
+        "bytes": 189363,
+        "code_shape": [
+          4096,
+          12288
+        ],
+        "code_cos": 0.0828,
+        "weight_cos": 0.0776
+      },
+      "payload_bytes_stage2plus3": 708601,
+      "ratio_vs_fp16_after_stage3": 142.1,
+      "weight_cos_after_stage3": 0.0776,
+      "code_cos_after_stage3": 0.0828
+    },
+    "blk.0.ffn_gate.weight": {
+      "gguf_shape": [
+        4096,
+        12288
+      ],
+      "fp16_bytes": 100663296,
+      "stage1_group_int8": {
+        "bytes": 47268876,
+        "ratio_vs_fp16": 2.13,
+        "weight_cos": 1.0
+      },
+      "stage2_nested_absmax": {
+        "bytes": 592561,
+        "weight_cos": 1.0
+      },
+      "stage3_svd16_codes": {
+        "bytes": 197102,
+        "code_shape": [
+          4096,
+          12288
+        ],
+        "code_cos": 0.1172,
+        "weight_cos": 0.0922
+      },
+      "payload_bytes_stage2plus3": 789663,
+      "ratio_vs_fp16_after_stage3": 127.5,
+      "weight_cos_after_stage3": 0.0922,
+      "code_cos_after_stage3": 0.1172
+    }
+  },
+  "mean_stage1_weight_cos": 1.0,
+  "mean_stage3_weight_cos": 0.1269,
+  "mean_stage3_code_cos": 0.133,
+  "seconds": 17.2
+}
