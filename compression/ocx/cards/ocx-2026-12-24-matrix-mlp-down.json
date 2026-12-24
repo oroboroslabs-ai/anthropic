@@ -1,0 +1,44 @@
+{
+  "ocx_version": "1.0",
+  "id": "ocx-2026-12-24-matrix-mlp-down",
+  "date": "2026-12-24",
+  "method": "rank-16 truncated SVD, int8 factors, zstd-12",
+  "scope": "matrix",
+  "matrix": "transformer.encoder.layers.0.mlp.dense_4h_to_h.weight",
+  "model": "glm-4-9b-4bit",
+  "measurement_domain": "weights",
+  "tensors": 1,
+  "payload_bytes": 83980,
+  "denominators": {
+    "fp16_bytes": 56098816,
+    "shipped_bytes": 56098816,
+    "vs_fp16": 668.0,
+    "vs_shipped": 668.0
+  },
+  "fidelity": {
+    "mean": 0.3681,
+    "median": 0.3681,
+    "min": 0.3681,
+    "max": 0.3681,
+    "below_095": 1,
+    "below_090": 1,
+    "byte_weighted": 0.3681
+  },
+  "index": "indexes/matrix-mlp-down.json",
+  "index_sha256": "730a51c447caffc8bc42d26de665e5ddce04127aa1c1db1a22ff875177fd8452",
+  "scripts": [
+    {
+      "name": "weight_space_check.py",
+      "sha256": "n/a"
+    }
+  ],
+  "verdict": {
+    "tier": "measured",
+    "behaviour": {
+      "passed": false,
+      "suite": null,
+      "suite_sha256": null
+    }
+  },
+  "notes": "Matrix-scope only. Ratio is real for this matrix; cosine is weight-space and shows the reconstruction is unrelated to the weights."
+}

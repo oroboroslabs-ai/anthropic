@@ -1,0 +1,1 @@
+{"transformer.encoder.layers.0.mlp.dense_4h_to_h.weight": {"file": "n/a", "shape": [4096, 6848], "method": "svd16+int8+zstd12", "in_bytes": 56098816, "out_bytes": 83980, "cos": 0.3681}}

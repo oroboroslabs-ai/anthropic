@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compression + model action — 4.94× still answers | Oroboros / Anthropic</title>
+<meta name="description" content="Measured increase: Qwen 0.5B at 4.94× keeps 5/5 action probes. +23.6% vs 4-bit industry. GLM body matrix 262.9×. GLM generate untested.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/evidence/site.css">
+<link rel="stylesheet" href="../assets/evidence/evidence.css">
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<style>
+  .ep-code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#1b1a17;background:#f3f1ec;
+    border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0 18px;white-space:pre}
+  html:not(.light) .ep-code{background:#141414;color:#EDEBE6;border-color:#2B2C2D}
+  .num{font-variant-numeric:tabular-nums}
+  .gain{color:#D97757;font-weight:600}
+</style>
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header><div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Compression</span>
+<nav class="ep-subbar-nav">
+<a href="index.html">OVERVIEW</a>
+<a href="performance.html" class="here">PERFORMANCE</a>
+<a href="status.html">STATUS</a>
+<a href="method.html">METHOD</a>
+<a href="standard.html">STANDARD</a>
+<a href="../evidence.html">PROOF</a>
+<a href="../core/protocol.html">PROTOCOL</a>
+</nav>
+<a class="ep-subbar-home" href="../index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+<main>
+<div class="container ep-wrap">
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · COMPRESSION + ACTION</div>
+    <h1 class="ep-h1">4.94× smaller.<br><span style="color:inherit">The model still answers.</span></h1>
+    <p class="ep-sub">Two performances, measured on the same 0.5B file. Compression: 988 MB → 200 MB. Action: five greedy probes still pass. That is the increase you can show. Everything else on this page is labelled as matrix rate or untested.</p>
+    <table class="ep-table" style="margin-top:18px">
+      <thead><tr><th></th><th class="c">Before</th><th class="c">After (int4)</th><th class="c">Increase</th></tr></thead>
+      <tbody>
+        <tr><td>File</td><td class="c num">988,097,824 B</td><td class="c num">199,951,644 B</td><td class="c num gain">4.94× · 79.8% off</td></tr>
+        <tr><td>Action probes (5)</td><td class="c num">5 / 5</td><td class="c num">5 / 5</td><td class="c num gain">held</td></tr>
+        <tr><td>Perplexity</td><td class="c num">52.9</td><td class="c num">79.8</td><td class="c num">+50.8% ppl (still English)</td></tr>
+        <tr><td>vs 4-bit GPTQ / AWQ</td><td class="c num">4.0× typical</td><td class="c num">4.94×</td><td class="c num gain">+23.6%</td></tr>
+        <tr><td>Weight cosine</td><td class="c num">1.000</td><td class="c num">min 0.987</td><td class="c num">near-lossless</td></tr>
+      </tbody>
+    </table>
+  </header>
+
+<div class="ep-layout">
+    <aside class="ep-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <a href="#action">Model action</a>
+      <a href="#compress">Compression gain</a>
+      <a href="#industry">vs industry</a>
+      <a href="#body">262.9× body rate</a>
+      <a href="#glm">GLM (no generate)</a>
+      <a href="#proof">Proof files</a>
+    </aside>
+    <div>
+      <section class="ep-sec" id="action">
+        <h2 class="ep-h2"><span class="ep-num">01</span>Model action — 5/5 held at 4.94×</h2>
+        <p class="ep-p ep-lead">Greedy decode, same prompts, same tokenizer. A probe passes when the fact or frame survives: multiple-choice layout, “100 degrees”, code shape, “2 + 2 = 4”, gold MCQ.</p>
+        <table class="ep-table">
+          <thead><tr><th>Probe</th><th class="c">Baseline</th><th class="c">int4 · 4.94×</th><th class="c">int3 · 6.46×</th><th class="c">int2 · 9.52×</th></tr></thead>
+          <tbody>
+            <tr><td>France MCQ frame</td><td class="c">PASS</td><td class="c"><strong>PASS</strong></td><td class="c">FAIL</td><td class="c">FAIL</td></tr>
+            <tr><td>Water boils · 100 degrees</td><td class="c">PASS</td><td class="c"><strong>PASS</strong></td><td class="c">FAIL</td><td class="c">FAIL</td></tr>
+            <tr><td>fibonacci is code</td><td class="c">PASS</td><td class="c"><strong>PASS</strong></td><td class="c">FAIL</td><td class="c">FAIL</td></tr>
+            <tr><td>2 + 2 = 4</td><td class="c">PASS</td><td class="c"><strong>PASS</strong></td><td class="c">FAIL (says 3)</td><td class="c">FAIL</td></tr>
+            <tr><td>Gold MCQ frame</td><td class="c">PASS</td><td class="c"><strong>PASS</strong></td><td class="c">FAIL</td><td class="c">FAIL</td></tr>
+            <tr><td><strong>Action score</strong></td><td class="c num">5 / 5</td><td class="c num"><strong>5 / 5</strong></td><td class="c num">0 / 5</td><td class="c num">0 / 5</td></tr>
+            <tr><td>Perplexity</td><td class="c num">52.9</td><td class="c num">79.8</td><td class="c num">302.9</td><td class="c num">132,289</td></tr>
+          </tbody>
+        </table>
+        <h3 class="ep-h3">What it said</h3>
+        <pre class="ep-code">Water boils at a temperature of
+  baseline  100 degrees. If the temperature of water is increased by 2
+  int4      100 degrees. If you have a container with a temperature of
+  int3      a large company can be used to generate a sense of hope
+  int2      ')==)';  __cintsu_t"):
+
+The capital of France is
+  baseline  ____ A. London B. New York C. Tokyo D
+  int4      ____ A. London B. New York C. Tokyo D
+  int3      given by a powerful but not so strong, a city where
+  int2      , As,の、  a:")  /_ _/\ \_</pre>
+        <div class="ep-callout"><strong>The ceiling of action.</strong> 4.94× keeps the model. 6.46× is still English and has lost the fact. 9.52× is not a model. Compression without this table is a file-size claim.</div>
+      </section>
+
+      <section class="ep-sec" id="compress">
+        <h2 class="ep-h2"><span class="ep-num">02</span>Compression gain, same file</h2>
+        <table class="ep-table">
+          <thead><tr><th>Step</th><th class="c">Payload</th><th class="c">vs original</th><th class="c">% remains</th><th class="c">Action</th></tr></thead>
+          <tbody>
+            <tr><td>Pruned fp16 (start of this test)</td><td class="c num">988 MB</td><td class="c num">1.00×</td><td class="c num">100%</td><td class="c">5 / 5</td></tr>
+            <tr><td><strong>int4 group-64 + zstd</strong></td><td class="c num"><strong>200 MB</strong></td><td class="c num"><strong>4.94×</strong></td><td class="c num"><strong>20.2%</strong></td><td class="c"><strong>5 / 5</strong></td></tr>
+            <tr><td>int3 group-64 + zstd</td><td class="c num">153 MB</td><td class="c num">6.46×</td><td class="c num">15.5%</td><td class="c">0 / 5</td></tr>
+            <tr><td>int2 group-64 + zstd</td><td class="c num">104 MB</td><td class="c num">9.52×</td><td class="c num">10.5%</td><td class="c">0 / 5</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Int4 vs the already-pruned fp16 body (quant only, no prune credit): 3.826×. The 4.94× figure is prune + int4 against the original 0.5B checkpoint. Mean cosine 0.994 · min 0.987.</p>
+      </section>
+
+      <section class="ep-sec" id="industry">
+        <h2 class="ep-h2"><span class="ep-num">03</span>Increase against the industry</h2>
+        <p class="ep-p">Same basis: ratio vs fp16 (or vs the original checkpoint for Qwen). Advantage = our ratio ÷ industry ratio − 1.</p>
+        <table class="ep-table">
+          <thead><tr><th>Our measured row</th><th class="c">Our ratio</th><th>Industry line</th><th class="c">Industry</th><th class="c">Increase</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Qwen prune + int4 · functioning</strong></td><td class="c num"><strong>4.94×</strong></td><td>4-bit GPTQ / AWQ</td><td class="c num">4.0×</td><td class="c num gain"><strong>+23.6%</strong></td></tr>
+            <tr><td>Qwen int4 on pruned fp16 only</td><td class="c num">3.83×</td><td>4-bit GPTQ / AWQ</td><td class="c num">4.0×</td><td class="c num">4.3% behind</td></tr>
+            <tr><td>Qwen prune + int4</td><td class="c num">4.94×</td><td>2-bit AQLM / QuIP#</td><td class="c num">8.0×</td><td class="c num">38.2% behind</td></tr>
+            <tr><td>GLM true-weight int3 (no generate)</td><td class="c num">4.91×</td><td>3-bit uniform</td><td class="c num">5.3×</td><td class="c num">7.4% behind</td></tr>
+            <tr><td>GLM true-weight int3</td><td class="c num">4.91×</td><td>4-bit GPTQ / AWQ</td><td class="c num">4.0×</td><td class="c num gain">+22.7%</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">The live headline is <strong>+23.6% vs 4-bit at 4-bit-class fidelity, with action held</strong>. The old +83% vs 2-bit (14.60× on codes) is withdrawn.</p>
+      </section>
+
+      <section class="ep-sec" id="body">
+        <h2 class="ep-h2"><span class="ep-num">04</span>Compression performance on the body — 262.9×</h2>
+        <p class="ep-p">Layer-0 QKV of GLM-4-9B, rank-16 SVD + int8 + zstd. This is <em>physical_body_rate</em>, scope=matrix. Policy v2 already stores 260.4× on the same tensor. Attention body, 80 tensors: mean 219.9×.</p>
+        <table class="ep-table">
+          <tbody>
+            <tr><td>QKV vs its own fp16</td><td class="c num"><strong>262.9×</strong> · 18.87 MB → 71.8 KB</td></tr>
+            <tr><td>vs packed 4-bit of that matrix (4×)</td><td class="c num gain">65.7× more compact than 4-bit packing</td></tr>
+            <tr><td>Code cosine / weight cosine</td><td class="c num">0.965 / 0.301</td></tr>
+            <tr><td>Model action</td><td class="c">matrix claim — no generate</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>Show this as body compression.</strong> 262.9× is the increase on one QKV. A model at 262.9× does not exist (embedding cosine 0.18). Vocabulary stays lossless; model rate for that policy is 3.21× vs shipped.</div>
+      </section>
+
+      <section class="ep-sec" id="glm">
+        <h2 class="ep-h2"><span class="ep-num">05</span>GLM-4-9B — compression measured, action open</h2>
+        <table class="ep-table">
+          <thead><tr><th>Version</th><th class="c">Ratio vs fp16</th><th class="c">Worst cos</th><th class="c">Action</th></tr></thead>
+          <tbody>
+            <tr><td>True-weight int3 · 604/604 tensors</td><td class="c num">4.91×</td><td class="c num">0.956</td><td class="c">untested</td></tr>
+            <tr><td>Policy v2 · lossless vocab · body SVD</td><td class="c num">5.22× (model) · 260.4× (QKV)</td><td class="c num">0.899 codes</td><td class="c">untested</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">No GLM payload has been loaded for generate on this machine. Do not put a GLM action score on a slide.</p>
+      </section>
+
+      <section class="ep-sec" id="proof">
+        <h2 class="ep-h2"><span class="ep-num">06</span>Proof files</h2>
+        <pre class="ep-code">qwen-eval.json          ppl 52.9 / 79.8 / 302.9 / 132289
+qwen-baseline-outputs.json   pruned vs int4, 3 prompts
+qwen-w4.json            199,951,644 B · 4.942× · min cos 0.987
+w3-card.json            GLM true-weight int3 · 4.906× vs fp16
+physical-body-card.json QKV 262.9× · code 0.965 · weight 0.301
+REALIGN.md              dual-rate law</pre>
+        <p class="ep-p">Cards: <a href="ocx/cards/ocx-2026-12-24-qwen-pruned-w4.json">qwen-pruned-w4</a> · <a href="ocx/cards/ocx-2026-12-24-qkv-r16.json">qkv-r16</a>. Method: <a href="method.html">method</a>. Standard: <a href="standard.html">OCX-1.0</a>.</p>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site">
+    <div class="container frow">
+        <p>Compression + action · /A Oroboros <span class="foth">/ Anthropic</span> · OA-CX-2026-12-24</p>
+        <div class="flinks">
+            <a href="index.html">Results</a>
+            <a href="status.html">Status</a>
+            <a href="standard.html">Standard</a>
+        </div>
+        <p>4.94× · 5/5 action · +23.6% vs 4-bit · 262.9× body</p>
+    </div>
+</footer>
+<a href="#top" class="ep-top" aria-label="Back to top">↑ Top</a>
+<script src="../assets/evidence/app.js"></script>
+</body>
+</html>

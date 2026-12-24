@@ -1,0 +1,1 @@
+{"transformer.encoder.layers.0.self_attention.query_key_value.weight": {"file": "n/a", "shape": [4096, 2304], "method": "svd16+int8+zstd9", "in_bytes": 18874368, "out_bytes": 71788, "cos": 0.9654}}

@@ -1,0 +1,44 @@
+{
+  "ocx_version": "1.0",
+  "id": "ocx-2026-12-24-matrix-qkv",
+  "date": "2026-12-24",
+  "method": "rank-16 truncated SVD, int8 factors, zstd-12",
+  "scope": "matrix",
+  "matrix": "transformer.encoder.layers.0.self_attention.query_key_value.weight",
+  "model": "glm-4-9b-4bit",
+  "measurement_domain": "weights",
+  "tensors": 1,
+  "payload_bytes": 57177,
+  "denominators": {
+    "fp16_bytes": 18874368,
+    "shipped_bytes": 18874368,
+    "vs_fp16": 330.1,
+    "vs_shipped": 330.1
+  },
+  "fidelity": {
+    "mean": 0.2922,
+    "median": 0.2922,
+    "min": 0.2922,
+    "max": 0.2922,
+    "below_095": 1,
+    "below_090": 1,
+    "byte_weighted": 0.2922
+  },
+  "index": "indexes/matrix-qkv.json",
+  "index_sha256": "052e4707a3134332e7513824df8c71f3cdcfecb1edbf9095fcde0cc7c4cd5f9d",
+  "scripts": [
+    {
+      "name": "weight_space_check.py",
+      "sha256": "n/a"
+    }
+  ],
+  "verdict": {
+    "tier": "measured",
+    "behaviour": {
+      "passed": false,
+      "suite": null,
+      "suite_sha256": null
+    }
+  },
+  "notes": "Matrix-scope only. Ratio is real for this matrix; cosine is weight-space and shows the reconstruction is unrelated to the weights."
+}

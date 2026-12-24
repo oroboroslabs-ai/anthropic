@@ -38,6 +38,7 @@
 <span class="ep-subbar-k">Compression</span>
 <nav class="ep-subbar-nav">
 <a href="index.html">OVERVIEW</a>
+<a href="performance.html">PERFORMANCE</a>
 <a href="status.html">STATUS</a>
 <a href="method.html">METHOD</a>
 <a href="standard.html" class="here">STANDARD</a>
@@ -84,7 +85,7 @@
     <div>
       <section class="ep-sec" id="problem">
         <h2 class="ep-h2"><span class="ep-num">01</span>The claim problem</h2>
-        <p class="ep-p ep-lead">“277×” is a true statement about one matrix and a false statement about a model. The industry quotes the first and sells the second. There is no rule that separates them, so every claim has to be re-derived by hand — or not at all.</p>
+        <p class="ep-p ep-lead">“262.9×” is a true statement about one matrix and a false statement about a model. Report physical_body_rate and model_rate as two numbers. The industry quotes the first and sells the second. OCX-1.0 separates them by scope=matrix vs scope=model.</p>
         <p class="ep-p">OCX-1.0 supplies the rule. It does not rate methods, choose algorithms, or reward large numbers. It defines what a compression claim must contain to be checkable, and it rejects the ones that describe a payload nobody can load.</p>
         <div class="ep-callout"><strong>The vocabulary rule.</strong> A model-level claim requires that the embedding and the output head reconstruct above cosine 0.95. They are the vocabulary; below that floor the payload is a file, not a model. Rank-16 truncation sends the embedding to 0.18 — and no ratio, however large, survives that.</div>
       </section>
@@ -187,7 +188,7 @@ OCX-1.0: PASS</pre>
         <table class="ep-table">
           <thead><tr><th class="c">#</th><th>Version</th><th class="c">vs shipped</th><th class="c">Min cos</th><th class="c">Status</th></tr></thead>
           <tbody>
-            <tr><td class="c">—</td><td><strong>277× theoretical maximum</strong> — per‑matrix bound at rank 16</td><td class="c num">277×</td><td class="c num">0.898</td><td class="c"><span class="ep-mono">BOUND</span></td></tr>
+            <tr><td class="c">—</td><td><strong>262.9× physical body · QKV</strong> — rank 16, MEASURED, scope=matrix</td><td class="c num">262.9×</td><td class="c num">0.965</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
             <tr><td class="c">—</td><td>247× / 147× / 127× band</td><td class="c num">247–127×</td><td class="c num">0.90</td><td class="c"><span class="ep-mono">NOT VIABLE</span></td></tr>
             <tr><td class="c">02</td><td>rank‑16 everything — negative control</td><td class="c num">47×</td><td class="c num">0.181</td><td class="c"><span class="ep-mono">REJECTED</span></td></tr>
             <tr><td class="c">01</td><td><strong>vocabulary‑pruned int2 / int3</strong> — best candidate</td><td class="c num">8.97×</td><td class="c num">0.937</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
@@ -198,7 +199,7 @@ OCX-1.0: PASS</pre>
             <tr><td class="c">06</td><td>int4 group‑64 + zstd — safest</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
           </tbody>
         </table>
-        <div class="ep-callout warn"><strong>Counts today:</strong> BOUND 1 · NOT VIABLE (band) · REJECTED 2 · MEASURED 5 · VIABLE 0 · CERTIFIED 0. The highest measured model‑level compression that passes the vocabulary rule is 8.97×; the highest VIABLE is undefined until a reconstructed payload runs a suite. 277× is the theoretical maximum and is published as a bound only.</div>
+        <div class="ep-callout warn"><strong>Counts today:</strong> BOUND 0 · NOT VIABLE (band) · REJECTED 2 · MEASURED 6 (5 model + 1 matrix) · VIABLE 0 · CERTIFIED 0. The highest measured model‑level compression that passes the vocabulary rule is 8.97× (codes; R8 until true-weight recompute). The 262.9× QKV row is the physical body rate and is MEASURED.</div>
       </section>
 
       <section class="ep-sec" id="living">

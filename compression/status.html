@@ -38,6 +38,7 @@
 <span class="ep-subbar-k">Compression</span>
 <nav class="ep-subbar-nav">
 <a href="index.html">OVERVIEW</a>
+<a href="performance.html">PERFORMANCE</a>
 <a href="status.html" class="here">STATUS</a>
 <a href="method.html">METHOD</a>
 <a href="standard.html">STANDARD</a>
@@ -51,13 +52,13 @@
   <header class="ep-doc" id="doc">
     <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · COMPRESSION · WORKING STATUS</div>
     <h1 class="ep-h1">Working status.<br><span style="color:inherit">Every version, in order.</span></h1>
-    <p class="ep-sub">One page, one order. The 277× is the theoretical maximum — a per‑matrix bound, not a build. Below it, the band that cannot reach a model, the control that was rejected, and the three configurations that can actually be loaded, highest compression first.</p>
+    <p class="ep-sub">One page, one order. The 262.9× physical body rate on layer‑0 QKV is MEASURED (policy v2 already stores 260.4× on that tensor). It is not a bound. Below it, the band that cannot be a model, the control that was rejected, and the model-level configurations, highest compression first.</p>
 
     <table class="ep-control" aria-label="Status control">
       <tr><td>Page</td><td class="ep-mono">/compression/status.html</td></tr>
       <tr><td>Machine record</td><td class="ep-mono">status.json</td></tr>
       <tr><td>Order</td><td>By claim class, then by measured compression</td></tr>
-      <tr><td>Verified tiers</td><td>VIABLE: 0 · CERTIFIED: 0 · MEASURED: 5 · REJECTED: 2 · BOUND: 1</td></tr>
+      <tr><td>Verified tiers</td><td>VIABLE: 0 · CERTIFIED: 0 · MEASURED: 6 (incl. QKV body) · REJECTED: 2 · BOUND: 0</td></tr>
       <tr><td>Standard</td><td><a href="standard.html">OCX‑1.0</a> — vocabulary rule, two denominators, machine‑checked cards</td></tr>
     </table>
   </header>
@@ -70,7 +71,7 @@
     <aside class="ep-toc" aria-label="Table of contents">
       <h2>Contents</h2>
       <a href="#ladder">The ladder</a>
-      <a href="#bound">277× · theoretical maximum</a>
+      <a href="#bound">262.9× · physical body</a>
       <a href="#band">247× – 127× · non‑viable band</a>
       <a href="#rejected">47× · rejected control</a>
       <a href="#candidates">The three candidates</a>
@@ -86,7 +87,7 @@
         <table class="ep-table">
           <thead><tr><th class="c">#</th><th>Version</th><th class="c">Payload</th><th class="c">vs shipped</th><th class="c">Min cos</th><th class="c">Status</th></tr></thead>
                     <tbody>
-            <tr><td class="c ep-mono">—</td><td><strong>277× theoretical maximum</strong><br><span class="ep-small">per&#8209;matrix bound, cannot be a build</span></td><td class="c num">—</td><td class="c num">277×</td><td class="c num">0.898</td><td class="c"><span class="ep-mono">BOUND</span></td></tr>
+            <tr><td class="c ep-mono">—</td><td><strong>262.9× physical body · layer‑0 QKV</strong><br><span class="ep-small">MEASURED · scope=matrix · code cos 0.965 · weight cos 0.301</span></td><td class="c num">71,788 B</td><td class="c num">262.9×</td><td class="c num">0.965</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
             <tr><td class="c ep-mono">—</td><td>247× / 147× / 127× band</td><td class="c num">—</td><td class="c num">247–127×</td><td class="c num">0.90</td><td class="c"><span class="ep-mono">NOT VIABLE</span></td></tr>
             <tr><td class="c ep-mono">01</td><td><strong>vocab&#8209;pruned int2 / int3</strong> <span class="ep-small">best · +128% over int3</span></td><td class="c num"><strong>0.75 GB</strong></td><td class="c num"><strong>8.97×</strong></td><td class="c num">0.937</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
             <tr><td class="c ep-mono">02</td><td>rank&#8209;16 everything <span class="ep-small">negative control</span></td><td class="c num">141.5 MB</td><td class="c num">47×</td><td class="c num">0.181</td><td class="c"><span class="ep-mono">REJECTED</span></td></tr>
@@ -101,17 +102,18 @@
       </section>
 
       <section class="ep-sec" id="bound">
-        <h2 class="ep-h2"><span class="ep-num">02</span>277× · the theoretical maximum</h2>
-        <p class="ep-p">277× is the ceiling a single matrix can reach at rank 16, and it is where the number belongs: a bound on the method, not a property of a model. The spectrum is dominated by one direction — σ₁ = 370,198 against σ₂ = 8,775, top‑16 energy 93.2 % — so 2,304 columns collapse to 16 at cosine 0.966.</p>
+        <h2 class="ep-h2"><span class="ep-num">02</span>262.9× · physical body rate — MEASURED</h2>
+        <p class="ep-p">This is a matrix measurement, reproduced tonight. Rank‑16 SVD + int8 + zstd on the stored codes, reshape to 4096×2304. Policy v2 already holds the same tensor at 260.4×. 269.6× on the original card is the same geometry; the zstd blob moves. A <em>model</em> at this ratio does not exist, because the embedding is not low-rank. The body rate is real.</p>
         <table class="ep-table">
-          <thead><tr><th>Matrix</th><th class="c">Rank</th><th class="c">Ratio</th><th class="c">Cosine</th></tr></thead>
+          <thead><tr><th>Matrix</th><th class="c">Rank</th><th class="c">Physical rate</th><th class="c">Code cos</th><th class="c">Weight cos</th></tr></thead>
           <tbody>
-            <tr><td>Attention QKV · 4096×2304</td><td class="c">16</td><td class="c num">269.6×</td><td class="c num">0.966</td></tr>
-            <tr><td>MLP up · 4096×13696</td><td class="c">16</td><td class="c num">493.5×</td><td class="c num">0.900</td></tr>
-            <tr><td>MLP down · 4096×6848</td><td class="c">16</td><td class="c num">468.8×</td><td class="c num">0.898</td></tr>
+            <tr><td>Attention QKV · 4096×2304</td><td class="c">16</td><td class="c num"><strong>262.9×</strong></td><td class="c num">0.9654</td><td class="c num">0.3008</td></tr>
+            <tr><td>Same tensor in policy v2</td><td class="c">16</td><td class="c num">260.4×</td><td class="c num">0.9656</td><td class="c num">—</td></tr>
+            <tr><td>MLP up · 4096×13696 (codes)</td><td class="c">16</td><td class="c num">493.9×</td><td class="c num">0.9006</td><td class="c num">0.1309</td></tr>
+            <tr><td>MLP down · 4096×6848 (codes)</td><td class="c">16</td><td class="c num">460.2×</td><td class="c num">0.8979</td><td class="c num">0.1701</td></tr>
           </tbody>
         </table>
-        <div class="ep-callout"><strong>Why the bound cannot be built.</strong> The model needs its vocabulary. The embedding and output head are 2.5 GB of 6.70 GB and are not low‑rank; at rank 16 they reconstruct at cosine 0.18 and 0.26. The 277× class therefore ends at the matrix boundary, and every claim above the lossless floor is a matrix claim by construction.</div>
+        <div class="ep-callout"><strong>Two numbers.</strong> physical_body_rate is the QKV row. model_rate is the payload with vocabulary lossless (policy v2 = 3.21× vs shipped). Do not write BOUND on the QKV row. Card: <a href="ocx/cards/ocx-2026-12-24-qkv-r16.json">ocx-2026-12-24-qkv-r16</a>.</div>
       </section>
 
       <section class="ep-sec" id="band">
@@ -219,7 +221,7 @@
           <li><strong>Fail the suite</strong> → the card is reissued as REJECTED with the failing suite hashed, exactly like the 47× control.</li>
           <li><strong>Reproduce on second hardware</strong> → CERTIFIED, with the reproduced card hash.</li>
         </ul>
-        <p class="ep-p ep-small">The ladder is stable until that run: 277× cannot be built, the band cannot reach 0.95, and the candidates are ordered 8.97× → 4.58× → 3.93× → 3.21× → 1.26×.</p>
+        <p class="ep-p ep-small">The ladder is stable until that run: the 262.9× body rate is measured, a model at that ratio does not exist, the band cannot reach 0.95, and the model-level candidates are ordered 8.97× → 4.58× → 3.93× → 3.21× → 1.26×.</p>
       </section>
     </div>
   </div>

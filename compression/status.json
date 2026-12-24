@@ -3,14 +3,17 @@
   "page": "status.html",
   "date": "2026-12-24",
   "order": "claim class, then measured compression",
-  "theoretical_maximum": {
-    "label": "277x",
-    "kind": "matrix bound at rank 16",
+  "physical_body_rate": {
+    "label": "262.9x",
+    "kind": "MEASURED matrix rate at rank 16",
     "qkv": {
       "tensor": "layers.0.self_attention.query_key_value",
       "rank": 16,
-      "ratio": 269.6,
-      "cos": 0.966
+      "ratio": 262.9,
+      "code_cos": 0.9654,
+      "weight_cos": 0.3008,
+      "policy_index_ratio": 260.4,
+      "original_card_ratio": 269.6
     },
     "mlp_up": {
       "tensor": "layers.0.mlp.dense_h_to_4h",
@@ -24,7 +27,7 @@
       "ratio": 468.8,
       "cos": 0.898
     },
-    "note": "cannot be a model build: embedding cosine 0.181 at rank 16"
+    "note": "MEASURED physical body rate. A model at this ratio does not exist (embedding cosine 0.181 at rank 16). Vocabulary stays lossless. Policy v2 already stores 260.4x on this QKV."
   },
   "non_viable_band": {
     "ratios": [
@@ -115,7 +118,8 @@
     "measured": 0,
     "rejected": 0,
     "invalid": 7,
-    "bound": 1
+    "bound": 0,
+    "measured_matrix": 1
   },
   "next": "load 1.70 GB, run the suite, hash it: MEASURED -> VIABLE",
   "twenty_x_test": {

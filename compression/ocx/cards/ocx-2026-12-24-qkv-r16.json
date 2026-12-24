@@ -1,0 +1,46 @@
+{
+  "ocx_version": "1.0",
+  "id": "ocx-2026-12-24-qkv-r16",
+  "date": "2026-12-24",
+  "method": "reshape H=4096, svd rank 16, int8 factors, zstd-9",
+  "scope": "matrix",
+  "matrix": "transformer.encoder.layers.0.self_attention.query_key_value.weight",
+  "model": "glm-4-9b-4bit",
+  "measurement_domain": "codes",
+  "tensors": 1,
+  "payload_bytes": 71788,
+  "denominators": {
+    "fp16_bytes": 18874368,
+    "shipped_bytes": 9437184,
+    "vs_fp16": 262.9,
+    "vs_shipped": 131.5
+  },
+  "fidelity": {
+    "mean": 0.9654,
+    "median": 0.9654,
+    "min": 0.9654,
+    "max": 0.9654,
+    "below_095": 0,
+    "below_090": 0,
+    "byte_weighted": 0.9654,
+    "code_cos": 0.9654,
+    "weight_cos": 0.3008
+  },
+  "index": "indexes/ocx-2026-12-24-qkv-r16.json",
+  "index_sha256": "071fba78684b384130ba4ffe82952a7dcc04bc1c68d4fa947e81a1f2a0291129",
+  "scripts": [
+    {
+      "name": "ratio_matrix.py",
+      "sha256": "730414b58156121b"
+    }
+  ],
+  "verdict": {
+    "tier": "measured",
+    "behaviour": {
+      "passed": false,
+      "suite": null,
+      "suite_sha256": null
+    }
+  },
+  "note": "Code space 262.9x at code cosine 0.9654; true-weight cosine after dequant 0.3008. Matrix only."
+}

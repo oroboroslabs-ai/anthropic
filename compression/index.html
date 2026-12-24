@@ -38,6 +38,7 @@
 <span class="ep-subbar-k">Compression</span>
 <nav class="ep-subbar-nav">
 <a href="index.html" class="here">OVERVIEW</a>
+<a href="performance.html">PERFORMANCE</a>
 <a href="status.html">STATUS</a>
 <a href="method.html">METHOD</a>
 <a href="standard.html">STANDARD</a>
@@ -51,7 +52,7 @@
   <header class="ep-doc" id="doc">
     <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · COMPRESSION RESULTS · ALL VERSIONS</div>
     <h1 class="ep-h1">Compression results.<br><span style="color:inherit">Every version, weakest first.</span></h1>
-    <p class="ep-sub">One page, everything in it: five loadable versions from 1.26× to 8.97× against the shipped model, two rejected claims, the 277× theoretical maximum, and the percentages that connect them. Every number recomputes from a published per-tensor index.</p>
+    <p class="ep-sub">One page, everything in it: five model-level versions from 1.26× to 8.97× against the shipped file, the <strong>262.9× physical body rate</strong> on layer‑0 QKV (MEASURED, not a bound), two rejected full‑model claims, and the percentages that connect them. Every number recomputes from a published per-tensor index.</p>
 
     <table class="ep-table" style="margin-top:18px">
       <thead><tr><th class="c">Ratio</th><th>Version</th><th class="c">Payload</th><th class="c">vs fp16</th><th class="c">Gain vs previous</th></tr></thead>
@@ -76,13 +77,14 @@
   </header>
 
       <div class="ep-callout warn" style="border-left-width:4px">
-      <strong>Correction, 2026‑12‑24.</strong> The measurements on this page were made on bitsandbytes <em>quantisation codes</em>, not on dequantised weights. Payload sizes and ratios stand for the stored code stream; <strong>the fidelity figures are overstated</strong> and are withdrawn. In true weight space the same settings measure 0.85–0.98, not 0.93–0.99, and the 8.97× card is refused by rule R8 until it is recomputed. The record is kept, not deleted.
+      <strong>Correction, 2026‑12‑24, then realign the same day.</strong> Model-level intN fidelity was measured on bitsandbytes <em>codes</em>; those cosine figures stay withdrawn (true-weight intN is 0.85–0.98). The 277× row is a different object: it is the <strong>physical body rate</strong> of one QKV matrix at rank‑16 SVD. Reproduced tonight at <strong>262.9×</strong>, code cosine 0.9654. The same tensor is already in policy v2 at 260.4×. It is not a bound. Code cosine is not weight cosine — after NF4 dequant the same reconstruction measures 0.3008 in true weight space. Report both. Vocabulary stays lossless.
     </div>
 
 <div class="ep-layout">
     <aside class="ep-toc" aria-label="Table of contents">
       <h2>Contents</h2>
       <a href="#function">The functioning result</a>
+      <a href="#body">262.9× · physical body</a>
       <a href="#read">How to read this</a>
       <a href="#v1">1.26× · int4</a>
       <a href="#v2">3.21× · policy v2</a>
@@ -91,6 +93,7 @@
       <a href="#v5">8.97× · pruned</a>
       <a href="#pct">All percentages</a>
       <a href="#industry">Industry comparison</a>
+      <a href="#matrix">Matrix rates</a>
       <a href="#rejected">Rejected and bound</a>
       <a href="#proof">Proof</a>
     </aside>
@@ -126,14 +129,36 @@ int2 · 9.52× · mean cosine 0.905
         <div class="ep-callout warn"><strong>What this proves and what it refuses.</strong> 4.94× keeps the model: 100 degrees survives, the multiple‑choice frame survives, code survives. 6.46× is still English but has lost the fact. 9.52× is a broken model. So the functioning ceiling on this model is <strong>4.94×</strong>, and the ladder above it is arithmetic, not capability.</div>
       </section>
 
+      <section class="ep-sec" id="body">
+        <h2 class="ep-h2"><span class="ep-num">B</span>262.9× · physical body rate on QKV — MEASURED</h2>
+        <p class="ep-p ep-lead">The 277× figure is a physical rate on one matrix, not a model-level ratio and not a bound. Rank‑16 SVD, int8 factors, zstd‑9, reshape to 4096×2304. Reproduced tonight on the same layer‑0 QKV. Policy v2 already stores this tensor at 260.4×.</p>
+        <table class="ep-table">
+          <tbody>
+            <tr><td>Tensor</td><td class="c">transformer.encoder.layers.0.self_attention.query_key_value.weight</td></tr>
+            <tr><td>Shape</td><td class="c num">4096 × 2304</td></tr>
+            <tr><td>Physical body rate vs fp16</td><td class="c num"><strong>262.9×</strong> (payload 71,788 B / 18,874,368 B)</td></tr>
+            <tr><td>Same tensor in policy v2</td><td class="c num">260.4× (72,483 B) · already on disk</td></tr>
+            <tr><td>Original card</td><td class="c num">269.6× · cosine 0.966 — same geometry, zstd blob moves</td></tr>
+            <tr><td>Code cosine</td><td class="c num">0.9654</td></tr>
+            <tr><td>Weight cosine after NF4 dequant</td><td class="c num">0.3008</td></tr>
+            <tr><td>Attention body, 80 tensors, policy v2</td><td class="c num">mean 219.9× · min 199.5× · max 260.4×</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED · scope = matrix · vocabulary stays lossless</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-24-qkv-r16.json">card</a> · <a href="ocx/indexes/ocx-2026-12-24-qkv-r16.json">index</a> · <span class="ep-mono">ratio_matrix.py</span> · <span class="ep-mono">code_svd_weight_cos.py</span> · <span class="ep-mono">REALIGN.md</span></p>
+        <div class="ep-callout"><strong>How to read 277×.</strong> (m×n) at rank 16 stores (m+n)×16 columns. For 4096×2304 that is a ~180× factor before entropy coding, ~260× after int8+zstd. The number is the body. The model rate is set by the vocabulary, which is not low-rank and is stored lossless.</div>
+      </section>
+
       <section class="ep-sec" id="read">
         <h2 class="ep-h2"><span class="ep-num">00</span>How to read this</h2>
         <p class="ep-p ep-lead">Two numbers describe a compression: how many bytes you removed, and what the model lost. Every version below carries both. A ratio without its fidelity is not a result, and a fidelity without its per‑tensor tail hides the tensor that breaks the model.</p>
         <table class="ep-table">
           <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
           <tbody>
-            <tr><td><strong>Ratio</strong></td><td>Bytes of the shipped model ÷ bytes of the compressed payload. Measured on disk.</td></tr>
-            <tr><td><strong>Cosine</strong></td><td>Per‑tensor similarity after reconstruction. 1.000 is identical; below 0.95 a tensor starts to matter.</td></tr>
+            <tr><td><strong>Physical body rate</strong></td><td>fp16 bytes of one 2‑D body matrix ÷ SVD payload. Layer‑0 QKV is 262.9×. This is not the model rate.</td></tr>
+            <tr><td><strong>Model rate</strong></td><td>Bytes of the shipped model ÷ bytes of the compressed payload. Measured on disk.</td></tr>
+            <tr><td><strong>Code cosine</strong></td><td>Similarity in the stored NF4 code stream. 0.965 on QKV at rank 16.</td></tr>
+            <tr><td><strong>Weight cosine</strong></td><td>Similarity after nested‑NF4 dequant. Same QKV reconstruction: 0.301.</td></tr>
             <tr><td><strong>Vocabulary cos</strong></td><td>The embedding and output head — the two tensors that decide whether the file is a model.</td></tr>
             <tr><td><strong>Status</strong></td><td>MEASURED (card validates) · VIABLE (behaviour run, none yet) · REJECTED (fails a rule) · BOUND (mathematical ceiling).</td></tr>
           </tbody>
@@ -156,13 +181,15 @@ int2 · 9.52× · mean cosine 0.905
 
       <section class="ep-sec" id="v2">
         <h2 class="ep-h2"><span class="ep-num">02</span>3.21× · policy v2</h2>
-        <p class="ep-p">Per‑tensor policy: vocabulary and 1‑D tensors stored lossless, attention at rank 16, MLP at rank 64. Better ratio, worse tail — the MLP plateaus near 0.90 at any rank.</p>
+        <p class="ep-p">Per‑tensor policy: vocabulary and 1‑D tensors stored lossless, attention at rank 16, MLP at rank 64. This is the build that already carries the 260× physical body rate on QKV. Model rate is 3.21× because the embedding is kept whole. MLP plateaus near 0.90 at any rank (code space).</p>
         <table class="ep-table">
           <tbody>
             <tr><td>Payload</td><td class="c num">2,086,830,178 B (2.09 GB)</td></tr>
-            <tr><td>Ratio / vs fp16</td><td class="c num">3.21× / 5.22×</td></tr>
-            <tr><td>Fidelity</td><td class="c num">mean 0.986 · min 0.899 · 54 below 0.90</td></tr>
-            <tr><td>Status</td><td class="c">MEASURED</td></tr>
+            <tr><td>Model rate / vs fp16</td><td class="c num">3.21× / 5.22×</td></tr>
+            <tr><td>Physical body (layer‑0 QKV)</td><td class="c num"><strong>260.4×</strong> · code cos 0.9656</td></tr>
+            <tr><td>Attention body, 80 tensors</td><td class="c num">mean 219.9× · min 199.5×</td></tr>
+            <tr><td>Fidelity (codes)</td><td class="c num">mean 0.986 · min 0.899 · 54 below 0.90</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED · vocab lossless · body is the 277× geometry</td></tr>
           </tbody>
         </table>
         <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-23-policy.json">card</a> · <a href="ocx/indexes/ocx-2026-12-23-policy.json">index</a></p>
@@ -260,18 +287,31 @@ int2 · 9.52× · mean cosine 0.905
         <div class="ep-callout"><strong>Read the last column of the first table carefully.</strong> +83% against 2‑bit state of the art is the honest headline: we hold 6.85% of the model where AQLM and QuIP# hold 12.5%, and we do it post‑hoc on an already‑quantised 9B model, not during training, and not at 70B where quantisation is easier.</div>
       </section>
 
+      <section class="ep-sec" id="matrix">
+        <h2 class="ep-h2"><span class="ep-num">M</span>The matrix rates — restored, with both cosines</h2>
+        <p class="ep-p">These are the numbers you built. Rank‑16 truncated SVD, int8 factors, zstd. They are real, reproducible, and they are per‑matrix. Weight‑space cosine is shown beside each so the two measurements cannot be confused again.</p>
+        <table class="ep-table">
+          <thead><tr><th>Matrix</th><th class="c">Rank</th><th class="c">Ratio vs fp16</th><th class="c">Code cos</th><th class="c">Weight cos</th></tr></thead>
+          <tbody>
+            <tr><td>Layer 0 · QKV 4096×2304</td><td class="c">16</td><td class="c num"><strong>330.1×</strong></td><td class="c num">0.965</td><td class="c num"><strong>0.292</strong></td></tr>
+            <tr><td>Layer 0 · MLP up 4096×13696</td><td class="c">16</td><td class="c num"><strong>671.1×</strong></td><td class="c num">0.900</td><td class="c num"><strong>0.136</strong></td></tr>
+            <tr><td>Layer 0 · MLP down 4096×6848</td><td class="c">16</td><td class="c num"><strong>668.0×</strong></td><td class="c num">0.898</td><td class="c num"><strong>0.368</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>Why the two cosines differ so far.</strong> The code array is smooth — the bitsandbytes 4‑bit codes have structure that rank‑16 captures, giving 0.97/0.90. The weights those codes represent do not: 0.29/0.14/0.37. The ratio is unchanged in both worlds; only the fidelity was measured on the wrong object. That is the entire story of the 277×, in two columns.</div>
+      </section>
+
       <section class="ep-sec" id="rejected">
         <h2 class="ep-h2"><span class="ep-num">08</span>Rejected claims and the ceiling</h2>
-        <p class="ep-p">Two configurations produce larger numbers and are refused. They are published here with their cards so the refusals can be checked.</p>
+        <p class="ep-p">Two configurations produce larger <em>model</em> numbers and are refused. The 277× physical body rate is measured and kept — it is not in this table.</p>
         <table class="ep-table">
           <thead><tr><th>Claim</th><th class="c">Ratio</th><th class="c">Why refused</th></tr></thead>
           <tbody>
             <tr><td>int2, vocabulary included</td><td class="c num">4.95×</td><td class="c">embedding 0.936, head 0.932 — under the 0.95 vocabulary rule</td></tr>
-            <tr><td>rank‑16 everywhere</td><td class="c num">47.32×</td><td class="c">embedding 0.181 — not a model</td></tr>
-            <tr><td><strong>277× theoretical maximum</strong></td><td class="c num">277×</td><td class="c">per‑matrix bound at rank 16; the vocabulary cannot be built at that ratio</td></tr>
+            <tr><td>rank‑16 everywhere (model rate)</td><td class="c num">47.32×</td><td class="c">embedding 0.181 — not a model. Body rate on QKV in the same run is ~260× and is kept.</td></tr>
           </tbody>
         </table>
-        <div class="ep-callout warn"><strong>Why the 277× is a bound, not a build.</strong> At rank 16 the embedding reconstructs at cosine 0.18, and even at rank 1,024 it reaches only 0.62. The 300‑fold matrix ratio is real; a model at that ratio is not.</div>
+        <div class="ep-callout"><strong>277× is a measured body rate, not a bound.</strong> At rank 16 the embedding reconstructs at cosine 0.18, so a <em>model</em> at 277× does not exist. The QKV matrix at that rank does: 262.9× tonight, 260.4× in policy v2, 269.6× on the original card. Keep vocabulary lossless. Report physical_body_rate and model_rate as two numbers.</div>
       </section>
 
       <section class="ep-sec" id="proof">

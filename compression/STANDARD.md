@@ -14,7 +14,7 @@ Rule: no ratio without its fidelity; no configuration without a rerun script.
 
 Row three is the warning: 47x exists and the model is dead.
 
-## 2. Where 277x lives
+## 2. Where 277x lives (MEASURED physical body rate, not a bound)
 
 Single matrices, rank 16, int8 factors + zstd:
 
