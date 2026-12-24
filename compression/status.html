@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Working status — compression versions ranked | Oroboros / Anthropic</title>
+<meta name="description" content="Working status of every compression version, ordered: the 277x theoretical maximum, the non-viable band, the rejected control, and the three loadable candidates with their cards.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/evidence/site.css">
+<link rel="stylesheet" href="../assets/evidence/evidence.css">
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<style>
+  .ep-code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#1b1a17;background:#f3f1ec;
+    border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0 18px;white-space:pre}
+  html:not(.light) .ep-code{background:#141414;color:#EDEBE6;border-color:#2B2C2D}
+  .ep-table code{font-family:var(--mono);font-size:.92em}
+  .num{font-variant-numeric:tabular-nums}
+</style>
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header><div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Compression</span>
+<nav class="ep-subbar-nav">
+<a href="index.html">OVERVIEW</a>
+<a href="status.html" class="here">STATUS</a>
+<a href="method.html">METHOD</a>
+<a href="standard.html">STANDARD</a>
+<a href="../evidence.html">PROOF</a>
+<a href="../core/protocol.html">PROTOCOL</a>
+</nav>
+<a class="ep-subbar-home" href="../index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+<main>
+<div class="container ep-wrap">
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · COMPRESSION · WORKING STATUS</div>
+    <h1 class="ep-h1">Working status.<br><span style="color:inherit">Every version, in order.</span></h1>
+    <p class="ep-sub">One page, one order. The 277× is the theoretical maximum — a per‑matrix bound, not a build. Below it, the band that cannot reach a model, the control that was rejected, and the three configurations that can actually be loaded, highest compression first.</p>
+
+    <table class="ep-control" aria-label="Status control">
+      <tr><td>Page</td><td class="ep-mono">/compression/status.html</td></tr>
+      <tr><td>Machine record</td><td class="ep-mono">status.json</td></tr>
+      <tr><td>Order</td><td>By claim class, then by measured compression</td></tr>
+      <tr><td>Verified tiers</td><td>VIABLE: 0 · CERTIFIED: 0 · MEASURED: 3 · REJECTED: 1 · BOUND: 1</td></tr>
+      <tr><td>Standard</td><td><a href="standard.html">OCX‑1.0</a> — vocabulary rule, two denominators, machine‑checked cards</td></tr>
+    </table>
+  </header>
+
+  <div class="ep-layout">
+    <aside class="ep-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <a href="#ladder">The ladder</a>
+      <a href="#bound">277× · theoretical maximum</a>
+      <a href="#band">247× – 127× · non‑viable band</a>
+      <a href="#rejected">47× · rejected control</a>
+      <a href="#candidates">The three candidates</a>
+      <a href="#twenty">The 20× test</a>
+      <a href="#next">What moves a tier</a>
+      <a href="index.html">Results →</a>
+      <a href="standard.html">Standard →</a>
+    </aside>
+
+    <div>
+      <section class="ep-sec" id="ladder">
+        <h2 class="ep-h2"><span class="ep-num">01</span>The ladder</h2>
+        <table class="ep-table">
+          <thead><tr><th class="c">#</th><th>Version</th><th class="c">Payload</th><th class="c">vs shipped</th><th class="c">Min cos</th><th class="c">Status</th></tr></thead>
+          <tbody>
+            <tr><td class="c ep-mono">—</td><td><strong>277× theoretical maximum</strong><br><span class="ep-small">per‑matrix bound, cannot be a build</span></td><td class="c num">—</td><td class="c num">277×</td><td class="c num">0.898</td><td class="c"><span class="ep-mono">BOUND</span></td></tr>
+            <tr><td class="c ep-mono">—</td><td>247× / 147× / 127× band</td><td class="c num">—</td><td class="c num">247–127×</td><td class="c num">0.90</td><td class="c"><span class="ep-mono">NOT VIABLE</span></td></tr>
+            <tr><td class="c ep-mono">01</td><td>rank‑16 everything <span class="ep-small">negative control</span></td><td class="c num">141.5 MB</td><td class="c num">47×</td><td class="c num">0.181</td><td class="c"><span class="ep-mono">REJECTED</span></td></tr>
+            <tr><td class="c ep-mono">02</td><td><strong>int3 group‑64 + zstd</strong> <span class="ep-small">best candidate</span></td><td class="c num">1.70 GB</td><td class="c num"><strong>3.93×</strong></td><td class="c num">0.905</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
+            <tr><td class="c ep-mono">03</td><td>policy v2 <span class="ep-small">lossless vocabulary</span></td><td class="c num">2.09 GB</td><td class="c num">3.21×</td><td class="c num">0.899</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
+            <tr><td class="c ep-mono">04</td><td>int4 group‑64 + zstd <span class="ep-small">safest</span></td><td class="c num">5.32 GB</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Order within each class is by measured compression. No version is above MEASURED, because no reconstructed payload has run a behaviour suite — the standard refuses to call anything VIABLE until it has.</p>
+      </section>
+
+      <section class="ep-sec" id="bound">
+        <h2 class="ep-h2"><span class="ep-num">02</span>277× · the theoretical maximum</h2>
+        <p class="ep-p">277× is the ceiling a single matrix can reach at rank 16, and it is where the number belongs: a bound on the method, not a property of a model. The spectrum is dominated by one direction — σ₁ = 370,198 against σ₂ = 8,775, top‑16 energy 93.2 % — so 2,304 columns collapse to 16 at cosine 0.966.</p>
+        <table class="ep-table">
+          <thead><tr><th>Matrix</th><th class="c">Rank</th><th class="c">Ratio</th><th class="c">Cosine</th></tr></thead>
+          <tbody>
+            <tr><td>Attention QKV · 4096×2304</td><td class="c">16</td><td class="c num">269.6×</td><td class="c num">0.966</td></tr>
+            <tr><td>MLP up · 4096×13696</td><td class="c">16</td><td class="c num">493.5×</td><td class="c num">0.900</td></tr>
+            <tr><td>MLP down · 4096×6848</td><td class="c">16</td><td class="c num">468.8×</td><td class="c num">0.898</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout"><strong>Why the bound cannot be built.</strong> The model needs its vocabulary. The embedding and output head are 2.5 GB of 6.70 GB and are not low‑rank; at rank 16 they reconstruct at cosine 0.18 and 0.26. The 277× class therefore ends at the matrix boundary, and every claim above the lossless floor is a matrix claim by construction.</div>
+      </section>
+
+      <section class="ep-sec" id="band">
+        <h2 class="ep-h2"><span class="ep-num">03</span>247× – 127× · the non‑viable band</h2>
+        <p class="ep-p">The ratios between the bound and the candidates do not buy fidelity. The MLP plateaus at cosine 0.90 regardless of rank:</p>
+        <table class="ep-table">
+          <thead><tr><th class="c">Rank</th><th class="c">MLP up ratio</th><th class="c">cos</th><th class="c">MLP down ratio</th><th class="c">cos</th></tr></thead>
+          <tbody>
+            <tr><td class="c num">48</td><td class="c num">161×</td><td class="c num">0.902</td><td class="c num">157×</td><td class="c num">0.901</td></tr>
+            <tr><td class="c num">128</td><td class="c num">61×</td><td class="c num">0.906</td><td class="c num">59×</td><td class="c num">0.906</td></tr>
+            <tr><td class="c num">256</td><td class="c num">30×</td><td class="c num">0.912</td><td class="c num">29×</td><td class="c num">0.912</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Eight times the bytes from the 147× point to rank 256 returns 0.010 cosine. The tail is not a tuning problem.</p>
+      </section>
+
+      <section class="ep-sec" id="rejected">
+        <h2 class="ep-h2"><span class="ep-num">04</span>47× · the rejected control</h2>
+        <p class="ep-p">Rank 16 across every tensor produces the smallest payload measured, 141.5 MB, and the standard rejects it. It stays published — with its card, index and hashes — so the rule can be seen working on its own authors.</p>
+        <div class="ep-callout warn"><strong>R6 · vocabulary rule.</strong> embedding 0.181, output head 0.257 — both below 0.95. The card cannot be called model‑level. <span class="ep-mono">ocx.py</span> returns FAIL on it, and the repository keeps the failure.</div>
+        <p class="ep-p ep-small">Card: <a href="ocx/cards/ocx-2026-12-23-lowrank.json">ocx-2026-12-23-lowrank.json</a> · Index: <a href="ocx/indexes/ocx-2026-12-23-lowrank.json">index</a> · Script: <span class="ep-mono">lowrank_compress.py</span> (7c5c1152…)</p>
+      </section>
+
+      <section class="ep-sec" id="candidates">
+        <h2 class="ep-h2"><span class="ep-num">05</span>The three candidates, highest first</h2>
+
+        <h3 class="ep-h3">02 · int3 group‑64 + zstd · 3.93× · best candidate</h3>
+        <table class="ep-table">
+          <thead><tr><th>Measure</th><th class="c">Value</th></tr></thead>
+          <tbody>
+            <tr><td>Payload</td><td class="c num">1,702,155,979 B (1.70 GB)</td></tr>
+            <tr><td>vs shipped / vs fp16</td><td class="c num">3.93× / 6.40×</td></tr>
+            <tr><td>Fidelity</td><td class="c num">mean 0.984 · median 0.989 · min 0.905</td></tr>
+            <tr><td>Tail</td><td class="c num">79 below 0.95 · 0 below 0.90</td></tr>
+            <tr><td>Vocabulary</td><td class="c num">embedding 0.976 · head 0.974</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED · behaviour untested</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-23-int3.json">card</a> · <a href="ocx/indexes/ocx-2026-12-23-int3.json">index (1,084 tensors)</a> · script <span class="ep-mono">physical_compress3.py</span></p>
+
+        <h3 class="ep-h3">03 · policy v2 · 3.21× · lossless vocabulary</h3>
+        <table class="ep-table">
+          <thead><tr><th>Measure</th><th class="c">Value</th></tr></thead>
+          <tbody>
+            <tr><td>Payload</td><td class="c num">2,086,830,178 B (2.09 GB)</td></tr>
+            <tr><td>vs shipped / vs fp16</td><td class="c num">3.21× / 5.22×</td></tr>
+            <tr><td>Fidelity</td><td class="c num">mean 0.986 · median 1.000 · min 0.899</td></tr>
+            <tr><td>Tail</td><td class="c num">159 below 0.95 · 54 below 0.90</td></tr>
+            <tr><td>Vocabulary</td><td class="c num">embedding 1.000 · head 1.000</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED · behaviour untested</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-23-policy.json">card</a> · <a href="ocx/indexes/ocx-2026-12-23-policy.json">index</a> · script <span class="ep-mono">lowrank_policy.py</span></p>
+
+        <h3 class="ep-h3">04 · int4 group‑64 + zstd · 1.26× · safest</h3>
+        <table class="ep-table">
+          <thead><tr><th>Measure</th><th class="c">Value</th></tr></thead>
+          <tbody>
+            <tr><td>Payload</td><td class="c num">5,317,626,185 B (5.32 GB)</td></tr>
+            <tr><td>vs shipped / vs fp16</td><td class="c num">1.26× / 2.05×</td></tr>
+            <tr><td>Fidelity</td><td class="c num">worst 0.967 overall</td></tr>
+            <tr><td>Vocabulary</td><td class="c num">embedding 1.000 · head 1.000</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED · behaviour untested</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-23-int4.json">card</a> · <a href="ocx/indexes/ocx-2026-12-23-int4.json">index</a> · script <span class="ep-mono">physical_compress.py</span></p>
+      </section>
+
+      <section class="ep-sec" id="twenty">
+        <h2 class="ep-h2"><span class="ep-num">06</span>The 20× test</h2>
+        <p class="ep-p">Ran in the order asked: low rank first, then expanded. The binding tensor is the vocabulary, so it was measured on its own.</p>
+        <table class="ep-table">
+          <thead><tr><th>Attempt</th><th class="c">Payload</th><th class="c">vs shipped</th><th class="c">Vocabulary cos</th><th class="c">Result</th></tr></thead>
+          <tbody>
+            <tr><td>rank 16, all tensors</td><td class="c num">141.5 MB</td><td class="c num">47×</td><td class="c num">0.181 / 0.257</td><td class="c">dead</td></tr>
+            <tr><td>rank 32, all tensors</td><td class="c num">166.4 MB</td><td class="c num">40×</td><td class="c num">0.215 / 0.271</td><td class="c">dead</td></tr>
+            <tr><td>embedding alone, rank 1024</td><td class="c num">124.8 MB</td><td class="c num">9.9× on that tensor</td><td class="c num">0.622</td><td class="c">still dead</td></tr>
+            <tr><td>embedding int4 g64</td><td class="c num">328.8 MB</td><td class="c num">3.8× on that tensor</td><td class="c num">0.995</td><td class="c">alive</td></tr>
+            <tr><td>embedding int3 g64</td><td class="c num">253.2 MB</td><td class="c num">4.9×</td><td class="c num">0.980</td><td class="c">alive</td></tr>
+            <tr><td>embedding int2 g64</td><td class="c num">173.1 MB</td><td class="c num">7.2×</td><td class="c num">0.916</td><td class="c">marginal</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>20× is not reachable.</strong> 20× against the shipped 6.70 GB is 335 MB. The embedding and the output head are 1.24 B parameters; at two bits each they cost 346 MB — before a single byte for attention, MLP or norms. 20× would require under 0.6 bits per weight on average, and the vocabulary alone is already past the budget at 2 bits. Rank truncation never gets there at any rank: 1,024 singular values still leave the embedding at cosine 0.62.</div>
+        <p class="ep-p ep-small">Practical ceiling: 3.93× (int3, vocabulary 0.980), with 4.3× available only by pushing the vocabulary to int2 at 0.916 — more risk than the 0.4× is worth.</p>
+      </section>
+
+      <section class="ep-sec" id="next">
+        <h2 class="ep-h2"><span class="ep-num">07</span>What moves a tier</h2>
+        <ul class="ep-ul">
+          <li><strong>Load 1.70 GB</strong> and run the suite → int3 becomes the first VIABLE card. Nothing else changes its rank.</li>
+          <li><strong>Fail the suite</strong> → the card is reissued as REJECTED with the failing suite hashed, exactly like the 47× control.</li>
+          <li><strong>Reproduce on second hardware</strong> → CERTIFIED, with the reproduced card hash.</li>
+        </ul>
+        <p class="ep-p ep-small">The ladder is stable until that run: 277× cannot be built, the band cannot reach 0.95, and the candidates are ordered 3.93× → 3.21× → 1.26×.</p>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site">
+    <div class="container frow">
+        <p>Working Status · /A Oroboros <span class="foth">/ Anthropic</span> · OA-CX-2026-12-24</p>
+        <div class="flinks">
+            <a href="index.html">Results</a>
+            <a href="method.html">Method</a>
+            <a href="standard.html">Standard</a>
+            <a href="../evidence.html">Evidence</a>
+        </div>
+        <p>bound · band · control · candidates — in that order</p>
+    </div>
+</footer>
+
+<a href="#top" class="ep-top" aria-label="Back to top">↑ Top</a>
+<script src="../assets/evidence/app.js"></script>
+</body>
+</html>

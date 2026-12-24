@@ -1,0 +1,137 @@
+{
+  "ocx_version": "1.0",
+  "page": "status.html",
+  "date": "2026-12-24",
+  "order": "claim class, then measured compression",
+  "theoretical_maximum": {
+    "label": "277x",
+    "kind": "matrix bound at rank 16",
+    "qkv": {
+      "tensor": "layers.0.self_attention.query_key_value",
+      "rank": 16,
+      "ratio": 269.6,
+      "cos": 0.966
+    },
+    "mlp_up": {
+      "tensor": "layers.0.mlp.dense_h_to_4h",
+      "rank": 16,
+      "ratio": 493.5,
+      "cos": 0.9
+    },
+    "mlp_down": {
+      "tensor": "layers.0.mlp.dense_4h_to_h",
+      "rank": 16,
+      "ratio": 468.8,
+      "cos": 0.898
+    },
+    "note": "cannot be a model build: embedding cosine 0.181 at rank 16"
+  },
+  "non_viable_band": {
+    "ratios": [
+      247,
+      147,
+      127
+    ],
+    "reason": "MLP cosine plateaus at 0.90-0.91 from rank 48 to 256",
+    "model_level": "unreachable: lossless floor 3.30x"
+  },
+  "versions": [
+    {
+      "order": 1,
+      "id": "ocx-2026-12-23-lowrank",
+      "payload": "141.5 MB",
+      "ratio_vs_shipped": 47.32,
+      "min_cos": 0.181,
+      "status": "REJECTED",
+      "rule": "R6 vocabulary",
+      "card": "ocx/cards/ocx-2026-12-23-lowrank.json"
+    },
+    {
+      "order": 2,
+      "id": "ocx-2026-12-23-int3",
+      "payload": "1.70 GB",
+      "ratio_vs_shipped": 3.93,
+      "min_cos": 0.905,
+      "status": "MEASURED",
+      "behaviour": "untested",
+      "card": "ocx/cards/ocx-2026-12-23-int3.json"
+    },
+    {
+      "order": 3,
+      "id": "ocx-2026-12-23-policy",
+      "payload": "2.09 GB",
+      "ratio_vs_shipped": 3.21,
+      "min_cos": 0.899,
+      "status": "MEASURED",
+      "behaviour": "untested",
+      "card": "ocx/cards/ocx-2026-12-23-policy.json"
+    },
+    {
+      "order": 4,
+      "id": "ocx-2026-12-23-int4",
+      "payload": "5.32 GB",
+      "ratio_vs_shipped": 1.26,
+      "min_cos": 0.967,
+      "status": "MEASURED",
+      "behaviour": "untested",
+      "card": "ocx/cards/ocx-2026-12-23-int4.json"
+    }
+  ],
+  "tiers": {
+    "viable": 0,
+    "certified": 0,
+    "measured": 3,
+    "rejected": 1,
+    "bound": 1
+  },
+  "next": "load 1.70 GB, run the suite, hash it: MEASURED -> VIABLE",
+  "twenty_x_test": {
+    "target_payload_bytes": 335000000,
+    "attempts": [
+      {
+        "method": "rank16 all",
+        "payload": 141508546,
+        "vs_shipped": 47.32,
+        "vocab_cos": 0.181,
+        "result": "dead"
+      },
+      {
+        "method": "rank32 all",
+        "payload": 166381357,
+        "vs_shipped": 40.24,
+        "vocab_cos": 0.215,
+        "result": "dead"
+      },
+      {
+        "method": "embedding rank1024",
+        "payload": 124816808,
+        "vs_shipped": 9.9,
+        "vocab_cos": 0.622,
+        "result": "dead"
+      },
+      {
+        "method": "embedding int4 g64",
+        "payload": 328829132,
+        "vs_shipped": 3.78,
+        "vocab_cos": 0.9951,
+        "result": "alive"
+      },
+      {
+        "method": "embedding int3 g64",
+        "payload": 253239180,
+        "vs_shipped": 4.9,
+        "vocab_cos": 0.9798,
+        "result": "alive"
+      },
+      {
+        "method": "embedding int2 g64",
+        "payload": 173097493,
+        "vs_shipped": 7.17,
+        "vocab_cos": 0.9156,
+        "result": "marginal"
+      }
+    ],
+    "verdict": "not reachable: 20x = 335 MB; embedding+head at 2 bits = 346 MB before any other tensor",
+    "practical_ceiling": "3.93x (int3), 4.3x only with int2 vocabulary at 0.916"
+  }
+}

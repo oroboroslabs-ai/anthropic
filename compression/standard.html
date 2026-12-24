@@ -38,6 +38,7 @@
 <span class="ep-subbar-k">Compression</span>
 <nav class="ep-subbar-nav">
 <a href="index.html">OVERVIEW</a>
+<a href="status.html">STATUS</a>
 <a href="method.html">METHOD</a>
 <a href="standard.html" class="here">STANDARD</a>
 <a href="../evidence.html">PROOF</a>
@@ -177,16 +178,20 @@ OCX-1.0: PASS</pre>
       </section>
 
       <section class="ep-sec" id="best">
-        <h2 class="ep-h2"><span class="ep-num">07</span>Highest viable today</h2>
+        <h2 class="ep-h2"><span class="ep-num">07</span>Working status, in order</h2>
+        <p class="ep-p">The standard does not rank methods; it ranks claims. The ordered ladder lives at <a href="status.html">/compression/status.html</a> and in <a href="status.json">status.json</a>:</p>
         <table class="ep-table">
-          <thead><tr><th>Configuration</th><th class="c">Payload</th><th class="c">vs shipped</th><th class="c">Min cos</th><th class="c">Tier</th></tr></thead>
+          <thead><tr><th class="c">#</th><th>Version</th><th class="c">vs shipped</th><th class="c">Min cos</th><th class="c">Status</th></tr></thead>
           <tbody>
-            <tr><td>int3 group‑64 + zstd</td><td class="c num">1.70 GB</td><td class="c num"><strong>3.93×</strong></td><td class="c num">0.905</td><td class="c">MEASURED</td></tr>
-            <tr><td>policy v2 (lossless vocabulary)</td><td class="c num">2.09 GB</td><td class="c num">3.21×</td><td class="c num">0.899</td><td class="c">MEASURED</td></tr>
-            <tr><td>int4 group‑64 + zstd</td><td class="c num">5.32 GB</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c">MEASURED</td></tr>
+            <tr><td class="c">—</td><td><strong>277× theoretical maximum</strong> — per‑matrix bound at rank 16</td><td class="c num">277×</td><td class="c num">0.898</td><td class="c"><span class="ep-mono">BOUND</span></td></tr>
+            <tr><td class="c">—</td><td>247× / 147× / 127× band</td><td class="c num">247–127×</td><td class="c num">0.90</td><td class="c"><span class="ep-mono">NOT VIABLE</span></td></tr>
+            <tr><td class="c">01</td><td>rank‑16 everything — negative control</td><td class="c num">47×</td><td class="c num">0.181</td><td class="c"><span class="ep-mono">REJECTED</span></td></tr>
+            <tr><td class="c">02</td><td><strong>int3 group‑64 + zstd</strong> — best candidate</td><td class="c num">3.93×</td><td class="c num">0.905</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
+            <tr><td class="c">03</td><td>policy v2 — lossless vocabulary</td><td class="c num">3.21×</td><td class="c num">0.899</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
+            <tr><td class="c">04</td><td>int4 group‑64 + zstd — safest</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
           </tbody>
         </table>
-        <div class="ep-callout warn"><strong>Nothing is VIABLE yet.</strong> No reconstructed model has run a behaviour suite. The highest measured model-level compression is 3.93× at minimum cosine 0.905; the highest that is VIABLE is undefined until that run exists. The standard says so on the card, which is the whole point of the tier.</div>
+        <div class="ep-callout warn"><strong>Counts today:</strong> BOUND 1 · NOT VIABLE (band) · REJECTED 1 · MEASURED 3 · VIABLE 0 · CERTIFIED 0. The highest measured model‑level compression is 3.93×; the highest VIABLE is undefined until a reconstructed payload runs a suite. 277× is the theoretical maximum and is published as a bound only.</div>
       </section>
 
       <section class="ep-sec" id="living">
