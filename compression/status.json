@@ -230,5 +230,20 @@
         "cos": 0.9895
       }
     }
-  ]
+  ],
+  "functioning_result": {
+    "id": "ocx-2026-12-24-qwen-pruned-w4",
+    "model": "Qwen2.5-0.5B pruned",
+    "payload_bytes": 199951644,
+    "vs_original": 4.942,
+    "weight_mean_cos": 0.996538,
+    "weight_min_cos": 0.986865,
+    "behaviour": "passes 3-prompt greedy check",
+    "domain": "weights",
+    "tiers": {
+      "int4": "functions",
+      "int3": "coherent, fact lost",
+      "int2": "broken"
+    }
+  }
 }

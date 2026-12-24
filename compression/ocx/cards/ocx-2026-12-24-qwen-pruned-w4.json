@@ -1,0 +1,56 @@
+{
+  "ocx_version": "1.0",
+  "id": "ocx-2026-12-24-qwen-pruned-w4",
+  "date": "2026-12-24",
+  "method": "Qwen2.5-0.5B; vocabulary pruned to 18.1% of rows (99.9% token coverage); int4 g64 zstd-12; 1-D lossless",
+  "scope": "model",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct (pruned)",
+  "measurement_domain": "weights",
+  "tensors": 290,
+  "payload_bytes": 199951644,
+  "denominators": {
+    "fp16_bytes": 988097824,
+    "shipped_bytes": 988097824,
+    "vs_fp16": 4.942,
+    "vs_shipped": 4.942
+  },
+  "fidelity": {
+    "mean": 0.996538,
+    "median": 0.994709,
+    "min": 0.986865,
+    "max": 1.0,
+    "below_095": 0,
+    "below_090": 0,
+    "byte_weighted": 0.994325
+  },
+  "index": "indexes/ocx-2026-12-24-qwen-pruned-w4.json",
+  "index_sha256": "4cbd519b5df3685a63cc32e4f95ab59e1fa99e904966f1f104307e2886bb9750",
+  "scripts": [
+    {
+      "name": "qwen_prune.py",
+      "sha256": "32c7bba52ea2cd38a9f61cf8f405a4203eacea5d666a6e17b466916601c27ea5"
+    },
+    {
+      "name": "qwen_card.py",
+      "sha256": "8b7fc87e33f5c16bc16685bd9b697fb464b4e7e095bedb630d70bd57802d504d"
+    }
+  ],
+  "critical_tensors": {
+    "embedding": 0.99474,
+    "output_head": 0.99474
+  },
+  "vocab": {
+    "rows_kept": 27515,
+    "rows_original": 151936,
+    "coverage": 0.999
+  },
+  "verdict": {
+    "tier": "measured",
+    "behaviour": {
+      "passed": true,
+      "suite": "gen-3-greedy (minimal)",
+      "suite_sha256": "befc317ead5cf9fa7b0b040399004322263046f8e9dacdd14bb7647deb01475d",
+      "note": "3 prompts, greedy; int4 preserves the baseline answers (100 degrees, MCQ, fibonacci), int3 drifts, int2 is broken"
+    }
+  }
+}

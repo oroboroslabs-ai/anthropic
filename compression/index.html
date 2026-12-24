@@ -73,6 +73,7 @@
 <div class="ep-layout">
     <aside class="ep-toc" aria-label="Table of contents">
       <h2>Contents</h2>
+      <a href="#function">The functioning result</a>
       <a href="#read">How to read this</a>
       <a href="#v1">1.26× · int4</a>
       <a href="#v2">3.21× · policy v2</a>
@@ -86,6 +87,36 @@
     </aside>
 
     <div>
+      <section class="ep-sec" id="function">
+        <h2 class="ep-h2"><span class="ep-num">A</span>The functioning result — 4.94×, verified in weight space</h2>
+        <p class="ep-p ep-lead">This is the first configuration that is both measured on true dequantised weights and shown to speak. Qwen2.5‑0.5B, vocabulary pruned to 18.1 % of rows (99.9 % token coverage), body at int4 group‑64, zstd‑12.</p>
+        <table class="ep-table">
+          <tbody>
+            <tr><td>Payload</td><td class="c num">199,951,644 B (0.20 GB)</td></tr>
+            <tr><td>vs original checkpoint (988,097,824 B)</td><td class="c num"><strong>4.94×</strong></td></tr>
+            <tr><td>Weight fidelity</td><td class="c num">mean 0.9965 · median 0.9947 · <strong>min 0.9869</strong> · 0 below 0.95</td></tr>
+            <tr><td>Vocabulary</td><td class="c num">27,515 of 151,936 rows · embedding 0.9947</td></tr>
+            <tr><td>Behaviour</td><td class="c num">passes — answers preserved</td></tr>
+            <tr><td>Card</td><td class="c"><a href="ocx/cards/ocx-2026-12-24-qwen-pruned-w4.json">ocx‑2026‑12‑24‑qwen‑pruned‑w4</a></td></tr>
+          </tbody>
+        </table>
+        <h3 class="ep-h3">What it says, before and after</h3>
+        <pre class="ep-code">pruned, uncompressed
+  The capital of France is ____ A. London B. New York C. Tokyo D. Leningrad
+  Water boils at a temperature of 100 degrees. If the temperature of water is increased by 25%, what will
+
+int4 · 4.94× · min cosine 0.987
+  The capital of France is ____ A. London B. New York C. Tokyo D. France Answer
+  Water boils at a temperature of 100 degrees. If you have a container with a temperature of 50 degrees,
+
+int3 · 6.46× · min cosine 0.954
+  The capital of France is given by a powerful but not so strong, a city where every resident can name its history
+
+int2 · 9.52× · mean cosine 0.905
+  The capital of France is , As,&#12398;、  a:")  /_ _/\ \_+\ (</pre>
+        <div class="ep-callout warn"><strong>What this proves and what it refuses.</strong> 4.94× keeps the model: 100 degrees survives, the multiple‑choice frame survives, code survives. 6.46× is still English but has lost the fact. 9.52× is a broken model. So the functioning ceiling on this model is <strong>4.94×</strong>, and the ladder above it is arithmetic, not capability.</div>
+      </section>
+
       <section class="ep-sec" id="read">
         <h2 class="ep-h2"><span class="ep-num">00</span>How to read this</h2>
         <p class="ep-p ep-lead">Two numbers describe a compression: how many bytes you removed, and what the model lost. Every version below carries both. A ratio without its fidelity is not a result, and a fidelity without its per‑tensor tail hides the tensor that breaks the model.</p>

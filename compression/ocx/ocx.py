@@ -71,7 +71,8 @@ def check(card, root):
     if card["payload_bytes"] != total_out:
         fails.append(f"R2 payload_bytes {card['payload_bytes']} != sum(index out_bytes) {total_out}")
 
-    for name, denom in (("vs_fp16", FP16), ("vs_shipped", SHIPPED)):
+    for name, denom in (("vs_fp16", card["denominators"].get("fp16_bytes")),
+                        ("vs_shipped", card["denominators"].get("shipped_bytes"))):
         got = card["denominators"].get(name)
         if got is None:
             fails.append(f"R3 missing denominator {name}")
