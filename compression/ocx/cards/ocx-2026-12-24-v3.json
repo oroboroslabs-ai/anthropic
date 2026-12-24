@@ -1,0 +1,51 @@
+{
+  "ocx_version": "1.0",
+  "id": "ocx-2026-12-24-v3",
+  "date": "2026-12-24",
+  "method": "int2 g256 zstd-12 body; int3 g256 zstd-12 vocabulary pruned to 99.9% token coverage; 1-D and metadata lossless",
+  "scope": "model",
+  "model": "glm-4-9b-4bit",
+  "tensors": 1084,
+  "payload_bytes": 746339559,
+  "denominators": {
+    "fp16_bytes": 10898054458,
+    "shipped_bytes": 6695645472,
+    "vs_fp16": 14.602,
+    "vs_shipped": 8.971
+  },
+  "fidelity": {
+    "mean": 0.9833,
+    "median": 1.0,
+    "min": 0.93663,
+    "max": 1.0,
+    "below_095": 159,
+    "below_090": 0,
+    "byte_weighted": 0.939164
+  },
+  "index": "indexes/ocx-2026-12-24-v3.json",
+  "index_sha256": "9bd9105dd7d6d9871a9e5a660812064b89c0807a3ded2d86ed8ccab3494a18e9",
+  "scripts": [
+    {
+      "name": "build_v3.py",
+      "sha256": "23fc2150c50d0bb995dab8048a5f47956793041cf373265ba70953cd67c08df7"
+    }
+  ],
+  "critical_tensors": {
+    "embedding": 0.975051,
+    "output_head": 0.973187
+  },
+  "vocab": {
+    "rows_kept": 29019,
+    "rows_original": 151552,
+    "coverage": 0.999
+  },
+  "verdict": {
+    "tier": "measured",
+    "behaviour": {
+      "passed": false,
+      "suite": null,
+      "suite_sha256": null
+    }
+  },
+  "notes": "Vocabulary pruned to 99.9% token coverage on a 40 MB local corpus; requires tokenizer remap before load. Not load-tested."
+}

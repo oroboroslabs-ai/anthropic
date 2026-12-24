@@ -38,6 +38,18 @@
   "versions": [
     {
       "order": 1,
+      "id": "ocx-2026-12-24-v3",
+      "payload": "0.75 GB",
+      "ratio_vs_shipped": 8.97,
+      "ratio_vs_fp16": 14.6,
+      "min_cos": 0.937,
+      "status": "MEASURED",
+      "behaviour": "untested",
+      "note": "vocabulary pruned to 99.9% token coverage; tokenizer remap required",
+      "card": "ocx/cards/ocx-2026-12-24-v3.json"
+    },
+    {
+      "order": 2,
       "id": "ocx-2026-12-23-lowrank",
       "payload": "141.5 MB",
       "ratio_vs_shipped": 47.32,
@@ -47,7 +59,7 @@
       "card": "ocx/cards/ocx-2026-12-23-lowrank.json"
     },
     {
-      "order": 2,
+      "order": 3,
       "id": "ocx-2026-12-24-int2",
       "payload": "1.35 GB",
       "ratio_vs_shipped": 4.95,
@@ -57,7 +69,7 @@
       "card": "ocx/cards/ocx-2026-12-24-int2.json"
     },
     {
-      "order": 3,
+      "order": 4,
       "id": "ocx-2026-12-24-mixed12",
       "payload": "1.46 GB",
       "ratio_vs_shipped": 4.58,
@@ -67,7 +79,7 @@
       "card": "ocx/cards/ocx-2026-12-24-mixed12.json"
     },
     {
-      "order": 4,
+      "order": 5,
       "id": "ocx-2026-12-23-int3",
       "payload": "1.70 GB",
       "ratio_vs_shipped": 3.93,
@@ -77,7 +89,7 @@
       "card": "ocx/cards/ocx-2026-12-23-int3.json"
     },
     {
-      "order": 5,
+      "order": 6,
       "id": "ocx-2026-12-23-policy",
       "payload": "2.09 GB",
       "ratio_vs_shipped": 3.21,
@@ -87,7 +99,7 @@
       "card": "ocx/cards/ocx-2026-12-23-policy.json"
     },
     {
-      "order": 6,
+      "order": 7,
       "id": "ocx-2026-12-23-int4",
       "payload": "5.32 GB",
       "ratio_vs_shipped": 1.26,
@@ -100,7 +112,7 @@
   "tiers": {
     "viable": 0,
     "certified": 0,
-    "measured": 4,
+    "measured": 5,
     "rejected": 2,
     "bound": 1
   },
@@ -155,13 +167,14 @@
     "practical_ceiling": "3.93x (int3), 4.3x only with int2 vocabulary at 0.916"
   },
   "best_candidate": {
-    "id": "ocx-2026-12-24-mixed12",
-    "ratio_vs_shipped": 4.58,
-    "gain_over_int3_pct": 16.5
+    "id": "ocx-2026-12-24-v3",
+    "ratio_vs_shipped": 8.97,
+    "gain_over_int3_pct": 128.2,
+    "gain_over_mixed_pct": 95.9
   },
   "headroom": {
     "theoretical_maximum": 277,
-    "measured_best_that_passes_vocab": 4.58,
-    "measured_absolute": 4.95
+    "measured_best_that_passes_vocab": 8.97,
+    "measured_absolute": 8.97
   }
 }
