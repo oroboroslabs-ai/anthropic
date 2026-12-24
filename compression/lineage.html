@@ -145,8 +145,86 @@
     </svg>
   </section>
 
+  <section class="ep-sec" id="chain">
+    <h2 class="ep-h2">06 · The lineage chain, drawn</h2>
+    <p>One notion's history as the standard records it: from literature to working layer, every edge dated and hash-pinned, every verdict incumbent-blind. The diagram is the audit an independent reader can run without reading Lean.</p>
+    <svg width="100%" viewBox="0 0 1000 420" style="font-family:Inter,sans-serif;max-width:960px">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#113359"/></marker>
+      </defs>
+      <!-- literature -->
+      <rect x="30" y="60" width="205" height="120" rx="10" fill="none" stroke="#113359" stroke-width="2"/>
+      <text x="48" y="90" font-size="17" font-weight="700" fill="#1b1a17">LITERATURE</text>
+      <text x="48" y="118" font-size="13.5" fill="#6b675f">source passage,</text>
+      <text x="48" y="138" font-size="13.5" fill="#6b675f">cited clause by clause</text>
+      <text x="48" y="162" font-size="13.5" fill="#6b675f">cataloger never sees</text>
+      <text x="48" y="178" font-size="13.5" fill="#6b675f">the authored Lean</text>
+      <!-- doctrine def -->
+      <rect x="305" y="40" width="200" height="70" rx="10" fill="none" stroke="#1b1a17" stroke-width="2.5"/>
+      <text x="322" y="68" font-size="16" font-weight="700" fill="#1b1a17">v3 · definition</text>
+      <text x="322" y="92" font-size="13" fill="#6b675f">2026-12-24 · hash 3fa9…</text>
+      <!-- v2 ghost -->
+      <rect x="305" y="130" width="200" height="52" rx="10" fill="none" stroke="#b9b4a9" stroke-dasharray="5 4" stroke-width="1.5"/>
+      <text x="322" y="153" font-size="14" fill="#8f8b83">v2 superseded</text>
+      <text x="322" y="171" font-size="13" fill="#8f8b83">2026-12-19 · hash 77e2…</text>
+      <!-- v1 -->
+      <rect x="305" y="202" width="200" height="52" rx="10" fill="none" stroke="#b9b4a9" stroke-dasharray="5 4" stroke-width="1.5"/>
+      <text x="322" y="225" font-size="14" fill="#8f8b83">v1 — original entry</text>
+      <text x="322" y="243" font-size="13" fill="#8f8b83">2026-12-11 · hash a08b…</text>
+      <!-- referee column -->
+      <rect x="575" y="40" width="195" height="120" rx="10" fill="none" stroke="#113359" stroke-width="2"/>
+      <text x="592" y="68" font-size="17" font-weight="700" fill="#1b1a17">TRIBUNAL RULINGS</text>
+      <text x="592" y="96" font-size="13.5" fill="#6b675f">judges incumbent-blind,</text>
+      <text x="592" y="115" font-size="13.5" fill="#6b675f">2-of-3,</text>
+      <text x="592" y="134" font-size="13.5" fill="#6b675f">each ruling dated + hashed</text>
+      <!-- transport card -->
+      <rect x="575" y="202" width="195" height="76" rx="10" fill="none" stroke="#D97757" stroke-width="2"/>
+      <text x="592" y="230" font-size="16" font-weight="700" fill="#1b1a17">TRANSPORT CARD</text>
+      <text x="592" y="254" font-size="13.5" fill="#6b675f">payload · index · ratio —</text>
+      <text x="592" y="272" font-size="13.5" fill="#6b675f">recomputes under ocx.py</text>
+      <!-- auditor -->
+      <rect x="840" y="90" width="135" height="240" rx="10" fill="#141414"/>
+      <text x="858" y="120" font-size="16" font-weight="700" fill="#EDEBE6">THE CHAIN</text>
+      <g font-size="13" fill="#c9c7c2">
+        <text x="858" y="150">entry → v1</text>
+        <text x="858" y="178">v1 → v2</text>
+        <text x="858" y="206">v2 → v3</text>
+        <text x="858" y="240">each edge:</text>
+        <text x="858" y="258">date · hash ·</text>
+        <text x="858" y="276">ruling · test</text>
+        <text x="858" y="304" fill="#D97757">"right at release"</text>
+        <text x="858" y="322" fill="#D97757">becomes provable</text>
+      </g>
+      <!-- arrows -->
+      <g stroke="#113359" stroke-width="2">
+        <line x1="237" y1="120" x2="300" y2="80" marker-end="url(#arr2)"/>
+        <line x1="237" y1="140" x2="300" y2="230" marker-end="url(#arr2)"/>
+        <line x1="505" y1="75" x2="570" y2="100" marker-end="url(#arr2)"/>
+        <line x1="505" y1="240" x2="570" y2="240" marker-end="url(#arr2)"/>
+        <line x1="770" y1="130" x2="835" y2="150" marker-end="url(#arr2)"/>
+        <line x1="770" y1="240" x2="835" y2="240" marker-end="url(#arr2)"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="ep-sec" id="references">
+    <h2 class="ep-h2">07 · References</h2>
+    <table class="ep-table">
+      <thead><tr><th>Reference</th><th>Relation</th></tr></thead>
+      <tbody>
+        <tr><td class="ep-mono"><a href="../evidence.html">Evidence package OA-EP-2026-12-21</a></td><td>The dated record this companion extends — lineage discipline demonstrated on 14 exhibits with SHA-256 manifest</td></tr>
+        <tr><td class="ep-mono"><a href="verify.html">Run it yourself (OCX-1.0)</a></td><td>The validator that recomputes every measured row above</td></tr>
+        <tr><td class="ep-mono"><a href="index.html">Compression results</a></td><td>Transport ratios with per-tensor fidelity, weakest first</td></tr>
+        <tr><td class="ep-mono"><a href="method.html">Method</a></td><td>Rank, bits, policy — the algorithms behind the transport stratum</td></tr>
+        <tr><td class="ep-mono"><a href="standard.html">OCX-1.0 standard</a></td><td>The ruleset a golden-library transport card inherits unchanged</td></tr>
+        <tr><td>Tooling taxonomy — cataloger / author / referee / auditor / tribunal / conductor</td><td>The library-building division of labor this provenance layer wraps; described in the community's 2026-12 golden-library release</td></tr>
+        <tr><td>Cobordism hypothesis — Baez &amp; Dolan 1995; Lurie 2009 sketch; Calaque &amp; Scheimbauer 2015</td><td>The 20-year definitional pedestal motivating the precedent stratum; 15,661 lines of Lean before the statement</td></tr>
+      </tbody>
+    </table>
+  </section>
+
   <section class="ep-sec" id="offer">
-    <h2 class="ep-h2">06 · What is being offered</h2>
+    <h2 class="ep-h2">08 · What is being offered</h2>
     <p>Not a competing library, and not a criticism of the collaborations doing the building — the cataloger/author/referee/auditor division of labor is sound, and the kernel is the right anchor. The offer is the three missing subsystems, in the order the community will need them:</p>
     <table class="ep-table">
       <thead><tr><th class="c">Order</th><th>Need</th><th>Companion</th></tr></thead>
