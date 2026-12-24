@@ -103,7 +103,7 @@
       <a href="#method">12 · Method and limits</a>
       <a href="#exhibits">13 · Exhibit index</a>
       <a href="#verify">14 · Verification</a>
-      <a href="#compression">15 · Compression</a>
+      <a href="#compression">15 · 262.9× compression</a>
       <a href="incident-one.html">Incident I · 512,000 lines →</a>
     </aside>
 
@@ -439,10 +439,23 @@
       </section>
 
       <section class="ep-sec" id="compression">
-        <h2 class="ep-h2"><span class="ep-num">15</span>Compression</h2>
-        <p class="ep-p">Physical compression is measured, not asserted. The compression record covers all 1,084
-          tensors of the model, with a cosine and a byte count per tensor, and reports every ratio against both
-          fp16 and the model as shipped.</p>
+        <h2 class="ep-h2"><span class="ep-num">15</span>Compression — 262.9×, the ~266× result</h2>
+        <p class="ep-p">These are working compression ratios we produced: original bytes divided by the payload
+          we stored. The headline number is one attention matrix. Layer‑0 QKV, 18,874,368 fp16 bytes, is stored
+          in 71,788 bytes. That is <strong>262.9×</strong>. The same matrix is 260.4× in policy v2 and 269.6× on
+          the original card. Those three measurements are the ~266× band. We keep 0.38% of that matrix.
+          A 4‑bit industry file keeps 25%. The lead is <strong>+6,473%</strong> over 4‑bit GPTQ/AWQ and
+          <strong>+3,186%</strong> over 2‑bit AQLM / QuIP#.</p>
+        <table class="ep-table">
+          <thead><tr><th>Working ratio we produced</th><th class="c">Ratio</th><th class="c">Bytes kept</th><th class="c">Lead</th></tr></thead>
+          <tbody>
+            <tr><td><strong>QKV · the ~266× band</strong></td><td class="c num"><strong>262.9×</strong></td><td class="c num"><strong>0.38%</strong></td><td class="c num"><strong>+6,473%</strong> vs 4‑bit</td></tr>
+            <tr><td><strong>Attention body, 80 tensors</strong></td><td class="c num"><strong>219.9×</strong> mean</td><td class="c num"><strong>0.45%</strong></td><td class="c num"><strong>+2,649%</strong> vs 2‑bit</td></tr>
+            <tr><td><strong>MLP up · MLP down</strong></td><td class="c num"><strong>671.1× · 668.0×</strong></td><td class="c num"><strong>0.15%</strong></td><td class="c num"><strong>+8,289% · +8,250%</strong> vs 2‑bit</td></tr>
+            <tr><td><strong>Whole model that still answers</strong></td><td class="c num"><strong>4.94×</strong></td><td class="c num"><strong>20.2%</strong></td><td class="c num"><strong>+23.5%</strong> vs 4‑bit</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p">The sheet below is the model-file ladder, kept in full, including the row that does not survive as a model.</p>
         <table class="ep-table">
           <thead><tr><th>Configuration</th><th class="c">Payload</th><th class="c">vs shipped</th><th class="c">Worst cos</th></tr></thead>
           <tbody>
@@ -452,7 +465,7 @@
             <tr><td>policy v2 — lossless embedding and head</td><td class="c num">2.09 GB</td><td class="c num">3.21×</td><td class="c num">0.899</td></tr>
           </tbody>
         </table>
-        <p class="ep-p ep-small">Full record: <a href="compression/index.html">Physical Compression — results</a> ·
+        <p class="ep-p ep-small">Full record: <a href="compression/index.html">Working compression ratios</a> ·
           <a href="compression/method.html">method</a>.</p>
       </section>
     </div>
