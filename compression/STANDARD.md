@@ -73,6 +73,20 @@ policy-card 7f36046e, lowrank_compress.py 7c5c1152, lowrank_policy.py e64fb458.
 - No 300x at usable fidelity was found.
 - Low-rank factorisation is public knowledge; the contribution is the measurement.
 
+## 8. Ratio-fidelity curve (layer 0, rank search)
+
+| Target | QKV | MLP up | MLP down | Model level |
+|---|---|---|---|---|
+| 277x | r16 0.965 | r16 0.900 | r16 0.898 | not reachable |
+| 247x | r17 0.965 | r31 0.901 | r29 0.899 | not reachable |
+| 147x | r28 0.967 | r55 0.902 | r48 0.900 | not reachable |
+| 127x | r32 0.967 | r65 0.903 | r57 0.901 | not reachable |
+
+The curve is flat: 277x to 127x moves cosine by about 0.002. The error floor is the
+spectral tail, not the rank. No model-level row exists because embedding, output head
+and 1-D tensors are stored lossless at ~2.0 GB, a hard floor of about 3.3x against the
+shipped model.
+
 ## Links
 
 - Results: https://oroboroslabs-ai.github.io/anthropic/compression/

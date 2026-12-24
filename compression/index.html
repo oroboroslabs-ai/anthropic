@@ -78,6 +78,7 @@
       <a href="#fidelity">5 · Fidelity record</a>
       <a href="#reproduce">6 · Reproduce</a>
       <a href="#limits">7 · Limits</a>
+      <a href="#curve">8 · Ratio–fidelity curve</a>
       <a href="method.html">Method →</a>
       <a href="../evidence.html">Evidence →</a>
     </aside>
@@ -162,7 +163,7 @@ python lowrank_policy.py           # fidelity-first policy  -> policy-card.json<
           </tbody>
         </table>
         <p class="ep-p ep-small">Each payload ships an index with, per tensor: file, shape, rank, method, input bytes, output bytes, cosine. Nothing here is a summary; the index is the record.</p>
-        <div class="ep-callout"><strong>Portable copies.</strong> This record also exists independently of the site: <a href="standalone.html">standalone single file</a> (self&#8209;contained, no assets) and <a href="STANDARD.md">STANDARD.md</a> (plain text, SHA&#8209;256 <span class="ep-mono">27a24a47&hellip;</span>).</div>
+        <div class="ep-callout"><strong>Portable copies.</strong> This record also exists independently of the site: <a href="standalone.html">standalone single file</a> (self&#8209;contained, no assets) and <a href="STANDARD.md">STANDARD.md</a> (plain text, SHA&#8209;256 <span class="ep-mono">68526efc&hellip;</span>).</div>
       </section>
 
       <section class="ep-sec" id="limits">
@@ -173,6 +174,21 @@ python lowrank_policy.py           # fidelity-first policy  -> policy-card.json<
           <li><strong>No 300×.</strong> The information budget does not allow it at usable fidelity, and no configuration measured here approaches it.</li>
           <li><strong>The method is not hidden.</strong> Low‑rank factorisation is public knowledge; the numbers are the contribution, not the trick.</li>
         </ul>
+      </section>
+      <section class="ep-sec" id="curve">
+        <h2 class="ep-h2"><span class="ep-num">08</span>The ratio–fidelity curve</h2>
+        <p class="ep-p">Measured at fixed ratios on layer 0, by rank search. The curve is <strong>flat</strong>: between 277× and 127× the cosine moves by about 0.002. The bytes you add buy almost nothing, because the error floor is the spectral tail, not the rank.</p>
+        <table class="ep-table">
+          <thead><tr><th>Target ratio</th><th class="c">QKV</th><th class="c">MLP up</th><th class="c">MLP down</th><th class="c">Model level</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">277×</td><td class="c">r16 · 0.965</td><td class="c">r16 · 0.900</td><td class="c">r16 · 0.898</td><td class="c">not reachable</td></tr>
+            <tr><td class="ep-mono">247×</td><td class="c">r17 · 0.965</td><td class="c">r31 · 0.901</td><td class="c">r29 · 0.899</td><td class="c">not reachable</td></tr>
+            <tr><td class="ep-mono">147×</td><td class="c">r28 · 0.967</td><td class="c">r55 · 0.902</td><td class="c">r48 · 0.900</td><td class="c">not reachable</td></tr>
+            <tr><td class="ep-mono">127×</td><td class="c">r32 · 0.967</td><td class="c">r65 · 0.903</td><td class="c">r57 · 0.901</td><td class="c">not reachable</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>Why no model-level row.</strong> The embedding, the output head and the 1‑D tensors are stored lossless and total ~2.0 GB. That is a hard floor of about 3.3× against the shipped model. No configuration at 127×, 147× or 247× can exist model-wide — the floor is above the target.</div>
+        <p class="ep-p ep-small">So “247× may function” is right about the matrix and wrong about the model. 247× and 277× are the same geometry: QKV ~0.965, MLP ~0.900. Whether that is functional is a behaviour question, and the embedding is what stops it from being a model.</p>
       </section>
     </div>
   </div>

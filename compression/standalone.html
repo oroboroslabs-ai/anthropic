@@ -104,6 +104,19 @@
 </table>
 <p class="small">Policy v2 byte&#8209;weighted cosine is 0.926: the tensors carrying the most bytes sit closest to lossless.</p>
 
+<h2><span class="n">04b</span>The ratio&ndash;fidelity curve</h2>
+<p>Measured at fixed ratios on layer 0 by rank search. The curve is <strong>flat</strong>: between 277&times; and 127&times; the cosine moves by about 0.002 &mdash; the error floor is the spectral tail, not the rank.</p>
+<table>
+<thead><tr><th>Target ratio</th><th class="c">QKV</th><th class="c">MLP up</th><th class="c">MLP down</th><th class="c">Model level</th></tr></thead>
+<tbody>
+<tr><td>277&times;</td><td class="c">r16 &middot; 0.965</td><td class="c">r16 &middot; 0.900</td><td class="c">r16 &middot; 0.898</td><td class="c">not reachable</td></tr>
+<tr><td>247&times;</td><td class="c">r17 &middot; 0.965</td><td class="c">r31 &middot; 0.901</td><td class="c">r29 &middot; 0.899</td><td class="c">not reachable</td></tr>
+<tr><td>147&times;</td><td class="c">r28 &middot; 0.967</td><td class="c">r55 &middot; 0.902</td><td class="c">r48 &middot; 0.900</td><td class="c">not reachable</td></tr>
+<tr><td>127&times;</td><td class="c">r32 &middot; 0.967</td><td class="c">r65 &middot; 0.903</td><td class="c">r57 &middot; 0.901</td><td class="c">not reachable</td></tr>
+</tbody>
+</table>
+<div class="call w"><strong>Why no model-level row.</strong> Embedding, output head and the 1&#8209;D tensors are lossless and total ~2.0 GB &mdash; a hard floor of about 3.3&times; against the shipped model. No configuration at 127&times;, 147&times; or 247&times; can exist model&#8209;wide.</div>
+
 <h2><span class="n">05</span>Method</h2>
 <p><strong>Rank.</strong> For <code>W &isin; R^(m&times;n)</code>, keep the first <code>r</code> singular triplets: <code>W &asymp; U_r &middot; diag(S_r) &middot; V_r&#7488;</code>. Storage before entropy coding is <code>(m+n)&middot;r&middot;2</code> bytes at fp16, half at int8 with one scale per factor; the ratio is <code>m&middot;n / ((m+n)&middot;r)</code>. GL&#8209;7 stores weights flattened, so the first step is <code>reshape(4096, numel/4096)</code>.</p>
 <p><strong>Bits.</strong> Grouped quantisation: groups of 64, one fp16 scale per group, clip to range, then zstd&#8209;9 over the quantised bytes and the scales. The scale is the floor: 0.25 bits per weight before entropy coding.</p>
