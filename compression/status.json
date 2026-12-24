@@ -48,6 +48,26 @@
     },
     {
       "order": 2,
+      "id": "ocx-2026-12-24-int2",
+      "payload": "1.35 GB",
+      "ratio_vs_shipped": 4.95,
+      "min_cos": 0.831,
+      "status": "REJECTED",
+      "rule": "R6 vocabulary (embedding 0.936)",
+      "card": "ocx/cards/ocx-2026-12-24-int2.json"
+    },
+    {
+      "order": 3,
+      "id": "ocx-2026-12-24-mixed12",
+      "payload": "1.46 GB",
+      "ratio_vs_shipped": 4.58,
+      "min_cos": 0.831,
+      "status": "MEASURED",
+      "behaviour": "untested",
+      "card": "ocx/cards/ocx-2026-12-24-mixed12.json"
+    },
+    {
+      "order": 4,
       "id": "ocx-2026-12-23-int3",
       "payload": "1.70 GB",
       "ratio_vs_shipped": 3.93,
@@ -57,7 +77,7 @@
       "card": "ocx/cards/ocx-2026-12-23-int3.json"
     },
     {
-      "order": 3,
+      "order": 5,
       "id": "ocx-2026-12-23-policy",
       "payload": "2.09 GB",
       "ratio_vs_shipped": 3.21,
@@ -67,7 +87,7 @@
       "card": "ocx/cards/ocx-2026-12-23-policy.json"
     },
     {
-      "order": 4,
+      "order": 6,
       "id": "ocx-2026-12-23-int4",
       "payload": "5.32 GB",
       "ratio_vs_shipped": 1.26,
@@ -80,8 +100,8 @@
   "tiers": {
     "viable": 0,
     "certified": 0,
-    "measured": 3,
-    "rejected": 1,
+    "measured": 4,
+    "rejected": 2,
     "bound": 1
   },
   "next": "load 1.70 GB, run the suite, hash it: MEASURED -> VIABLE",
@@ -133,5 +153,15 @@
     ],
     "verdict": "not reachable: 20x = 335 MB; embedding+head at 2 bits = 346 MB before any other tensor",
     "practical_ceiling": "3.93x (int3), 4.3x only with int2 vocabulary at 0.916"
+  },
+  "best_candidate": {
+    "id": "ocx-2026-12-24-mixed12",
+    "ratio_vs_shipped": 4.58,
+    "gain_over_int3_pct": 16.5
+  },
+  "headroom": {
+    "theoretical_maximum": 277,
+    "measured_best_that_passes_vocab": 4.58,
+    "measured_absolute": 4.95
   }
 }

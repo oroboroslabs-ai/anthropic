@@ -1,0 +1,49 @@
+{
+  "ocx_version": "1.0",
+  "id": "ocx-2026-12-24-mixed12",
+  "date": "2026-12-24",
+  "method": "int2 group-64 for weights; int3 group-64 for embedding and output head; zstd-9",
+  "scope": "model",
+  "model": "glm-4-9b-4bit",
+  "tensors": 1084,
+  "payload_bytes": 1462480518,
+  "denominators": {
+    "fp16_bytes": 10898054458,
+    "shipped_bytes": 6695645472,
+    "vs_fp16": 7.452,
+    "vs_shipped": 4.578
+  },
+  "fidelity": {
+    "mean": 0.969615,
+    "median": 0.968512,
+    "min": 0.830519,
+    "max": 0.999306,
+    "below_095": 45,
+    "below_090": 21,
+    "byte_weighted": 0.970074
+  },
+  "index": "indexes/ocx-2026-12-24-mixed12.json",
+  "index_sha256": "1777af422ef05db83e2f0fa6c50a7d443d1e4c4c507d17d7a3e748f36f57e9e7",
+  "scripts": [
+    {
+      "name": "physical_compress2.py",
+      "sha256": "b9d27ba813c4bbccf0d29712c04e8a04ecde2cbe84ac9f3fe1b1d0e2ed2b974d"
+    },
+    {
+      "name": "physical_compress3.py",
+      "sha256": "abf647df5418d676de8381e1e1cf170d3be96590d43be534bd8c0f81f972168d"
+    }
+  ],
+  "critical_tensors": {
+    "embedding": 0.975848,
+    "output_head": 0.974361
+  },
+  "verdict": {
+    "tier": "measured",
+    "behaviour": {
+      "passed": false,
+      "suite": null,
+      "suite_sha256": null
+    }
+  }
+}

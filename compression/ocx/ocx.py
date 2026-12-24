@@ -13,7 +13,11 @@ def sha(p):
 def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
+META = ("nested_", "absmax", ".scale", "zeros")
+
 def stats(idx):
+    idx = {k: v for k, v in idx.items()
+           if not any(m in k for m in META)}
     cs = [v["cos"] for v in idx.values()]
     ins = [v["in_bytes"] for v in idx.values()]
     outs = [v["out_bytes"] for v in idx.values()]
@@ -23,7 +27,7 @@ def stats(idx):
     return dict(mean=sum(cs) / n, median=med, min=min(cs), max=max(cs),
                 below_095=sum(1 for c in cs if c < 0.95),
                 below_090=sum(1 for c in cs if c < 0.90),
-                byte_weighted=bw, out_bytes=sum(outs), count=n)
+                byte_weighted=bw)
 
 def check(card, root):
     fails, notes = [], []
@@ -58,11 +62,12 @@ def check(card, root):
 
     idx = load(idx_path)
     st = stats(idx)
+    total_out = sum(v["out_bytes"] for v in idx.values())
 
-    if card["tensors"] != st["count"]:
-        fails.append(f"R2 tensor count {card['tensors']} != index entries {st['count']}")
-    if card["payload_bytes"] != st["out_bytes"]:
-        fails.append(f"R2 payload_bytes {card['payload_bytes']} != sum(index out_bytes) {st['out_bytes']}")
+    if card["tensors"] != len(idx):
+        fails.append(f"R2 tensor count {card['tensors']} != index entries {len(idx)}")
+    if card["payload_bytes"] != total_out:
+        fails.append(f"R2 payload_bytes {card['payload_bytes']} != sum(index out_bytes) {total_out}")
 
     for name, denom in (("vs_fp16", FP16), ("vs_shipped", SHIPPED)):
         got = card["denominators"].get(name)

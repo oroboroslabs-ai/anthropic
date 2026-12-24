@@ -14,13 +14,13 @@
     "vs_shipped": 3.209
   },
   "fidelity": {
-    "mean": 0.985494,
+    "mean": 0.973965,
     "median": 1.0,
     "min": 0.898593,
     "max": 1.0,
     "below_095": 159,
     "below_090": 54,
-    "byte_weighted": 0.925984
+    "byte_weighted": 0.924204
   },
   "index": "indexes/ocx-2026-12-23-policy.json",
   "index_sha256": "6ecd5aa96222646e4ae6991a8ad931e7c0fc957fbda0d0a328cfe828f7341150",

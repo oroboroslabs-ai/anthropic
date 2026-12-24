@@ -57,7 +57,7 @@
       <tr><td>Page</td><td class="ep-mono">/compression/status.html</td></tr>
       <tr><td>Machine record</td><td class="ep-mono">status.json</td></tr>
       <tr><td>Order</td><td>By claim class, then by measured compression</td></tr>
-      <tr><td>Verified tiers</td><td>VIABLE: 0 · CERTIFIED: 0 · MEASURED: 3 · REJECTED: 1 · BOUND: 1</td></tr>
+      <tr><td>Verified tiers</td><td>VIABLE: 0 · CERTIFIED: 0 · MEASURED: 4 · REJECTED: 2 · BOUND: 1</td></tr>
       <tr><td>Standard</td><td><a href="standard.html">OCX‑1.0</a> — vocabulary rule, two denominators, machine‑checked cards</td></tr>
     </table>
   </header>
@@ -81,13 +81,15 @@
         <h2 class="ep-h2"><span class="ep-num">01</span>The ladder</h2>
         <table class="ep-table">
           <thead><tr><th class="c">#</th><th>Version</th><th class="c">Payload</th><th class="c">vs shipped</th><th class="c">Min cos</th><th class="c">Status</th></tr></thead>
-          <tbody>
-            <tr><td class="c ep-mono">—</td><td><strong>277× theoretical maximum</strong><br><span class="ep-small">per‑matrix bound, cannot be a build</span></td><td class="c num">—</td><td class="c num">277×</td><td class="c num">0.898</td><td class="c"><span class="ep-mono">BOUND</span></td></tr>
+                    <tbody>
+            <tr><td class="c ep-mono">—</td><td><strong>277× theoretical maximum</strong><br><span class="ep-small">per&#8209;matrix bound, cannot be a build</span></td><td class="c num">—</td><td class="c num">277×</td><td class="c num">0.898</td><td class="c"><span class="ep-mono">BOUND</span></td></tr>
             <tr><td class="c ep-mono">—</td><td>247× / 147× / 127× band</td><td class="c num">—</td><td class="c num">247–127×</td><td class="c num">0.90</td><td class="c"><span class="ep-mono">NOT VIABLE</span></td></tr>
-            <tr><td class="c ep-mono">01</td><td>rank‑16 everything <span class="ep-small">negative control</span></td><td class="c num">141.5 MB</td><td class="c num">47×</td><td class="c num">0.181</td><td class="c"><span class="ep-mono">REJECTED</span></td></tr>
-            <tr><td class="c ep-mono">02</td><td><strong>int3 group‑64 + zstd</strong> <span class="ep-small">best candidate</span></td><td class="c num">1.70 GB</td><td class="c num"><strong>3.93×</strong></td><td class="c num">0.905</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
-            <tr><td class="c ep-mono">03</td><td>policy v2 <span class="ep-small">lossless vocabulary</span></td><td class="c num">2.09 GB</td><td class="c num">3.21×</td><td class="c num">0.899</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
-            <tr><td class="c ep-mono">04</td><td>int4 group‑64 + zstd <span class="ep-small">safest</span></td><td class="c num">5.32 GB</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
+            <tr><td class="c ep-mono">01</td><td>rank&#8209;16 everything <span class="ep-small">negative control</span></td><td class="c num">141.5 MB</td><td class="c num">47×</td><td class="c num">0.181</td><td class="c"><span class="ep-mono">REJECTED</span></td></tr>
+            <tr><td class="c ep-mono">02</td><td>int2 group&#8209;64 + zstd <span class="ep-small">vocabulary crushed</span></td><td class="c num">1.35 GB</td><td class="c num">4.95×</td><td class="c num">0.831</td><td class="c"><span class="ep-mono">REJECTED</span></td></tr>
+            <tr><td class="c ep-mono">03</td><td><strong>mixed int2 / int3</strong> <span class="ep-small">best candidate · +16.5%</span></td><td class="c num"><strong>1.46 GB</strong></td><td class="c num"><strong>4.58×</strong></td><td class="c num">0.831</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
+            <tr><td class="c ep-mono">04</td><td>int3 group&#8209;64 + zstd</td><td class="c num">1.70 GB</td><td class="c num">3.93×</td><td class="c num">0.905</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
+            <tr><td class="c ep-mono">05</td><td>policy v2 <span class="ep-small">lossless vocabulary</span></td><td class="c num">2.09 GB</td><td class="c num">3.21×</td><td class="c num">0.899</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
+            <tr><td class="c ep-mono">06</td><td>int4 group&#8209;64 + zstd <span class="ep-small">safest</span></td><td class="c num">5.32 GB</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c"><span class="ep-mono">MEASURED</span> · untested</td></tr>
           </tbody>
         </table>
         <p class="ep-p ep-small">Order within each class is by measured compression. No version is above MEASURED, because no reconstructed payload has run a behaviour suite — the standard refuses to call anything VIABLE until it has.</p>
@@ -129,9 +131,23 @@
       </section>
 
       <section class="ep-sec" id="candidates">
-        <h2 class="ep-h2"><span class="ep-num">05</span>The three candidates, highest first</h2>
+        <h2 class="ep-h2"><span class="ep-num">05</span>The four candidates, highest first</h2>
 
-        <h3 class="ep-h3">02 · int3 group‑64 + zstd · 3.93× · best candidate</h3>
+                <h3 class="ep-h3">03 · mixed int2 / int3 · 4.58× · best candidate</h3>
+        <table class="ep-table">
+          <thead><tr><th>Measure</th><th class="c">Value</th></tr></thead>
+          <tbody>
+            <tr><td>Payload</td><td class="c num">1,462,480,518 B (1.46 GB)</td></tr>
+            <tr><td>vs shipped / vs fp16</td><td class="c num">4.58× / 7.45×</td></tr>
+            <tr><td>Fidelity</td><td class="c num">mean 0.970 · median 0.969 · min 0.831</td></tr>
+            <tr><td>Tail</td><td class="c num">178 below 0.95 · 90 below 0.90</td></tr>
+            <tr><td>Vocabulary</td><td class="c num">embedding 0.976 · head 0.974 (kept at int3)</td></tr>
+            <tr><td>Status</td><td class="c">MEASURED · behaviour untested</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-24-mixed12.json">card</a> · <a href="ocx/indexes/ocx-2026-12-24-mixed12.json">index</a> · scripts <span class="ep-mono">physical_compress2.py</span> + <span class="ep-mono">physical_compress3.py</span> · +16.5% over int3</p>
+
+<h3 class="ep-h3">04 · int3 group‑64 + zstd · 3.93× · best candidate</h3>
         <table class="ep-table">
           <thead><tr><th>Measure</th><th class="c">Value</th></tr></thead>
           <tbody>
@@ -145,7 +161,7 @@
         </table>
         <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-23-int3.json">card</a> · <a href="ocx/indexes/ocx-2026-12-23-int3.json">index (1,084 tensors)</a> · script <span class="ep-mono">physical_compress3.py</span></p>
 
-        <h3 class="ep-h3">03 · policy v2 · 3.21× · lossless vocabulary</h3>
+        <h3 class="ep-h3">05 · policy v2 · 3.21× · lossless vocabulary</h3>
         <table class="ep-table">
           <thead><tr><th>Measure</th><th class="c">Value</th></tr></thead>
           <tbody>
@@ -159,7 +175,7 @@
         </table>
         <p class="ep-p ep-small"><a href="ocx/cards/ocx-2026-12-23-policy.json">card</a> · <a href="ocx/indexes/ocx-2026-12-23-policy.json">index</a> · script <span class="ep-mono">lowrank_policy.py</span></p>
 
-        <h3 class="ep-h3">04 · int4 group‑64 + zstd · 1.26× · safest</h3>
+        <h3 class="ep-h3">06 · int4 group‑64 + zstd · 1.26× · safest</h3>
         <table class="ep-table">
           <thead><tr><th>Measure</th><th class="c">Value</th></tr></thead>
           <tbody>
@@ -198,7 +214,7 @@
           <li><strong>Fail the suite</strong> → the card is reissued as REJECTED with the failing suite hashed, exactly like the 47× control.</li>
           <li><strong>Reproduce on second hardware</strong> → CERTIFIED, with the reproduced card hash.</li>
         </ul>
-        <p class="ep-p ep-small">The ladder is stable until that run: 277× cannot be built, the band cannot reach 0.95, and the candidates are ordered 3.93× → 3.21× → 1.26×.</p>
+        <p class="ep-p ep-small">The ladder is stable until that run: 277× cannot be built, the band cannot reach 0.95, and the candidates are ordered 4.58× → 3.93× → 3.21× → 1.26×.</p>
       </section>
     </div>
   </div>

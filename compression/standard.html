@@ -186,12 +186,14 @@ OCX-1.0: PASS</pre>
             <tr><td class="c">—</td><td><strong>277× theoretical maximum</strong> — per‑matrix bound at rank 16</td><td class="c num">277×</td><td class="c num">0.898</td><td class="c"><span class="ep-mono">BOUND</span></td></tr>
             <tr><td class="c">—</td><td>247× / 147× / 127× band</td><td class="c num">247–127×</td><td class="c num">0.90</td><td class="c"><span class="ep-mono">NOT VIABLE</span></td></tr>
             <tr><td class="c">01</td><td>rank‑16 everything — negative control</td><td class="c num">47×</td><td class="c num">0.181</td><td class="c"><span class="ep-mono">REJECTED</span></td></tr>
-            <tr><td class="c">02</td><td><strong>int3 group‑64 + zstd</strong> — best candidate</td><td class="c num">3.93×</td><td class="c num">0.905</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
-            <tr><td class="c">03</td><td>policy v2 — lossless vocabulary</td><td class="c num">3.21×</td><td class="c num">0.899</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
-            <tr><td class="c">04</td><td>int4 group‑64 + zstd — safest</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
+            <tr><td class="c">02</td><td>int2 group‑64 + zstd — vocabulary crushed</td><td class="c num">4.95×</td><td class="c num">0.831</td><td class="c"><span class="ep-mono">REJECTED</span></td></tr>
+            <tr><td class="c">03</td><td><strong>mixed int2 / int3</strong> — best candidate</td><td class="c num">4.58×</td><td class="c num">0.831</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
+            <tr><td class="c">04</td><td>int3 group‑64 + zstd</td><td class="c num">3.93×</td><td class="c num">0.905</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
+            <tr><td class="c">05</td><td>policy v2 — lossless vocabulary</td><td class="c num">3.21×</td><td class="c num">0.899</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
+            <tr><td class="c">06</td><td>int4 group‑64 + zstd — safest</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c"><span class="ep-mono">MEASURED</span></td></tr>
           </tbody>
         </table>
-        <div class="ep-callout warn"><strong>Counts today:</strong> BOUND 1 · NOT VIABLE (band) · REJECTED 1 · MEASURED 3 · VIABLE 0 · CERTIFIED 0. The highest measured model‑level compression is 3.93×; the highest VIABLE is undefined until a reconstructed payload runs a suite. 277× is the theoretical maximum and is published as a bound only.</div>
+        <div class="ep-callout warn"><strong>Counts today:</strong> BOUND 1 · NOT VIABLE (band) · REJECTED 2 · MEASURED 4 · VIABLE 0 · CERTIFIED 0. The highest measured model‑level compression that passes the vocabulary rule is 4.58×; the highest VIABLE is undefined until a reconstructed payload runs a suite. 277× is the theoretical maximum and is published as a bound only.</div>
       </section>
 
       <section class="ep-sec" id="living">
