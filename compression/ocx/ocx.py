@@ -46,6 +46,8 @@ def check(card, root):
     if fails:
         return fails, notes, "invalid"
 
+    if card.get("measurement_domain") != "weights":
+        fails.append("R8 measurement_domain must be 'weights' - codes are not weights")
     if card["ocx_version"] != "1.0":
         fails.append("R1 ocx_version must be 1.0")
     if card["scope"] not in ("model", "matrix"):

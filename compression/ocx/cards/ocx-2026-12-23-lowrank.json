@@ -42,5 +42,7 @@
     "embedding": 0.180671,
     "output_head": 0.257307
   },
-  "expect_fail": true
+  "expect_fail": true,
+  "measurement_domain": "codes",
+  "invalid_reason": "Measured on bitsandbytes quantisation codes, not dequantised weights. Ratio is valid for the stored code stream; fidelity is overstated. Recompute on true weights."
 }

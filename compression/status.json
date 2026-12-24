@@ -112,8 +112,9 @@
   "tiers": {
     "viable": 0,
     "certified": 0,
-    "measured": 5,
-    "rejected": 2,
+    "measured": 0,
+    "rejected": 0,
+    "invalid": 7,
     "bound": 1
   },
   "next": "load 1.70 GB, run the suite, hash it: MEASURED -> VIABLE",
@@ -176,5 +177,58 @@
     "theoretical_maximum": 277,
     "measured_best_that_passes_vocab": 8.97,
     "measured_absolute": 8.97
-  }
+  },
+  "correction": {
+    "date": "2026-12-24",
+    "scope": "all cards",
+    "reason": "measured on bitsandbytes quantisation codes, not dequantised weights; fidelity withdrawn, ratios stand for the code stream",
+    "rule": "OCX-1.0 R8"
+  },
+  "true_weight_samples": [
+    {
+      "tensor": "layers.0.mlp.dense_h_to_4h",
+      "int3": {
+        "ratio": 5.2,
+        "cos": 0.9761
+      },
+      "int2": {
+        "ratio": 7.9,
+        "cos": 0.9024
+      },
+      "int4": {
+        "ratio": 3.9,
+        "cos": 0.9935
+      }
+    },
+    {
+      "tensor": "layers.0.self_attention.qkv",
+      "int3": {
+        "ratio": 9.6,
+        "cos": 0.9352
+      },
+      "int2": {
+        "ratio": 16.6,
+        "cos": 0.8489
+      },
+      "int4": {
+        "ratio": 6.5,
+        "cos": 0.974
+      }
+    },
+    {
+      "tensor": "layers.14.mlp.dense_4h_to_h",
+      "int3": {
+        "ratio": 6.6,
+        "cos": 0.9627
+      },
+      "int2": {
+        "ratio": 11.0,
+        "cos": 0.8734
+      },
+      "int4": {
+        "ratio": 4.7,
+        "cos": 0.9895
+      }
+    }
+  ]
 }

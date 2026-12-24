@@ -47,5 +47,7 @@
       "suite_sha256": null
     }
   },
-  "notes": "Vocabulary pruned to 99.9% token coverage on a 40 MB local corpus; requires tokenizer remap before load. Not load-tested."
+  "notes": "Vocabulary pruned to 99.9% token coverage on a 40 MB local corpus; requires tokenizer remap before load. Not load-tested.",
+  "measurement_domain": "codes",
+  "invalid_reason": "Measured on bitsandbytes quantisation codes, not dequantised weights. Ratio is valid for the stored code stream; fidelity is overstated. Recompute on true weights."
 }

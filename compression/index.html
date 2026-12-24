@@ -66,7 +66,11 @@
     <p class="ep-p ep-small">All ratios are against the model as shipped, 6.70 GB — not against fp16, which would flatter every row. Everything below appears in this order, weakest first, highest last.</p>
   </header>
 
-  <div class="ep-layout">
+      <div class="ep-callout warn" style="border-left-width:4px">
+      <strong>Correction, 2026‑12‑24.</strong> The measurements on this page were made on bitsandbytes <em>quantisation codes</em>, not on dequantised weights. Payload sizes and ratios stand for the stored code stream; <strong>the fidelity figures are overstated</strong> and are withdrawn. In true weight space the same settings measure 0.85–0.98, not 0.93–0.99, and the 8.97× card is refused by rule R8 until it is recomputed. The record is kept, not deleted.
+    </div>
+
+<div class="ep-layout">
     <aside class="ep-toc" aria-label="Table of contents">
       <h2>Contents</h2>
       <a href="#read">How to read this</a>
