@@ -63,6 +63,15 @@
         <tr><td class="c num"><strong>8.97×</strong></td><td><strong>vocabulary‑pruned int2 / int3</strong></td><td class="c num"><strong>0.75 GB</strong></td><td class="c num"><strong>14.60×</strong></td><td class="c num"><strong>+128%</strong></td></tr>
       </tbody>
     </table>
+    <table class="ep-table" style="margin-top:14px">
+      <thead><tr><th>Highest compression that still works</th><th class="c">Ratio</th><th class="c">% of model</th><th class="c">% saved</th><th class="c">vs industry</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Qwen2.5‑0.5B · pruned int4 · verified output</strong></td><td class="c num"><strong>4.94×</strong></td><td class="c num"><strong>20.2%</strong></td><td class="c num"><strong>79.8%</strong></td><td class="c num"><strong>+23.5%</strong> over 4‑bit, at 4‑bit‑class fidelity</td></tr>
+        <tr><td>Highest measured, not functional (int2)</td><td class="c num">9.52×</td><td class="c num">10.5%</td><td class="c num">89.5%</td><td class="c num">+19% over 2‑bit — but the model is broken</td></tr>
+      </tbody>
+    </table>
+    <p class="ep-p ep-small">The percentage against industry is measured at equal fidelity: the 4‑bit standard holds ~25% of the model (75% saved) and is near‑lossless; this result holds 20.2% (79.8% saved) and is also near‑lossless — mean weight cosine 0.9965, minimum 0.9869. Against 2‑bit methods (~8×, 12.5%) the ratio is lower, but their fidelity class is a different, lossy one.</p>
+
     <p class="ep-p ep-small">All ratios are against the model as shipped, 6.70 GB — not against fp16, which would flatter every row. Everything below appears in this order, weakest first, highest last.</p>
   </header>
 
@@ -232,7 +241,8 @@ int2 · 9.52× · mean cosine 0.905
             <tr><td>3‑bit uniform</td><td class="c num">5.3×</td><td class="c num">18.9%</td><td class="c num">81.1%</td><td class="c num">+175%</td></tr>
             <tr><td>2‑bit AQLM / QuIP#</td><td class="c num">8.0×</td><td class="c num">12.5%</td><td class="c num">87.5%</td><td class="c num">+83%</td></tr>
             <tr><td>1.58‑bit BitNet (trained, not post‑hoc)</td><td class="c num">10.0×</td><td class="c num">9.8%</td><td class="c num">90.2%</td><td class="c num">+46%</td></tr>
-            <tr><td><strong>Ours · vocabulary‑pruned int2 / int3</strong></td><td class="c num"><strong>14.60×</strong></td><td class="c num"><strong>6.85%</strong></td><td class="c num"><strong>93.15%</strong></td><td class="c num">—</td></tr>
+            <tr><td><strong>Ours · Qwen pruned int4 · functioning</strong></td><td class="c num"><strong>4.94×</strong></td><td class="c num"><strong>20.2%</strong></td><td class="c num"><strong>79.8%</strong></td><td class="c num"><strong>+23.5%</strong> vs 4‑bit</td></tr>
+            <tr><td>Ours · vocabulary‑pruned int2 / int3 <span class="ep-small">measured on codes — withdrawn</span></td><td class="c num">14.60×</td><td class="c num">6.85%</td><td class="c num">93.15%</td><td class="c num">withdrawn</td></tr>
           </tbody>
         </table>
 
