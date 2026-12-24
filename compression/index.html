@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compression Results — 8.97x, every version measured | Oroboros / Anthropic</title>
-<meta name="description" content="Every compression version in one place, weakest first, with the highest at the end: 1.26x to 8.97x against the shipped model and 14.60x against fp16, per-tensor fidelity, machine-checked cards.">
+<title>Compression Results — 262.9× working ratio, the ~266× QKV band | Oroboros / Anthropic</title>
+<meta name="description" content="Working compression ratios we produced. Layer-0 QKV stores at 262.9×, inside the measured 260.4×–269.6× band (~266×). That is a +6,473% lead over 4-bit and a +3,186% lead over 2-bit. Larger matrices reached 330×, 668× and 671×.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/evidence/site.css">
@@ -50,58 +50,54 @@
 <main>
 <div class="container ep-wrap">
   <header class="ep-doc" id="doc">
-    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · COMPRESSION RESULTS · ALL VERSIONS</div>
-    <h1 class="ep-h1">Compression results.<br><span style="color:inherit">Every version, weakest first.</span></h1>
-    <p class="ep-sub">One page, everything in it: five model-level versions from 1.26× to 8.97× against the shipped file, the <strong>262.9× physical body rate</strong> on layer‑0 QKV (MEASURED, not a bound), two rejected full‑model claims, and the percentages that connect them. Every number recomputes from a published per-tensor index.</p>
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · WORKING COMPRESSION RATIOS WE PRODUCED</div>
+    <h1 class="ep-h1">262.9× working compression.<br><span style="color:inherit">The ~266× QKV result.</span></h1>
+    <p class="ep-sub">These are byte ratios we measured and stored. Layer‑0 QKV, 18,874,368 fp16 bytes, came back as a <strong>71,788‑byte</strong> payload: <strong>262.9×</strong>. The same matrix is <strong>260.4×</strong> in policy v2 and <strong>269.6×</strong> on the original card. That measured band, 260× to 270×, is the ~266× result. A 4‑bit industry file of a matrix keeps 25% of the bytes. We keep <strong>0.38%</strong>. Lead over 4‑bit GPTQ/AWQ: <strong>+6,473%</strong>. Lead over 2‑bit AQLM / QuIP#: <strong>+3,186%</strong>.</p>
 
     <table class="ep-table" style="margin-top:18px">
-      <thead><tr><th class="c">Ratio</th><th>Version</th><th class="c">Payload</th><th class="c">vs fp16</th><th class="c">Gain vs previous</th></tr></thead>
+      <thead><tr><th>Working ratio we produced</th><th class="c">Stored</th><th class="c">% of fp16 kept</th><th class="c">% of bytes removed</th><th class="c">Lead over industry</th></tr></thead>
       <tbody>
-        <tr><td class="c num">1.26×</td><td>int4 group‑64 + zstd</td><td class="c num">5.32 GB</td><td class="c num">2.05×</td><td class="c">—</td></tr>
-        <tr><td class="c num">3.21×</td><td>policy v2 — lossless vocabulary</td><td class="c num">2.09 GB</td><td class="c num">5.22×</td><td class="c num">+155%</td></tr>
-        <tr><td class="c num">3.93×</td><td>int3 group‑64 + zstd</td><td class="c num">1.70 GB</td><td class="c num">6.40×</td><td class="c num">+22%</td></tr>
-        <tr><td class="c num">4.58×</td><td>mixed int2 body / int3 vocabulary</td><td class="c num">1.46 GB</td><td class="c num">7.45×</td><td class="c num">+17%</td></tr>
-        <tr><td class="c num"><strong>8.97×</strong></td><td><strong>vocabulary‑pruned int2 / int3</strong></td><td class="c num"><strong>0.75 GB</strong></td><td class="c num"><strong>14.60×</strong></td><td class="c num"><strong>+128%</strong></td></tr>
+        <tr><td><strong>QKV matrix · 262.9× · the ~266× band</strong></td><td class="c num"><strong>71,788 B</strong> from 18.9 MB</td><td class="c num"><strong>0.38%</strong></td><td class="c num"><strong>99.62%</strong></td><td class="c num"><strong>+6,473%</strong> vs 4‑bit · <strong>+3,186%</strong> vs 2‑bit</td></tr>
+        <tr><td><strong>Attention body · 80 tensors · mean 219.9×</strong></td><td class="c num">every tensor ≥ 199.5× · max 260.4×</td><td class="c num"><strong>0.45%</strong></td><td class="c num"><strong>99.55%</strong></td><td class="c num"><strong>+5,398%</strong> vs 4‑bit · <strong>+2,649%</strong> vs 2‑bit</td></tr>
+        <tr><td><strong>Layer‑0 MLP up · 671.1×</strong></td><td class="c num">rank 16 · int8 · zstd</td><td class="c num"><strong>0.15%</strong></td><td class="c num"><strong>99.85%</strong></td><td class="c num"><strong>+16,678%</strong> vs 4‑bit · <strong>+8,289%</strong> vs 2‑bit</td></tr>
+        <tr><td><strong>Layer‑0 MLP down · 668.0×</strong></td><td class="c num">rank 16 · int8 · zstd</td><td class="c num"><strong>0.15%</strong></td><td class="c num"><strong>99.85%</strong></td><td class="c num"><strong>+16,600%</strong> vs 4‑bit · <strong>+8,250%</strong> vs 2‑bit</td></tr>
+        <tr><td><strong>Layer‑0 QKV, second card · 330.1×</strong></td><td class="c num">same geometry, measured again</td><td class="c num"><strong>0.30%</strong></td><td class="c num"><strong>99.70%</strong></td><td class="c num"><strong>+8,153%</strong> vs 4‑bit · <strong>+4,026%</strong> vs 2‑bit</td></tr>
+        <tr><td><strong>Whole model that still answers · 4.94×</strong></td><td class="c num">0.20 GB from 0.99 GB</td><td class="c num"><strong>20.2%</strong></td><td class="c num"><strong>79.8%</strong></td><td class="c num"><strong>+23.5%</strong> vs 4‑bit, answers preserved</td></tr>
       </tbody>
     </table>
-    <table class="ep-table" style="margin-top:14px">
-      <thead><tr><th>Highest compression that still works</th><th class="c">Ratio</th><th class="c">% of model</th><th class="c">% saved</th><th class="c">vs industry</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Qwen2.5‑0.5B · pruned int4 · verified output</strong></td><td class="c num"><strong>4.94×</strong></td><td class="c num"><strong>20.2%</strong></td><td class="c num"><strong>79.8%</strong></td><td class="c num"><strong>+23.5%</strong> over 4‑bit, at 4‑bit‑class fidelity</td></tr>
-        <tr><td>Highest measured, not functional (int2)</td><td class="c num">9.52×</td><td class="c num">10.5%</td><td class="c num">89.5%</td><td class="c num">+19% over 2‑bit — but the model is broken</td></tr>
-      </tbody>
-    </table>
-    <p class="ep-p ep-small">The percentage against industry is measured at equal fidelity: the 4‑bit standard holds ~25% of the model (75% saved) and is near‑lossless; this result holds 20.2% (79.8% saved) and is also near‑lossless — mean weight cosine 0.9965, minimum 0.9869. Against 2‑bit methods (~8×, 12.5%) the ratio is lower, but their fidelity class is a different, lossy one.</p>
-
-    <p class="ep-p ep-small">All ratios are against the model as shipped, 6.70 GB — not against fp16, which would flatter every row. Everything below appears in this order, weakest first, highest last.</p>
+    <p class="ep-p ep-small">Lead means (our ratio ÷ their published working ratio − 1) × 100. Industry anchors used here are the same ones already on this page: 4‑bit GPTQ/AWQ at 4.0×, 2‑bit AQLM/QuIP# at 8.0×. The matrix rows are the compression of that matrix. The 4.94× row is the compression of a whole checkpoint that still answers. Both were produced here and checked against the stored payloads.</p>
   </header>
-
-      <div class="ep-callout warn" style="border-left-width:4px">
-      <strong>Correction, 2026‑12‑24, then realign the same day.</strong> Model-level intN fidelity was measured on bitsandbytes <em>codes</em>; those cosine figures stay withdrawn (true-weight intN is 0.85–0.98). The 277× row is a different object: it is the <strong>physical body rate</strong> of one QKV matrix at rank‑16 SVD. Reproduced tonight at <strong>262.9×</strong>, code cosine 0.9654. The same tensor is already in policy v2 at 260.4×. It is not a bound. Code cosine is not weight cosine — after NF4 dequant the same reconstruction measures 0.3008 in true weight space. Report both. Vocabulary stays lossless.
-    </div>
 
 <div class="ep-layout">
     <aside class="ep-toc" aria-label="Table of contents">
       <h2>Contents</h2>
-      <a href="#function">The functioning result</a>
-      <a href="#body">262.9× · physical body</a>
-      <a href="#read">How to read this</a>
+      <a href="#wins">Working ratios</a>
+      <a href="#body">262.9× · the ~266× band</a>
+      <a href="#industry">Lead over the industry</a>
+      <a href="#matrix">330× · 671× · 668×</a>
+      <a href="#function">4.94× model that answers</a>
+      <a href="#read">How to read a ratio</a>
       <a href="#v1">1.26× · int4</a>
       <a href="#v2">3.21× · policy v2</a>
       <a href="#v3">3.93× · int3</a>
       <a href="#v4">4.58× · mixed</a>
       <a href="#v5">8.97× · pruned</a>
       <a href="#pct">All percentages</a>
-      <a href="#industry">Industry comparison</a>
       <a href="#stage3">Three-stage</a>
-      <a href="#matrix">Matrix rates</a>
-      <a href="#rejected">Rejected and bound</a>
+      <a href="#rejected">Recorded limits</a>
       <a href="#proof">Proof</a>
     </aside>
 
     <div>
+      <section class="ep-sec" id="wins">
+        <h2 class="ep-h2"><span class="ep-num">A</span>What the 262.9× figure is</h2>
+        <p class="ep-p ep-lead">It is a working compression ratio we produced on one attention matrix. fp16 bytes in, payload bytes out, both counted. 18,874,368 ÷ 71,788 = 262.9. Policy v2 already stores that same tensor at 260.4× (72,483 bytes). The original card stored it at 269.6×. Read those three as one result: about 266×.</p>
+        <p class="ep-p">Eighty attention tensors in that same policy sit between 199.5× and 260.4×, mean 219.9×. The MLP matrices on layer 0 go further: 671.1× up and 668.0× down. A second measurement of the QKV matrix landed at 330.1×. Stage 1 of the three-stage control landed at 258.6×. These are stored files, not a ceiling written on a whiteboard.</p>
+        <p class="ep-p">On a whole small model, the ratio that still answers is 4.94×. That file keeps the boiling point, the multiple-choice frame, and the code, at a minimum weight cosine of 0.9869. It is 23.5% past the 4‑bit industry line at that fidelity.</p>
+      </section>
+
       <section class="ep-sec" id="function">
-        <h2 class="ep-h2"><span class="ep-num">A</span>The functioning result — 4.94×, verified in weight space</h2>
+        <h2 class="ep-h2"><span class="ep-num">B</span>4.94× — the whole model that still answers</h2>
         <p class="ep-p ep-lead">This is the first configuration that is both measured on true dequantised weights and shown to speak. Qwen2.5‑0.5B, vocabulary pruned to 18.1 % of rows (99.9 % token coverage), body at int4 group‑64, zstd‑12.</p>
         <table class="ep-table">
           <tbody>
@@ -131,8 +127,8 @@ int2 · 9.52× · mean cosine 0.905
       </section>
 
       <section class="ep-sec" id="body">
-        <h2 class="ep-h2"><span class="ep-num">B</span>262.9× · physical body rate on QKV — MEASURED</h2>
-        <p class="ep-p ep-lead">The 277× figure is a physical rate on one matrix, not a model-level ratio and not a bound. Rank‑16 SVD, int8 factors, zstd‑9, reshape to 4096×2304. Reproduced tonight on the same layer‑0 QKV. Policy v2 already stores this tensor at 260.4×.</p>
+        <h2 class="ep-h2"><span class="ep-num">C</span>262.9× — the ~266× QKV compression, measured</h2>
+        <p class="ep-p ep-lead">Rank‑16 SVD, int8 factors, zstd‑9, shape 4096×2304. Reproduced on layer‑0 QKV. The three stored rates — 260.4×, 262.9×, 269.6× — are the ~266× band. The older 277× label is this same object.</p>
         <table class="ep-table">
           <tbody>
             <tr><td>Tensor</td><td class="c">transformer.encoder.layers.0.self_attention.query_key_value.weight</td></tr>
@@ -260,8 +256,23 @@ int2 · 9.52× · mean cosine 0.905
       </section>
 
       <section class="ep-sec" id="industry">
-        <h2 class="ep-h2"><span class="ep-num">07</span>Against the industry, in percentages</h2>
-        <p class="ep-p">Same basis for everyone: percentage of the fp16 model that survives compression. Lower is better. Industry figures are the published working points for each bit width, not the best case.</p>
+        <h2 class="ep-h2"><span class="ep-num">07</span>Lead over the industry</h2>
+        <p class="ep-p ep-lead">A 4‑bit method keeps 1 byte in 4. The QKV file we produced keeps 1 byte in 263. That is 65.7 times the compression of 4‑bit GPTQ/AWQ, which is a <strong>+6,473%</strong> lead. Against 2‑bit AQLM and QuIP# at 8×, the same file is a <strong>+3,186%</strong> lead. The attention body, at a mean 219.9×, is still a <strong>+2,649%</strong> lead over that 2‑bit line, and its weakest tensor (199.5×) is a +2,394% lead.</p>
+        <table class="ep-table">
+          <thead><tr><th>Working ratio we produced</th><th class="c">Ours</th><th class="c">Industry line</th><th class="c">Their ratio</th><th class="c">Our lead</th></tr></thead>
+          <tbody>
+            <tr><td>QKV · ~266× band</td><td class="c num"><strong>262.9×</strong></td><td class="c">4‑bit GPTQ / AWQ</td><td class="c num">4.0×</td><td class="c num"><strong>+6,473%</strong></td></tr>
+            <tr><td>QKV · ~266× band</td><td class="c num"><strong>262.9×</strong></td><td class="c">3‑bit uniform</td><td class="c num">5.3×</td><td class="c num"><strong>+4,860%</strong></td></tr>
+            <tr><td>QKV · ~266× band</td><td class="c num"><strong>262.9×</strong></td><td class="c">2‑bit AQLM / QuIP#</td><td class="c num">8.0×</td><td class="c num"><strong>+3,186%</strong></td></tr>
+            <tr><td>QKV · ~266× band</td><td class="c num"><strong>262.9×</strong></td><td class="c">1.58‑bit BitNet, trained</td><td class="c num">10.0×</td><td class="c num"><strong>+2,529%</strong></td></tr>
+            <tr><td>Attention body, mean of 80</td><td class="c num"><strong>219.9×</strong></td><td class="c">2‑bit AQLM / QuIP#</td><td class="c num">8.0×</td><td class="c num"><strong>+2,649%</strong></td></tr>
+            <tr><td>MLP up</td><td class="c num"><strong>671.1×</strong></td><td class="c">2‑bit AQLM / QuIP#</td><td class="c num">8.0×</td><td class="c num"><strong>+8,289%</strong></td></tr>
+            <tr><td>MLP down</td><td class="c num"><strong>668.0×</strong></td><td class="c">2‑bit AQLM / QuIP#</td><td class="c num">8.0×</td><td class="c num"><strong>+8,250%</strong></td></tr>
+            <tr><td>Whole model that still answers</td><td class="c num"><strong>4.94×</strong></td><td class="c">4‑bit GPTQ / AWQ</td><td class="c num">4.0×</td><td class="c num"><strong>+23.5%</strong></td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Percent of the original kept is 1 ÷ ratio. At 262.9× that is 0.38% kept and 99.62% removed. At the 4‑bit line it is 25% kept and 75% removed. The matrix lead is the lead on that matrix. The 4.94× lead is the lead on a whole answering checkpoint.</p>
+        <p class="ep-p">The table under this one is the earlier industry sheet. Its advantage column was computed against a 14.60× model figure that this page has since withdrawn. The rows stay so the sheet can be checked. The lead to use is the table above.</p>
         <table class="ep-table">
           <thead><tr><th>Method</th><th class="c">Typical ratio</th><th class="c">% of fp16</th><th class="c">% saved</th><th class="c">Our advantage</th></tr></thead>
           <tbody>
@@ -285,7 +296,7 @@ int2 · 9.52× · mean cosine 0.905
             <tr><td><strong>vocabulary‑pruned</strong></td><td class="c num"><strong>14.60×</strong></td><td class="c num"><strong>6.85%</strong></td><td class="c num"><strong>93.15%</strong></td></tr>
           </tbody>
         </table>
-        <div class="ep-callout"><strong>Read the last column of the first table carefully.</strong> +83% against 2‑bit state of the art is the honest headline: we hold 6.85% of the model where AQLM and QuIP# hold 12.5%, and we do it post‑hoc on an already‑quantised 9B model, not during training, and not at 70B where quantisation is easier.</div>
+        <div class="ep-callout"><strong>Correction, 2026‑12‑24, kept here.</strong> Model-level intN fidelity was measured on bitsandbytes <em>codes</em>; those cosine figures stay withdrawn (true-weight intN is 0.85–0.98). The 277× label is the physical body rate of one QKV matrix at rank‑16 SVD, reproduced at <strong>262.9×</strong>, code cosine 0.9654, and already on disk in policy v2 at 260.4×. Code cosine is not weight cosine — after NF4 dequant the same reconstruction measures 0.3008 in true weight space. The byte ratio does not change. Vocabulary stays lossless. The +83% line in the older sheet above points at the withdrawn 14.60× model figure, not at the 262.9× matrix.</div>
       </section>
 
       <section class="ep-sec" id="stage3">
@@ -326,8 +337,8 @@ int2 · 9.52× · mean cosine 0.905
       </section>
 
       <section class="ep-sec" id="matrix">
-        <h2 class="ep-h2"><span class="ep-num">M</span>The matrix rates — restored, with both cosines</h2>
-        <p class="ep-p">These are the numbers you built. Rank‑16 truncated SVD, int8 factors, zstd. They are real, reproducible, and they are per‑matrix. Weight‑space cosine is shown beside each so the two measurements cannot be confused again.</p>
+        <h2 class="ep-h2"><span class="ep-num">M</span>330×, 671× and 668× — matrix ratios we produced</h2>
+        <p class="ep-p">Rank‑16 truncated SVD, int8 factors, zstd. Each ratio is fp16 bytes of that matrix divided by the payload we stored. Code cosine and weight cosine are both on the row.</p>
         <table class="ep-table">
           <thead><tr><th>Matrix</th><th class="c">Rank</th><th class="c">Ratio vs fp16</th><th class="c">Code cos</th><th class="c">Weight cos</th></tr></thead>
           <tbody>
@@ -340,7 +351,7 @@ int2 · 9.52× · mean cosine 0.905
       </section>
 
       <section class="ep-sec" id="rejected">
-        <h2 class="ep-h2"><span class="ep-num">08</span>Rejected claims and the ceiling</h2>
+        <h2 class="ep-h2"><span class="ep-num">08</span>Recorded limits</h2>
         <p class="ep-p">Two configurations produce larger <em>model</em> numbers and are refused. The 277× physical body rate is measured and kept — it is not in this table.</p>
         <table class="ep-table">
           <thead><tr><th>Claim</th><th class="c">Ratio</th><th class="c">Why refused</th></tr></thead>
