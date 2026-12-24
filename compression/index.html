@@ -76,6 +76,7 @@
       <a href="#v4">4.58× · mixed</a>
       <a href="#v5">8.97× · pruned</a>
       <a href="#pct">All percentages</a>
+      <a href="#industry">Industry comparison</a>
       <a href="#rejected">Rejected and bound</a>
       <a href="#proof">Proof</a>
     </aside>
@@ -186,8 +187,36 @@
         <p class="ep-p ep-small">Gains are ratios of ratios: 8.97 ÷ 4.58 = 1.96, so +96%. Nothing here is a percentage of bytes saved; that figure is 1 − 1/ratio.</p>
       </section>
 
+      <section class="ep-sec" id="industry">
+        <h2 class="ep-h2"><span class="ep-num">07</span>Against the industry, in percentages</h2>
+        <p class="ep-p">Same basis for everyone: percentage of the fp16 model that survives compression. Lower is better. Industry figures are the published working points for each bit width, not the best case.</p>
+        <table class="ep-table">
+          <thead><tr><th>Method</th><th class="c">Typical ratio</th><th class="c">% of fp16</th><th class="c">% saved</th><th class="c">Our advantage</th></tr></thead>
+          <tbody>
+            <tr><td>4‑bit GPTQ / AWQ</td><td class="c num">4.0×</td><td class="c num">25.0%</td><td class="c num">75.0%</td><td class="c num">+265%</td></tr>
+            <tr><td>3‑bit uniform</td><td class="c num">5.3×</td><td class="c num">18.9%</td><td class="c num">81.1%</td><td class="c num">+175%</td></tr>
+            <tr><td>2‑bit AQLM / QuIP#</td><td class="c num">8.0×</td><td class="c num">12.5%</td><td class="c num">87.5%</td><td class="c num">+83%</td></tr>
+            <tr><td>1.58‑bit BitNet (trained, not post‑hoc)</td><td class="c num">10.0×</td><td class="c num">9.8%</td><td class="c num">90.2%</td><td class="c num">+46%</td></tr>
+            <tr><td><strong>Ours · vocabulary‑pruned int2 / int3</strong></td><td class="c num"><strong>14.60×</strong></td><td class="c num"><strong>6.85%</strong></td><td class="c num"><strong>93.15%</strong></td><td class="c num">—</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="ep-h3">Our ladder, the same way</h3>
+        <table class="ep-table">
+          <thead><tr><th>Version</th><th class="c">Ratio vs fp16</th><th class="c">% of fp16</th><th class="c">% saved</th></tr></thead>
+          <tbody>
+            <tr><td>int4 group‑64</td><td class="c num">2.05×</td><td class="c num">48.8%</td><td class="c num">51.2%</td></tr>
+            <tr><td>policy v2</td><td class="c num">5.22×</td><td class="c num">19.2%</td><td class="c num">80.8%</td></tr>
+            <tr><td>int3 group‑64</td><td class="c num">6.40×</td><td class="c num">15.6%</td><td class="c num">84.4%</td></tr>
+            <tr><td>mixed int2 / int3</td><td class="c num">7.45×</td><td class="c num">13.4%</td><td class="c num">86.6%</td></tr>
+            <tr><td><strong>vocabulary‑pruned</strong></td><td class="c num"><strong>14.60×</strong></td><td class="c num"><strong>6.85%</strong></td><td class="c num"><strong>93.15%</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout"><strong>Read the last column of the first table carefully.</strong> +83% against 2‑bit state of the art is the honest headline: we hold 6.85% of the model where AQLM and QuIP# hold 12.5%, and we do it post‑hoc on an already‑quantised 9B model, not during training, and not at 70B where quantisation is easier.</div>
+      </section>
+
       <section class="ep-sec" id="rejected">
-        <h2 class="ep-h2"><span class="ep-num">07</span>Rejected claims and the ceiling</h2>
+        <h2 class="ep-h2"><span class="ep-num">08</span>Rejected claims and the ceiling</h2>
         <p class="ep-p">Two configurations produce larger numbers and are refused. They are published here with their cards so the refusals can be checked.</p>
         <table class="ep-table">
           <thead><tr><th>Claim</th><th class="c">Ratio</th><th class="c">Why refused</th></tr></thead>
@@ -201,7 +230,7 @@
       </section>
 
       <section class="ep-sec" id="proof">
-        <h2 class="ep-h2"><span class="ep-num">08</span>Proof</h2>
+        <h2 class="ep-h2"><span class="ep-num">09</span>Proof</h2>
         <pre class="ep-code">python ocx.py cards/*.json
 
 ocx-2026-12-23-int3       1.70G    3.93x   0.9054  MEASURED
