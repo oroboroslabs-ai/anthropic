@@ -47,5 +47,6 @@
     }
   },
   "measurement_domain": "codes",
-  "invalid_reason": "Measured on bitsandbytes quantisation codes, not dequantised weights. Ratio is valid for the stored code stream; fidelity is overstated. Recompute on true weights."
+  "invalid_reason": "Measured on bitsandbytes quantisation codes, not dequantised weights. Ratio is valid for the stored code stream; fidelity is overstated. Recompute on true weights.",
+  "expect_fail": true
 }

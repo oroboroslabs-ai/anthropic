@@ -6,28 +6,28 @@
   "scope": "matrix",
   "matrix": "transformer.encoder.layers.0.self_attention.query_key_value.weight",
   "model": "glm-4-9b-4bit",
-  "measurement_domain": "codes",
+  "measurement_domain": "weights",
   "tensors": 1,
   "payload_bytes": 71788,
   "denominators": {
     "fp16_bytes": 18874368,
     "shipped_bytes": 9437184,
-    "vs_fp16": 262.9,
-    "vs_shipped": 131.5
+    "vs_fp16": 262.918,
+    "vs_shipped": 131.459
   },
   "fidelity": {
-    "mean": 0.9654,
-    "median": 0.9654,
-    "min": 0.9654,
-    "max": 0.9654,
-    "below_095": 0,
-    "below_090": 0,
-    "byte_weighted": 0.9654,
+    "mean": 0.3008,
+    "median": 0.3008,
+    "min": 0.3008,
+    "max": 0.3008,
+    "below_095": 1,
+    "below_090": 1,
+    "byte_weighted": 0.3008,
     "code_cos": 0.9654,
     "weight_cos": 0.3008
   },
   "index": "indexes/ocx-2026-12-24-qkv-r16.json",
-  "index_sha256": "071fba78684b384130ba4ffe82952a7dcc04bc1c68d4fa947e81a1f2a0291129",
+  "index_sha256": "e4b679b437c5c09c55cf094f226bb3d4dfe95d3233faced29d87701318ccff83",
   "scripts": [
     {
       "name": "ratio_matrix.py",
@@ -42,5 +42,5 @@
       "suite_sha256": null
     }
   },
-  "note": "Code space 262.9x at code cosine 0.9654; true-weight cosine after dequant 0.3008. Matrix only."
+  "note": "2026-12-24 correction: bytes ratio unchanged. Index cosine moved to true-weight domain (0.3008 after NF4 dequant); code cosine 0.9654 retained above. Physical body rate 262.9x stands."
 }

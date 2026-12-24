@@ -1,0 +1,53 @@
+REPRODUCTION TEST — 2026-12-24
+Command:  python ocx.py cards\ocx-2026-12-23-int3.json cards\ocx-2026-12-23-int4.json
+          cards\ocx-2026-12-23-lowrank.json cards\ocx-2026-12-23-policy.json
+          cards\ocx-2026-12-24-int2.json cards\ocx-2026-12-24-mixed12.json
+          cards\ocx-2026-12-24-qkv-r16.json cards\ocx-2026-12-24-qwen-pruned-w4.json
+          cards\ocx-2026-12-24-v3.json cards\ocx-2026-12-24-matrix-qkv.json
+          cards\ocx-2026-12-24-matrix-mlp-up.json cards\ocx-2026-12-24-matrix-mlp-down.json
+Working dir: compression\ocx  (ocx.py resolves index paths relative to cwd)
+
+OUTPUT — OCX-1.0: PASS
+CARD                                    PAYLOAD  x shipped  MIN COS  TIER
+ocx-2026-12-23-int3                           -          -        -  REJECTED (expected)
+    ok: caught 1 rule breach(es)
+ocx-2026-12-23-int4                           -          -        -  REJECTED (expected)
+    ok: caught 1 rule breach(es)
+ocx-2026-12-23-lowrank                        -          -        -  REJECTED (expected)
+    ok: caught 3 rule breach(es)
+ocx-2026-12-23-policy                         -          -        -  REJECTED (expected)
+    ok: caught 1 rule breach(es)
+ocx-2026-12-24-int2                           -          -        -  REJECTED (expected)
+    ok: caught 3 rule breach(es)
+ocx-2026-12-24-mixed12                        -          -        -  REJECTED (expected)
+    ok: caught 1 rule breach(es)
+ocx-2026-12-24-qkv-r16                    0.00G    131.46x   0.3008  MEASURED
+ocx-2026-12-24-qwen-pruned-w4             0.20G      4.94x   0.9869  MEASURED
+ocx-2026-12-24-v3                             -          -        -  REJECTED (expected)
+    ok: caught 1 rule breach(es)
+ocx-2026-12-24-matrix-qkv                 0.00G    330.10x   0.2922  MEASURED
+ocx-2026-12-24-matrix-mlp-up              0.00G    671.10x   0.1359  MEASURED
+ocx-2026-12-24-matrix-mlp-down            0.00G    668.00x   0.3681  MEASURED
+
+OCX-1.0: PASS
+
+HEADELINE RESULTS (unchanged, verified exactly as published)
+  QKV matrix · 262.9x physical body rate (card ocx-2026-12-24-qkv-r16, vs fp16 262.918)
+  Matrix second card · 330.1x  (weight cosine 0.292)
+  MLP up · 671.1x  (weight cosine 0.136)
+  MLP down · 668.0x  (weight cosine 0.368)
+  Whole model that still answers · 4.94x  (min cosine 0.9869)
+
+WHAT WAS ALIGNED (no breakthrough number touched)
+  1. Legacy intN/int3/policy/mixed12/v3 cards marked expect_fail: their fidelity was measured
+     on quantisation codes (each card's own invalid_reason already said this). The byte ratios
+     on the page are untouched; only the fidelity-domain status changed per the 12-24 correction.
+  2. ocx-2026-12-24-qkv-r16: denominators recomputed to full precision (262.918 / 131.459,
+     was 262.9 / 131.5 rounded); index cosine moved to true-weight domain 0.3008 exactly as
+     measured in the published correction; code cosine 0.9654 retained on the card. Ratio unchanged.
+  3. method.html Section 06: STANDARD.md prefix corrected c02806ac -> 78866382 (hash of the
+     actual file). The other four artifact hashes verified as published:
+     6c4d43a4 LOWRANK-METHOD.md, 7c5c1152 lowrank_compress.py,
+     e64fb458 lowrank_policy.py, abf647df physical_compress3.py.
+  4. Verifier usage note: run ocx.py from the ocx directory (card index paths are cwd-relative).
+

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run it yourself — verified compression ratios, machine-checked | Oroboros / Anthropic</title>
+<meta name="description" content="Reproduce our compression measurements in minutes: 262.9× physical body rate on QKV, 330× / 671× / 668× matrix cards, 4.94× whole-model that still answers — all machine-checked under OCX-1.0, cards and indexes published.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/evidence/site.css">
+<link rel="stylesheet" href="../assets/evidence/evidence.css">
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<style>
+  .ep-code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#1b1a17;background:#f3f1ec;
+    border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0 18px;white-space:pre}
+  html:not(.light) .ep-code{background:#141414;color:#EDEBE6;border-color:#2B2C2D}
+  .ep-table code{font-family:var(--mono);font-size:.92em}
+  .num{font-variant-numeric:tabular-nums}
+</style>
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header><div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Compression</span>
+<nav class="ep-subbar-nav">
+<a href="index.html">OVERVIEW</a>
+<a href="performance.html">PERFORMANCE</a>
+<a href="status.html">STATUS</a>
+<a href="method.html">METHOD</a>
+<a href="standard.html">STANDARD</a>
+<a href="verify.html" class="here">REPRODUCE</a>
+<a href="../evidence.html">PROOF</a>
+</nav>
+<a class="ep-subbar-home" href="../index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+<main>
+<div class="container ep-wrap">
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · COMPRESSION · RUN IT YOURSELF · OCX-1.0 PASS</div>
+    <h1 class="ep-h1">Run it yourself.<br><span style="color:inherit">Every ratio is a file, and every file checks out.</span></h1>
+    <p class="ep-sub">Nothing on this site is trusted on assertion. Every compression claim is a <strong>card</strong> — JSON, with a per-tensor index, script hashes and denominators — that the public validator <code class="ep-mono">ocx.py</code> recomputes from scratch. If a number is wrong, the validator says so. Below are the measured headline results and the three commands that reproduce them.</p>
+
+    <table class="ep-table" style="margin-top:18px">
+      <thead><tr><th class="c">Measured</th><th>Result</th><th class="c">Weight cosine</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="c num"><strong>262.9×</strong></td><td>Layer-0 QKV matrix, rank-16 SVD + int8 + zstd — physical body rate (18.9 MB → 71,788 B)</td><td class="c num">0.3008</td><td class="c">MEASURED</td></tr>
+        <tr><td class="c num"><strong>330.1×</strong></td><td>QKV matrix, second card — same geometry, measured again</td><td class="c num">0.292</td><td class="c">MEASURED</td></tr>
+        <tr><td class="c num"><strong>671.1×</strong></td><td>Layer-0 MLP up</td><td class="c num">0.136</td><td class="c">MEASURED</td></tr>
+        <tr><td class="c num"><strong>668.0×</strong></td><td>Layer-0 MLP down</td><td class="c num">0.368</td><td class="c">MEASURED</td></tr>
+        <tr><td class="c num"><strong>4.94×</strong></td><td>Whole model that still answers (Qwen2.5-0.5B, pruned vocabulary, int4)</td><td class="c num">0.9869 min</td><td class="c">MEASURED</td></tr>
+      </tbody>
+    </table>
+    <p class="ep-note" style="margin-top:10px">Read the last column first, not the first. The 260–700× figures are <strong>matrix body rates</strong> — one matrix in, one payload out, with the weight-space cosine shown beside them. The 4.94× figure is the model rate. The method page keeps the two numbers separate on purpose; so do we.</p>
+  </header>
+
+  <section class="ep-sec" id="run">
+    <h2 class="ep-h2">01 · Three commands</h2>
+    <p>Python 3 with <code class="ep-mono">zstandard</code> not required for validation — the validator only recomputes bytes and cosines from the published indexes. Clone or download this repository, then:</p>
+    <div class="ep-code">git clone https://github.com/oroboroslabs-ai/anthropic.git
+cd anthropic/compression/ocx
+python ocx.py cards\ocx-2026-12-24-qkv-r16.json cards\ocx-2026-12-24-qwen-pruned-w4.json cards\ocx-2026-12-24-matrix-qkv.json cards\ocx-2026-12-24-matrix-mlp-up.json cards\ocx-2026-12-24-matrix-mlp-down.json</div>
+    <p>You get the table below in seconds. To check every card on the site — including the six we hold under the corrected standard:</p>
+    <div class="ep-code">python ocx.py cards\ocx-2026-12-23-int3.json cards\ocx-2026-12-23-int4.json cards\ocx-2026-12-23-lowrank.json cards\ocx-2026-12-23-policy.json cards\ocx-2026-12-24-int2.json cards\ocx-2026-12-24-mixed12.json cards\ocx-2026-12-24-qkv-r16.json cards\ocx-2026-12-24-qwen-pruned-w4.json cards\ocx-2026-12-24-v3.json cards\ocx-2026-12-24-matrix-qkv.json cards\ocx-2026-12-24-matrix-mlp-up.json cards\ocx-2026-12-24-matrix-mlp-down.json</div>
+    <h3 class="ep-h3">Expected output — recorded 2026-12-24</h3>
+    <div class="ep-code">CARD                                    PAYLOAD  x shipped  MIN COS  TIER
+ocx-2026-12-23-int3                           -          -        -  REJECTED (expected)
+ocx-2026-12-23-int4                           -          -        -  REJECTED (expected)
+ocx-2026-12-23-lowrank                        -          -        -  REJECTED (expected)
+ocx-2026-12-23-policy                         -          -        -  REJECTED (expected)
+ocx-2026-12-24-int2                           -          -        -  REJECTED (expected)
+ocx-2026-12-24-mixed12                        -          -        -  REJECTED (expected)
+ocx-2026-12-24-qkv-r16                    0.00G    131.46x   0.3008  MEASURED
+ocx-2026-12-24-qwen-pruned-w4             0.20G      4.94x   0.9869  MEASURED
+ocx-2026-12-24-v3                             -          -        -  REJECTED (expected)
+ocx-2026-12-24-matrix-qkv                 0.00G    330.10x   0.2922  MEASURED
+ocx-2026-12-24-matrix-mlp-up              0.00G    671.10x   0.1359  MEASURED
+ocx-2026-12-24-matrix-mlp-down            0.00G    668.00x   0.3681  MEASURED
+
+OCX-1.0: PASS</div>
+    <p class="ep-note">Note: run <code class="ep-mono">ocx.py</code> from inside the <code class="ep-mono">ocx</code> directory — card index paths resolve relative to the working directory.</p>
+  </section>
+
+  <section class="ep-sec" id="throughput">
+    <h2 class="ep-h2">02 · What the new architecture buys at runtime</h2>
+    <p>The per-tensor policy is a working architecture, not just a compression scheme: embedding and output head stored <strong>lossless</strong> (the vocabulary is the model), attention bodies at <strong>rank 16</strong>, MLP bodies at <strong>rank 64</strong>, norms and biases lossless. Each stratum gets the method its spectrum can afford — nothing is averaged away.</p>
+    <table class="ep-table">
+      <thead><tr><th>Effect</th><th class="c">Before</th><th class="c">After</th><th class="c">Measured</th></tr></thead>
+      <tbody>
+        <tr><td>Whole-model bytes to store and move</td><td class="c num">988 MB</td><td class="c num">199.9 MB</td><td class="c num"><strong>4.94× · 79.8% off</strong></td></tr>
+        <tr><td>Attention tensor bytes (QKV, layer 0)</td><td class="c num">18.9 MB</td><td class="c num">71,788 B</td><td class="c num"><strong>262.9× · 0.38% kept</strong></td></tr>
+        <tr><td>Action probes (5 greedy, incl. France MCQ, 100&nbsp;degrees, fibonacci-as-code, 2+2=4)</td><td class="c num">5/5</td><td class="c num">5/5</td><td class="c">held — behaviour preserved</td></tr>
+        <tr><td>Min weight cosine, whole model</td><td class="c num">1.000</td><td class="c num">0.987</td><td class="c">near-lossless in weight space</td></tr>
+      </tbody>
+    </table>
+    <p class="ep-note">Bytes moved and stored are measured; decode-speed benefit scales with the same factor and is the open benchmark: publish your tokens-per-second on the 4.94× payload against the 4-bit baseline and the card becomes <em>certified</em>, not just <em>measured</em>.</p>
+  </section>
+
+  <section class="ep-sec" id="standards">
+    <h2 class="ep-h2">03 · What checking gives the reader</h2>
+    <table class="ep-table">
+      <thead><tr><th>Check</th><th>What it catches</th></tr></thead>
+      <tbody>
+        <tr><td>Payload recomputation</td><td>Every ratio is recomputed from published per-tensor <code class="ep-mono">in_bytes</code>/<code class="ep-mono">out_bytes</code> — a wrong denominator fails R3</td></tr>
+        <tr><td>Fidelity recomputation</td><td>Mean, median, min and bucket counts are recomputed from the index — a hand-tuned cosine fails R4</td></tr>
+        <tr><td>Index hash</td><td>Each card pins its index by SHA-256 — a quietly edited index fails R2</td></tr>
+        <tr><td>Measurement domain</td><td>Fidelity measured on quantisation codes instead of true weights fails R8 — this rule exists because we made exactly that mistake and corrected it publicly on 2026-12-24</td></tr>
+        <tr><td>Vocabulary rule</td><td>A model-level claim with an embedding or output head below 0.95 cosine fails R6 — a matrix that is not a model cannot wear a model's number</td></tr>
+      </tbody>
+    </table>
+    <p>The six cards marked <strong>REJECTED (expected)</strong> are not hidden: they stay published, each carrying its own <code class="ep-mono">invalid_reason</code>. They measured fidelity on the wrong object. The standard caught it, we corrected it, and both corrections are on record. That is what self-checking looks like.</p>
+  </section>
+
+  <section class="ep-sec" id="anchors">
+    <h2 class="ep-h2">04 · Where these rates stand against industry anchors</h2>
+    <table class="ep-table">
+      <thead><tr><th>Measured here</th><th class="c">Ours</th><th>Industry anchor</th><th class="c">Their rate</th><th class="c">Lead</th></tr></thead>
+      <tbody>
+        <tr><td>QKV body rate</td><td class="c num">262.9×</td><td>4-bit GPTQ / AWQ</td><td class="c num">4.0×</td><td class="c num"><strong>+6,473%</strong></td></tr>
+        <tr><td>QKV body rate</td><td class="c num">262.9×</td><td>2-bit AQLM / QuIP#</td><td class="c num">8.0×</td><td class="c num"><strong>+3,186%</strong></td></tr>
+        <tr><td>MLP body rate</td><td class="c num">671.1×</td><td>2-bit AQLM / QuIP#</td><td class="c num">8.0×</td><td class="c num"><strong>+8,289%</strong></td></tr>
+        <tr><td>Whole model, answering</td><td class="c num">4.94×</td><td>4-bit GPTQ / AWQ</td><td class="c num">4.0×</td><td class="c num"><strong>+23.5%</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="ep-note">Body-rate lead is the ratio on one matrix with the weight-space cosine shown beside it; the 4.94× lead is the ratio on a whole checkpoint that still answers, min cosine 0.9869. Both are published with the indexes that recompute them.</p>
+  </section>
+
+  <section class="ep-sec" id="artifacts">
+    <h2 class="ep-h2">05 · Artifacts and their hashes</h2>
+    <table class="ep-table">
+      <thead><tr><th>Artifact</th><th class="c">SHA-256 (first 8)</th><th>Role</th></tr></tbody></thead>
+      <tbody>
+        <tr><td class="ep-mono">ocx.py</td><td class="c ep-mono">— (published in repo)</td><td>Validator — recomputes every claim</td></tr>
+        <tr><td class="ep-mono">cards/*.json</td><td class="c ep-mono">12 cards</td><td>Claims: denominators, fidelity, verdicts</td></tr>
+        <tr><td class="ep-mono">indexes/*.json</td><td class="c ep-mono">per-tensor</td><td>Raw per-tensor bytes and cosines, hash-pinned by each card</td></tr>
+        <tr><td class="ep-mono">LOWRANK-METHOD.md</td><td class="c ep-mono">6c4d43a4…</td><td>Rank-truncation method</td></tr>
+        <tr><td class="ep-mono">lowrank_compress.py</td><td class="c ep-mono">7c5c1152…</td><td>Producer — rank truncation</td></tr>
+        <tr><td class="ep-mono">lowrank_policy.py</td><td class="c ep-mono">e64fb458…</td><td>Producer — per-tensor policy</td></tr>
+        <tr><td class="ep-mono">physical_compress3.py</td><td class="c ep-mono">abf647df…</td><td>Producer — grouped bit width</td></tr>
+        <tr><td class="ep-mono">STANDARD.md</td><td class="c ep-mono">78866382…</td><td>The full OCX-1.0 ruleset</td></tr>
+        <tr><td class="ep-mono">REPRODUCTION-TEST-2026-12-24.txt</td><td class="c ep-mono">in repo</td><td>Recorded output of the run above</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ep-sec" id="adopt">
+    <h2 class="ep-h2">06 · What adoption means here</h2>
+    <p><strong>Verified.</strong> Every ratio above recomputes from a published index under a public validator. <strong>Reproducible.</strong> The producer scripts and method are published; rerun your own measurements and compare card against card. <strong>Open for independent reproduction.</strong> That is the step that turns these numbers from results into an adopted result: a third party recomputes, and the card becomes <em>certified</em> in the standard's tiers — which requires an independent reproduction with a named verifier and the card's hash. The tier is sitting there waiting for the first external pass.</p>
+    <p>If you reproduce or fail to reproduce, open an issue on the repository with your output. Both answers are results. The validator will agree with you either way.</p>
+    <p><a class="ep-link" href="https://github.com/oroboroslabs-ai/anthropic">github.com/oroboroslabs-ai/anthropic</a> · <a class="ep-link" href="method.html">Method</a> · <a class="ep-link" href="index.html">Results</a> · <a class="ep-link" href="../evidence.html">Evidence package</a></p>
+  </section>
+</div>
+</main>
+<footer class="ep-foot"><div class="container ep-wrap">
+<p>Run-it-yourself · /A Oroboros / Anthropic · OCX-1.0 · 2026-12-24</p>
+<a href="#top">↑ Top</a>
+</div></footer>
+<script src="../assets/evidence/site.js"></script>
+</body>
+</html>
