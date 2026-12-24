@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OCX-1.0 compression claim card",
+  "type": "object",
+  "required": ["ocx_version","id","date","method","scope","tensors","payload_bytes",
+               "denominators","fidelity","index","index_sha256","scripts","verdict"],
+  "properties": {
+    "ocx_version": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^ocx-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"},
+    "date": {"type": "string"},
+    "method": {"type": "string"},
+    "scope": {"enum": ["model", "matrix"]},
+    "matrix": {"type": "string", "description": "required when scope=matrix"},
+    "model": {"type": "string"},
+    "tensors": {"type": "integer", "minimum": 1},
+    "payload_bytes": {"type": "integer", "minimum": 1},
+    "denominators": {
+      "type": "object",
+      "required": ["fp16_bytes","shipped_bytes","vs_fp16","vs_shipped"],
+      "properties": {
+        "fp16_bytes": {"type": "integer"},
+        "shipped_bytes": {"type": "integer"},
+        "vs_fp16": {"type": "number"},
+        "vs_shipped": {"type": "number"}
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "required": ["mean","median","min","below_095","below_090","byte_weighted"],
+      "properties": {
+        "mean": {"type": "number"}, "median": {"type": "number"},
+        "min": {"type": "number"}, "max": {"type": "number"},
+        "below_095": {"type": "integer"}, "below_090": {"type": "integer"},
+        "byte_weighted": {"type": "number"}
+      }
+    },
+    "index": {"type": "string"},
+    "index_sha256": {"type": "string"},
+    "scripts": {"type": "array", "items": {"type": "object",
+      "required": ["name","sha256"], "properties": {"name": {"type": "string"}, "sha256": {"type": "string"}}}},
+    "critical_tensors": {"type": "object", "description": "required when scope=model: embedding and output_head cosine"},
+    "verdict": {
+      "type": "object",
+      "required": ["tier","behaviour"],
+      "properties": {
+        "tier": {"enum": ["measured","viable","certified"]},
+        "behaviour": {"type": "object", "required": ["passed"],
+          "properties": {"passed": {"type": "boolean"}, "suite": {"type": ["string","null"]}, "suite_sha256": {"type": ["string","null"]}}},
+        "reproduction": {"type": "object"}
+      }
+    },
+    "expect_fail": {"type": "boolean"}
+  }
+}

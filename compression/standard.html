@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCX-1.0 — Open Compression Evidence | Oroboros / Anthropic</title>
+<meta name="description" content="OCX-1.0: a living standard for compression claims. Ratio with fidelity, two denominators, a vocabulary rule, and a validator that rejects model-level claims that cannot load.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/evidence/site.css">
+<link rel="stylesheet" href="../assets/evidence/evidence.css">
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<style>
+  .ep-code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#1b1a17;background:#f3f1ec;
+    border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0 18px;white-space:pre}
+  html:not(.light) .ep-code{background:#141414;color:#EDEBE6;border-color:#2B2C2D}
+  .ep-table code{font-family:var(--mono);font-size:.92em}
+  .num{font-variant-numeric:tabular-nums}
+</style>
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header><div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Compression</span>
+<nav class="ep-subbar-nav">
+<a href="index.html">OVERVIEW</a>
+<a href="method.html">METHOD</a>
+<a href="standard.html" class="here">STANDARD</a>
+<a href="../evidence.html">PROOF</a>
+<a href="../core/protocol.html">PROTOCOL</a>
+</nav>
+<a class="ep-subbar-home" href="../index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+<main>
+<div class="container ep-wrap">
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · OCX-1.0 · OPEN COMPRESSION EVIDENCE</div>
+    <h1 class="ep-h1">A living standard<br><span style="color:inherit">for compression claims.</span></h1>
+    <p class="ep-sub">Compression numbers are quoted without their fidelity, their denominator, or their scope. OCX-1.0 makes a claim checkable: every card carries its payload, both denominators, the full fidelity distribution, the index it was computed from, and the script that produced it — and a validator refuses the claims that cannot load a model.</p>
+
+    <table class="ep-control" aria-label="Standard control">
+      <tr><td>Standard</td><td class="ep-mono">OCX-1.0</td></tr>
+      <tr><td>Status</td><td>Published · frozen 2026-12-24 · edits require v1.1</td></tr>
+      <tr><td>Reference implementation</td><td class="ep-mono">ocx.py</td></tr>
+      <tr><td>Schema</td><td class="ep-mono">schema.json</td></tr>
+      <tr><td>Rule</td><td>A ratio is a claim. A claim needs a denominator, a fidelity distribution, and a scope.</td></tr>
+      <tr><td>Enforcement</td><td>Machine: <span class="ep-mono">python ocx.py cards/*.json</span> → PASS / FAIL, exit code</td></tr>
+    </table>
+  </header>
+
+  <div class="ep-layout">
+    <aside class="ep-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <a href="#problem">1 · The claim problem</a>
+      <a href="#defs">2 · Definitions</a>
+      <a href="#tiers">3 · Tiers</a>
+      <a href="#fields">4 · Required fields</a>
+      <a href="#rules">5 · Rules</a>
+      <a href="#ref">6 · Reference implementation</a>
+      <a href="#best">7 · Highest viable today</a>
+      <a href="#living">8 · Living standard</a>
+      <a href="index.html">Results →</a>
+    </aside>
+
+    <div>
+      <section class="ep-sec" id="problem">
+        <h2 class="ep-h2"><span class="ep-num">01</span>The claim problem</h2>
+        <p class="ep-p ep-lead">“277×” is a true statement about one matrix and a false statement about a model. The industry quotes the first and sells the second. There is no rule that separates them, so every claim has to be re-derived by hand — or not at all.</p>
+        <p class="ep-p">OCX-1.0 supplies the rule. It does not rate methods, choose algorithms, or reward large numbers. It defines what a compression claim must contain to be checkable, and it rejects the ones that describe a payload nobody can load.</p>
+        <div class="ep-callout"><strong>The vocabulary rule.</strong> A model-level claim requires that the embedding and the output head reconstruct above cosine 0.95. They are the vocabulary; below that floor the payload is a file, not a model. Rank-16 truncation sends the embedding to 0.18 — and no ratio, however large, survives that.</div>
+      </section>
+
+      <section class="ep-sec" id="defs">
+        <h2 class="ep-h2"><span class="ep-num">02</span>Definitions</h2>
+        <table class="ep-table">
+          <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Payload</strong></td><td>Total bytes written after compression, measured on disk — not estimated from bits per weight.</td></tr>
+            <tr><td><strong>Denominator</strong></td><td>What the ratio is against. Two are required: fp16 bytes of the dequantised weights, and the model as shipped. One denominator is a marketing choice.</td></tr>
+            <tr><td><strong>Fidelity set</strong></td><td>Per-tensor cosine similarity after reconstruction: mean, median, minimum, count below 0.95, count below 0.90, and a byte-weighted mean.</td></tr>
+            <tr><td><strong>Matrix-level</strong></td><td>A ratio over one tensor or a named set. May not be quoted as a model ratio.</td></tr>
+            <tr><td><strong>Model-level</strong></td><td>A ratio over a complete, loadable model. Requires the vocabulary rule and a behaviour record for anything above MEASURED.</td></tr>
+            <tr><td><strong>Vocabulary rule</strong></td><td>Embedding and output head cosine ≥ 0.95 at model scope.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ep-sec" id="tiers">
+        <h2 class="ep-h2"><span class="ep-num">03</span>Tiers</h2>
+        <table class="ep-table">
+          <thead><tr><th>Tier</th><th>Gate</th><th>May be called</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">MEASURED</td><td>Card validates: payload, both denominators, fidelity recomputed from the index, hashes match, scope honest.</td><td>“measured”</td></tr>
+            <tr><td class="ep-mono">VIABLE</td><td>MEASURED plus a behaviour suite run on the reconstructed model, with the suite named and hashed.</td><td>“viable”</td></tr>
+            <tr><td class="ep-mono">CERTIFIED</td><td>VIABLE plus independent reproduction by a second party, with the reproduced card hash.</td><td>“certified”</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Tiers do not rank ratios. A 3× VIABLE card outranks a 47× MEASURED card, because the second one has not been shown to run.</p>
+      </section>
+
+      <section class="ep-sec" id="fields">
+        <h2 class="ep-h2"><span class="ep-num">04</span>Required fields</h2>
+        <pre class="ep-code">{
+  "ocx_version": "1.0",
+  "id": "ocx-YYYY-MM-DD-name",
+  "date": "YYYY-MM-DD",
+  "method": "what was done, in one line",
+  "scope": "model | matrix",
+  "matrix": "tensor name — required when scope=matrix",
+  "tensors": 1084,
+  "payload_bytes": 1702155979,
+  "denominators": { "fp16_bytes": ..., "shipped_bytes": ...,
+                    "vs_fp16": 6.403, "vs_shipped": 3.933 },
+  "fidelity": { "mean": 0.984, "median": 0.989, "min": 0.905,
+                "below_095": 79, "below_090": 0, "byte_weighted": 0.99 },
+  "index": "indexes/…json",
+  "index_sha256": "…",
+  "scripts": [ { "name": "…py", "sha256": "…" } ],
+  "critical_tensors": { "embedding": 0.976, "output_head": 0.974 },
+  "verdict": { "tier": "measured",
+               "behaviour": { "passed": false, "suite": null, "suite_sha256": null } }
+}</pre>
+      </section>
+
+      <section class="ep-sec" id="rules">
+        <h2 class="ep-h2"><span class="ep-num">05</span>Rules</h2>
+        <table class="ep-table">
+          <thead><tr><th class="c">Rule</th><th>Requirement</th><th class="c">Check</th></tr></thead>
+          <tbody>
+            <tr><td class="c ep-mono">R1</td><td>Required fields present; version exact; scope declared; matrix cards name the tensor.</td><td class="c">structural</td></tr>
+            <tr><td class="c ep-mono">R2</td><td><span class="ep-mono">payload_bytes</span> equals the sum of index output bytes; tensor count matches; index hash matches.</td><td class="c">exact</td></tr>
+            <tr><td class="c ep-mono">R3</td><td>Both denominators recompute from the payload within 0.01.</td><td class="c">numeric</td></tr>
+            <tr><td class="c ep-mono">R4</td><td>All six fidelity statistics recompute from the index within 5×10⁻⁴.</td><td class="c">numeric</td></tr>
+            <tr><td class="c ep-mono">R5</td><td>Scope is honest: a matrix-level ratio may not be presented as model-level.</td><td class="c">scope</td></tr>
+            <tr><td class="c ep-mono">R6</td><td>Model scope requires embedding and output head cosine ≥ 0.95 — the vocabulary rule.</td><td class="c">gate</td></tr>
+            <tr><td class="c ep-mono">R7</td><td>Tier gates: VIABLE needs a hashed behaviour pass; CERTIFIED needs a named independent reproduction and card hash.</td><td class="c">gate</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">R2–R4 are the ones that matter. They turn “trust me” into arithmetic: the card cannot state a payload, a ratio, or a fidelity that the index does not support.</p>
+      </section>
+
+      <section class="ep-sec" id="ref">
+        <h2 class="ep-h2"><span class="ep-num">06</span>Reference implementation</h2>
+        <pre class="ep-code">python ocx.py cards/*.json
+
+CARD                                PAYLOAD  x shipped  MIN COS  TIER
+ocx-2026-12-23-int3                   1.70G      3.93x   0.9054  MEASURED
+ocx-2026-12-23-int4                   5.32G      1.26x   0.9671  MEASURED
+ocx-2026-12-23-lowrank                    -          -        -  REJECTED (expected)
+    ok: caught 2 rule breach(es)
+ocx-2026-12-23-policy                 2.09G      3.21x   0.8986  MEASURED
+
+OCX-1.0: PASS</pre>
+        <p class="ep-p">The rejection is the point. The rank-16 card reports 47× and fails R6 on both vocabulary tensors — exactly the claim the standard exists to stop.</p>
+        <table class="ep-table">
+          <thead><tr><th>Artifact</th><th class="c">SHA‑256</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">ocx.py</td><td class="c ep-mono">f9abfcde…</td></tr>
+            <tr><td class="ep-mono">schema.json</td><td class="c ep-mono">8f8280d7…</td></tr>
+            <tr><td class="ep-mono">cards/ (4)</td><td class="c ep-mono">indexes/ (4)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ep-sec" id="best">
+        <h2 class="ep-h2"><span class="ep-num">07</span>Highest viable today</h2>
+        <table class="ep-table">
+          <thead><tr><th>Configuration</th><th class="c">Payload</th><th class="c">vs shipped</th><th class="c">Min cos</th><th class="c">Tier</th></tr></thead>
+          <tbody>
+            <tr><td>int3 group‑64 + zstd</td><td class="c num">1.70 GB</td><td class="c num"><strong>3.93×</strong></td><td class="c num">0.905</td><td class="c">MEASURED</td></tr>
+            <tr><td>policy v2 (lossless vocabulary)</td><td class="c num">2.09 GB</td><td class="c num">3.21×</td><td class="c num">0.899</td><td class="c">MEASURED</td></tr>
+            <tr><td>int4 group‑64 + zstd</td><td class="c num">5.32 GB</td><td class="c num">1.26×</td><td class="c num">0.967</td><td class="c">MEASURED</td></tr>
+          </tbody>
+        </table>
+        <div class="ep-callout warn"><strong>Nothing is VIABLE yet.</strong> No reconstructed model has run a behaviour suite. The highest measured model-level compression is 3.93× at minimum cosine 0.905; the highest that is VIABLE is undefined until that run exists. The standard says so on the card, which is the whole point of the tier.</div>
+      </section>
+
+      <section class="ep-sec" id="living">
+        <h2 class="ep-h2"><span class="ep-num">08</span>Living standard</h2>
+        <p class="ep-p">OCX-1.0 is frozen. Any change to a rule, a required field, or a threshold is v1.1, with the previous version kept available and its cards still valid under it. A standard that edits itself silently is not a standard.</p>
+        <ul class="ep-ul">
+          <li><strong>Add a card</strong> — generate the index, compute the statistics, hash both, run <span class="ep-mono">ocx.py</span>. A card that fails is published as a negative control, not deleted.</li>
+          <li><strong>Propose a rule</strong> — state the failure mode it catches, the card that currently passes but should not, and the check that catches it without rejecting an honest card.</li>
+          <li><strong>Certify</strong> — reproduce a VIABLE card on separate hardware, publish the reproduced card hash.</li>
+        </ul>
+        <p class="ep-p ep-small">The standard is useful only if it can reject its own authors. It already rejects one of theirs: the 47× card, with its 0.18 embedding, is in the repository as a negative control.</p>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site">
+    <div class="container frow">
+        <p>OCX-1.0 · Open Compression Evidence · /A Oroboros <span class="foth">/ Anthropic</span></p>
+        <div class="flinks">
+            <a href="index.html">Results</a>
+            <a href="method.html">Method</a>
+            <a href="../evidence.html">Evidence</a>
+            <a href="../core/protocol.html">Protocol</a>
+        </div>
+        <p>ratio with fidelity · two denominators · vocabulary rule · machine-checked</p>
+    </div>
+</footer>
+
+<a href="#top" class="ep-top" aria-label="Back to top">↑ Top</a>
+<script src="../assets/evidence/app.js"></script>
+</body>
+</html>

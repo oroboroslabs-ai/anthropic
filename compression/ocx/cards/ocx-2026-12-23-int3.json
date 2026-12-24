@@ -1,0 +1,45 @@
+{
+  "ocx_version": "1.0",
+  "id": "ocx-2026-12-23-int3",
+  "date": "2026-12-23",
+  "method": "int3 group-64 + zstd-9",
+  "scope": "model",
+  "model": "glm-4-9b-4bit",
+  "tensors": 1084,
+  "payload_bytes": 1702155979,
+  "denominators": {
+    "fp16_bytes": 10898054458,
+    "shipped_bytes": 6695645472,
+    "vs_fp16": 6.403,
+    "vs_shipped": 3.934
+  },
+  "fidelity": {
+    "mean": 0.983982,
+    "median": 0.989428,
+    "min": 0.90539,
+    "max": 0.999381,
+    "below_095": 79,
+    "below_090": 0,
+    "byte_weighted": 0.985787
+  },
+  "index": "indexes/ocx-2026-12-23-int3.json",
+  "index_sha256": "1d36a1fee26e75c5ed53dcc59ec5829d4210d0954c0ccb3ad46faf6624e20e73",
+  "scripts": [
+    {
+      "name": "physical_compress3.py",
+      "sha256": "abf647df5418d676de8381e1e1cf170d3be96590d43be534bd8c0f81f972168d"
+    }
+  ],
+  "verdict": {
+    "tier": "measured",
+    "behaviour": {
+      "passed": false,
+      "suite": null,
+      "suite_sha256": null
+    }
+  },
+  "critical_tensors": {
+    "embedding": 0.975848,
+    "output_head": 0.974361
+  }
+}

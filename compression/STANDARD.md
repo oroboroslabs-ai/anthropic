@@ -104,5 +104,6 @@ at 0.900. Rank truncation is the wrong tool for this model.
 
 - Results: https://oroboroslabs-ai.github.io/anthropic/compression/
 - Method: https://oroboroslabs-ai.github.io/anthropic/compression/method.html
+- Standard: https://oroboroslabs-ai.github.io/anthropic/compression/standard.html
 - Evidence: https://oroboroslabs-ai.github.io/anthropic/evidence.html
 - Protocol: https://oroboroslabs-ai.github.io/anthropic/core/protocol.html
