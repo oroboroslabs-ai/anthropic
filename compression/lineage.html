@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provenance for the golden library — lineage, strata, transport | Oroboros / Anthropic</title>
+<meta name="description" content="A companion theory to community auto-formalization efforts: dated artifact lineage for definitions, layered strata addressing for library memory, and measured transport ratios for shipping the library. Three technologies, dates and hashes, machine-checked where measured.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/evidence/site.css">
+<link rel="stylesheet" href="../assets/evidence/evidence.css">
+<link rel="stylesheet" href="../assets/evidence/site-bw.css">
+<style>
+  .ep-code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#1b1a17;background:#f3f1ec;
+    border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0 18px;white-space:pre}
+  html:not(.light) .ep-code{background:#141414;color:#EDEBE6;border-color:#2B2C2D}
+  .ep-table code{font-family:var(--mono);font-size:.92em}
+  .num{font-variant-numeric:tabular-nums}
+</style>
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="../index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header>
+<div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Golden library</span>
+<nav class="ep-subbar-nav">
+<a href="index.html">OVERVIEW</a>
+<a href="verify.html">REPRODUCE</a>
+<a href="lineage.html" class="here">LINEAGE</a>
+<a href="../evidence.html">PROOF</a>
+</nav>
+<a class="ep-subbar-home" href="../index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+<main>
+<div class="container ep-wrap">
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · COMPANION THEORY · CAPABILITY LEVEL ONLY</div>
+    <h1 class="ep-h1">Provenance for the<br><span style="color:inherit">golden library.</span></h1>
+    <p class="ep-sub">The auto-formalization projects now building shared mathematics libraries — a cataloger, an author, a referee, an auditor, a tribunal, a conductor — have solved most of a library. Three things are still missing from every library announced to date. They are not new mathematics. They are provenance: <strong>when</strong> each notion entered, <strong>where</strong> it lives in the dependency structure, and <strong>how</strong> the finished library moves. Each has a working implementation and a published record here, dated before the current library-building wave.</p>
+
+    <table class="ep-table" style="margin-top:18px">
+      <thead><tr><th class="c">Gap</th><th>Companion theory</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>History</td><td><strong>Artifact lineage</strong> — a dated, hash-pinned chain for every definition, statement and proof, pinned clause-by-clause to its antecedent in the literature</td><td><a href="../evidence.html">Evidence package OA-EP-2026-12-21</a>: dated artifacts from 2025-11-28, SHA-256 manifest, archive-relative exhibits</td></tr>
+        <tr><td>Memory</td><td><strong>Strata addressing</strong> — layered library memory: doctrine layer, precedent layer, working layer; each notion in exactly one layer, every layer addressable and auditable alone</td><td>Strata runtime record, 257 addressable layers (private line, declared; the addressing pattern is reproducible from the standard below)</td></tr>
+        <tr><td>Transport</td><td><strong>Measured transport</strong> — the library must ship: full-model payloads, body rates, and the public validator that recomputes every ratio</td><td><a href="verify.html">Run it yourself</a>: 262.9× body rate · 330.1× / 671.1× / 668.0× matrix cards · 4.94× whole model · OCX-1.0: PASS</td></tr>
+      </tbody>
+    </table>
+  </header>
+
+  <section class="ep-sec" id="lineage">
+    <h2 class="ep-h2">01 · Lineage: a faithfulness score says <em>right now</em>; lineage says <em>since when</em></h2>
+    <p>A faithfulness score is a snapshot. It is recomputed each time and can drift undetected between audits — the very drift the best current pipeline catches semantically, after the fact. Lineage replaces the single number with a chain:</p>
+    <div class="ep-code">notion := {
+  antecedent   : passage in the literature, cited clause by clause
+  entered      : date first deposited, with the library revision
+  superseded   : previous version(s) this notion replaces, by hash
+  tests        : cataloger's held-back tests, hash-pinned
+  verdicts     : each tribunal ruling, by date, by judge, incumbent-blind
+}</div>
+    <p>Under lineage, the question "did this definition mean in March what it means today?" is a hash comparison, not a semantic audit. The tribunal's incumbent-blind rulings, the referee's planted errors, and the auditor's repair orders all become entries in one immutable chain — which means an independent reader can audit the library's <em>history</em> without reading its Lean at all. The cobordism hypothesis took 15,661 lines of pedestal before its statement; a lineage entry takes one line to name everything that pedestal relied on, and 20 years of definitions behind it, each with its own date.</p>
+  </section>
+
+  <section class="ep-sec" id="strata">
+    <h2 class="ep-h2">02 · Strata: the library's memory has geometry</h2>
+    <p>The current orchestration flattens the dependency structure into an import graph plus a linear sum of scores, capped by <code class="ep-mono">min(a,b)</code>. That is a work allocation, not a memory model. Strata addressing gives the library memory layers:</p>
+    <table class="ep-table">
+      <thead><tr><th>Layer</th><th>Holds</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>Doctrine stratum</td><td>Foundational definitions — the ones every module inherits</td><td>locked on entry; change by tribunal only, with lineage entry</td></tr>
+        <tr><td>Precedent stratum</td><td>Landmark theorems and the 20-year pedestal stacks beneath them</td><td>pinned to antecedents; supersede by hash, never overwrite</td></tr>
+        <tr><td>Working stratum</td><td>In-flight proofs, planted errors, held-back tests in play</td><td>mutable; every mutation logged into the lineage chain</td></tr>
+        <tr><td>Transport stratum</td><td>Payloads, cards, indexes, manifests — the library as shipped</td><td>append-only, ratio- and hash-measured</td></tr>
+      </tbody>
+    </table>
+    <p>The conductor's score already points the swarm where the evidence is thinnest. Strata tell it <em>which kind of thin</em>: a doctrine-layer wobble outranks a working-layer gap by definition, not by a tuned weight. The 20-year-old lesson from the cobordism hypothesis is that definitions are not way-markers — in a golden library, the pedestal <em>is</em> the architecture. Layering is how you pay the pedestal the respect the field's own history proves it needs.</p>
+  </section>
+
+  <section class="ep-sec" id="transport">
+    <h2 class="ep-h2">03 · Transport: a library nobody can carry is a library nobody adopts</h2>
+    <p>A golden library of all mathematics will be measured in gigabytes of Lean and its indexes. Compression determines whether it fits in a clone, a cache, a cold-archive tier or a peer-to-peer mirror of a journal overlay. Ours is the transport record, already public and machine-checked:</p>
+    <table class="ep-table">
+      <thead><tr><th>Ratio</th><th>What was measured</th><th class="c">Card</th></tr></thead>
+      <tbody>
+        <tr><td class="c num"><strong>262.9×</strong></td><td>Layer-0 QKV matrix, rank-16 SVD + int8 + zstd — 18.9 MB → 71,788 B, weight cosine 0.3008</td><td class="c ep-mono">ocx-2026-12-24-qkv-r16</td></tr>
+        <tr><td class="c num"><strong>330.1× · 671.1× · 668.0×</strong></td><td>Second QKV card · MLP up · MLP down — same geometry, measured again</td><td class="c ep-mono">ocx-2026-12-24-matrix-*</td></tr>
+        <tr><td class="c num"><strong>4.94×</strong></td><td>Whole model that still answers — 988 MB → 199.9 MB, min cosine 0.9869, 5/5 action probes held</td><td class="c ep-mono">ocx-2026-12-24-qwen-pruned-w4</td></tr>
+      </tbody>
+    </table>
+    <p>Every card recomputes under the public validator — clone the repository, run <code class="ep-mono">python ocx.py</code>, and the table either reproduces or the standard says so. The same validator discipline that audits compression cards is offered to the library: cards for definitions, indexes for tests, hashes for verdicts. The transport stratum is where that discipline already lives.</p>
+  </section>
+
+  <section class="ep-sec" id="offer">
+    <h2 class="ep-h2">04 · What is being offered</h2>
+    <p>Not a competing library, and not a criticism of the collaborations doing the building — the cataloger/author/referee/auditor division of labor is sound, and the kernel is the right anchor. The offer is the three missing subsystems, in the order the community will need them:</p>
+    <table class="ep-table">
+      <thead><tr><th class="c">Order</th><th>Need</th><th>Companion</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td>Definitions will drift between audits</td><td>Lineage — the chain, hashes, tribunal record; spec below is deliberately small enough to re-implement from this page alone</td></tr>
+        <tr><td class="c">2</td><td>The pedestal will grow past flat memory</td><td>Strata — layered addressing with locked doctrine and hash-only supersession</td></tr>
+        <tr><td class="c">3</td><td>The library must move</td><td>Transport — measured payloads and the public validator, already running</td></tr>
+      </tbody>
+    </table>
+    <p class="ep-note">Capability level only. No implementation detail beyond what is published; no personal data; no machine paths. Dates are file-based and establish sequence, not priority. The compression claims are the only measured rows and reproduce under <code class="ep-mono">ocx.py</code>; lineage and strata are stated as standards for others to adopt and audit on their own libraries.</p>
+    <p><a class="ep-link" href="verify.html">Run the validator →</a> · <a class="ep-link" href="index.html">Compression results →</a> · <a class="ep-link" href="../evidence.html">Evidence package →</a></p>
+  </section>
+</div>
+</main>
+<footer class="ep-foot"><div class="container ep-wrap">
+<p>Provenance for the golden library · /A Oroboros / Anthropic · 2026-12-24</p>
+<a href="#top">↑ Top</a>
+</div></footer>
+<script src="../assets/evidence/app.js"></script>
+</body>
+</html>
