@@ -104,8 +104,49 @@
     <p>Every card recomputes under the public validator — clone the repository, run <code class="ep-mono">python ocx.py</code>, and the table either reproduces or the standard says so. The same validator discipline that audits compression cards is offered to the library: cards for definitions, indexes for tests, hashes for verdicts. The transport stratum is where that discipline already lives.</p>
   </section>
 
+  <section class="ep-sec" id="map">
+    <h2 class="ep-h2">04 · The strata map</h2>
+    <p>Layered library memory, drawn: four strata address the same library, each auditable alone. Everything above is held up by the layer beneath it, and every arrow carries a date and a hash.</p>
+    <svg width="100%" viewBox="0 0 1000 560" style="font-family:Inter,sans-serif;max-width:960px">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97757"/></marker>
+      </defs>
+      <!-- transport -->
+      <rect x="60" y="20" width="880" height="88" rx="10" fill="none" stroke="#D97757" stroke-width="2"/>
+      <text x="82" y="52" font-size="20" font-weight="700" fill="#1b1a17">T · TRANSPORT STRATUM</text>
+      <text x="82" y="80" font-size="15" fill="#6b675f">payloads · measurement cards · per-tensor indexes · manifests — append-only, hash- and ratio-measured</text>
+      <!-- working -->
+      <rect x="60" y="140" width="880" height="88" rx="10" fill="none" stroke="#113359" stroke-width="2"/>
+      <text x="82" y="172" font-size="20" font-weight="700" fill="#1b1a17">W · WORKING STRATUM</text>
+      <text x="82" y="200" font-size="15" fill="#6b675f">in-flight proofs · planted errors · held-back tests — every mutation logged to the lineage chain</text>
+      <!-- precedent -->
+      <rect x="60" y="260" width="880" height="88" rx="10" fill="none" stroke="#113359" stroke-width="2"/>
+      <text x="82" y="292" font-size="20" font-weight="700" fill="#1b1a17">P · PRECEDENT STRATUM</text>
+      <text x="82" y="320" font-size="15" fill="#6b675f">landmark theorems and pedestal stacks — e.g. the 15,661-line cobordism pedestal, 20 years, pinned to antecedents</text>
+      <!-- doctrine -->
+      <rect x="60" y="380" width="880" height="88" rx="10" fill="none" stroke="#1b1a17" stroke-width="2.5"/>
+      <text x="82" y="412" font-size="20" font-weight="700" fill="#1b1a17">D · DOCTRINE STRATUM</text>
+      <text x="82" y="440" font-size="15" fill="#6b675f">foundational definitions — locked on entry; change by tribunal only, with a lineage entry</text>
+      <!-- arrows upward -->
+      <g stroke="#D97757" stroke-width="2.5">
+        <line x1="330" y1="468" x2="330" y2="352" marker-end="url(#arr)"/>
+        <line x1="500" y1="348" x2="500" y2="232" marker-end="url(#arr)"/>
+        <line x1="670" y1="228" x2="670" y2="112" marker-end="url(#arr)"/>
+      </g>
+      <g font-size="13" fill="#6b675f">
+        <text x="340" y="416">each arrow: date + SHA-256</text>
+        <text x="510" y="296">pinned to antecedents</text>
+        <text x="680" y="176">verified against locked doctrine</text>
+      </g>
+      <!-- side audit ruler -->
+      <rect x="944" y="20" width="16" height="448" rx="6" fill="#141414"/>
+      <text x="952" y="248" font-size="12" fill="#EDEBE6" writing-mode="tb" letter-spacing="4">AUDIT BY LAYER · 257 ADDRESSES</text>
+      <text x="82" y="520" font-size="15" fill="#6b675f">A doctrine wobble outranks a working-layer gap by definition — the conductor points the swarm where the evidence is thinnest; the strata tell it which kind of thin.</text>
+    </svg>
+  </section>
+
   <section class="ep-sec" id="offer">
-    <h2 class="ep-h2">04 · What is being offered</h2>
+    <h2 class="ep-h2">06 · What is being offered</h2>
     <p>Not a competing library, and not a criticism of the collaborations doing the building — the cataloger/author/referee/auditor division of labor is sound, and the kernel is the right anchor. The offer is the three missing subsystems, in the order the community will need them:</p>
     <table class="ep-table">
       <thead><tr><th class="c">Order</th><th>Need</th><th>Companion</th></tr></thead>
