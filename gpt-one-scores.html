@@ -79,6 +79,17 @@ hash-stamped record.</p>
 <tr><td><strong>Composite (frozen suite)</strong></td><td><strong>78.3% (36/46)</strong></td><td>Published as measured</td></tr>
 </table>
 
+<h2>CWE × SWE — side by side</h2>
+<table>
+<tr><th></th><th>CWE-Bench</th><th>SWE-Bench</th></tr>
+<tr><td><strong>Framework</strong></td><td>Frozen quiz harness — question in, fix described, official strict/bridge match</td><td>Official run — model writes a real patch, repos build, tests execute, run validated (<code>oracle.exe</code>)</td></tr>
+<tr><td><strong>Dataset</strong></td><td>CWE fixed-ten (seed 1272)</td><td>SWE-bench Verified · 10 instances (astropy / django)</td></tr>
+<tr><td><strong>Score</strong></td><td><strong>4/10 strict · 5/10 bridge</strong> (repeat: 4 bridge) — highest strict of every fleet unit measured in quiz mode</td><td><strong>RUN IN PROGRESS</strong> — 4/10 patches generated at time of posting; scoring follows automatically (Docker harness + oracle validation)</td></tr>
+<tr><td><strong>Status</strong></td><td>MEASURED — quiz-mode reading; run-validated CWE is the aligned successor</td><td>MEASURED WHEN COMPLETE — no number posted until the harness returns it</td></tr>
+</table>
+<p>The distinction that matters: the quiz asks <em>how</em> a vulnerability is fixed; the official run asks the model to <em>fix it in a real repository</em> and lets the tests decide.
+The quiz number is kept because it was measured — the run-validated number will sit beside it the moment it exists.</p>
+
 <h2>The record</h2>
 <table>
 <tr><th>Artifact</th><th>Hash</th></tr>
