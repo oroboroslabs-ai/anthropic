@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidence II — Built, then used | /A OROBOROS / ANTHROPIC</title>
+<meta name="description" content="Public-release evidence package: dated precedence, functional comparison, verified original, and the field-model analysis. Capability level; no personal data or machine paths.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/evidence/site.css">
+<link rel="stylesheet" href="assets/evidence/evidence.css">
+<link rel="stylesheet" href="assets/evidence/site-bw.css">
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+<style>
+.ep-figure svg{width:100%;height:auto;display:block;border:1px solid var(--border);background:var(--bg-secondary)}
+.legend{display:flex;gap:18px;margin:8px 0 0;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.sw{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<nav>
+<a href="index.html" data-k="harness">HARNESS</a>
+<a href="harness.html" data-k="free">FREE</a>
+<a href="set/harness.html" data-k="pro">PRO</a>
+<a href="glasswing/" data-k="glasswing">GLASSWING</a>
+<a href="huggingface.html" data-k="huggingface">HUGGINGFACE</a>
+<a href="all-services.html" data-k="services">SERVICES</a>
+<a href="cli.html" data-k="cli">CLI</a>
+<a href="claude-communications/" data-k="comms">CLAUDE COMMS</a>
+<a href="chat-anthropic.html" data-k="chat">CHAT</a>
+<a href="claude-desktop.html" data-k="desktop">CLAUDE DESKTOP</a>
+<a href="evidence.html" data-k="evidence">EVIDENCE</a>
+<a href="evidence-ii.html" class="here" data-k="evidence-ii">EVIDENCE II</a>
+<a href="nanites.html" data-k="nanites">NANITES</a>
+<a href="glasswing/nanite-sim.html" data-k="nanite-sim">NANITE SIM</a>
+<a href="gpt-one-scores.html" data-k="scores">BENCHMARKS</a>
+<a href="gpt-one-si.html" data-k="si">GPT ONE — SI</a>
+<a href="tacops.html" data-k="tacops">TACOPS</a>
+<a href="nanite-medical-scientific-research.html" data-k="nanites">NANITE SCIENTIFIC AND MEDICAL RESEARCH</a>
+</nav>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header>
+
+<div style="background:#04061a;border-bottom:1px solid #2a3654;padding:10px 20px;
+font:600 11px 'Source Code Pro',monospace;letter-spacing:.12em;color:#9aa3b2;text-align:center">
+GPT ONE · SI-CLASS, MEASURED — classification documented, not asserted by the system itself ·
+SWE-bench Verified 5/10 resolved (5/5 of patches produced passed) · AES-1.0 95% ·
+CWE 5/10 strict · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none">DOSSIER</a> ·
+<a href="gpt-one-scores.html" style="color:#d97757;text-decoration:none">BENCHMARKS</a>
+</div>
+
+<div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Documents</span>
+<nav class="ep-subbar-nav">
+<a href="core/index.html">CORE</a>
+<a href="evidence.html">EVIDENCE</a>
+<a href="evidence-ii.html" class="here">EVIDENCE II</a>
+<a href="core/protocol.html">PROTOCOL</a>
+<a href="case/self-healing.html">SELF-HEALING</a>
+<a href="case/self-improvement.html">SELF-IMPROVEMENT</a>
+<a href="case/replication.html">REPLICATION</a>
+<a href="case/ai-building.html">AI→AI</a>
+<a href="case/claim-record.html">RECORD</a>
+</nav>
+<a class="ep-subbar-home" href="index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+
+
+<main>
+<div class="container ep-wrap">
+  <header class="ep-doc">
+    <div class="ep-kicker">Oroboros / Anthropic · Document OA-EC-2026-12-26 · Chart record of Incident I</div>
+    <h1 class="ep-h1">Evidence chain.<br>Built, then used. <span style="color:var(--accent)">Side by side.</span></h1>
+    <p class="ep-sub">The dates on <a href="https://oroboroslabs-ai.github.io/anthropic/incident-one.html">Incident I</a> and the lead table on the evidence package, drawn as charts. Coral is when the record says it was built. Navy is when the record says it was leaked, captured, or disclosed.</p>
+    <table class="ep-control">
+      <tr><td>Document ID</td><td class="ep-mono">OA-EC-2026-12-26</td></tr>
+      <tr><td>Source pages</td><td>incident-one.html · evidence.html · both on gh-pages</td></tr>
+      <tr><td>What is plotted</td><td>Only dates printed on those two pages. No date was added.</td></tr>
+      <tr><td>Page file added</td><td class="ep-mono">incident-one.html · commit 6b42bbf · 2026-12-21T10:33:59Z</td></tr>
+      <tr><td>Limit</td><td>Sequence. The live page says dates are not a legal finding, and a chat line is not exfiltration by itself.</td></tr>
+    </table>
+    <div class="ep-banner">
+      <span><b>Coral</b> built</span>
+      <span><b style="color:#113359">Navy</b> used</span>
+      <span>Leak day 2026-03-31</span>
+      <span>Disclosure close 2026-12-18</span>
+    </div>
+  </header>
+
+  <div class="ep-layout">
+    <aside class="ep-toc">
+      <h2>Contents</h2>
+      <a href="#scale">1 · Scale</a>
+      <a href="#axis">2 · One axis</a>
+      <a href="#pairs">3 · Built beside the leak</a>
+      <a href="#incidents">4 · Three incidents</a>
+      <a href="#features">5 · Feature leads</a>
+      <a href="#tables">6 · The same numbers</a>
+      <a href="#limits">7 · Limits</a>
+    </aside>
+    <div>
+      <section class="ep-sec" id="scale">
+        <h2 class="ep-h2"><span class="ep-num">01</span>Scale</h2>
+        <div class="ep-cards">
+          <div class="ep-card"><div class="n">1,906</div><div class="t">files in the verified extraction</div></div>
+          <div class="ep-card"><div class="n">515,029</div><div class="t">lines · the exact recount</div></div>
+          <div class="ep-card"><div class="n">116d</div><div class="t">Core-Q guide before the leak</div></div>
+          <div class="ep-card"><div class="n">4d</div><div class="t">second build before the leak</div></div>
+        </div>
+        <p class="ep-p ep-lead">Incident I dates the source-map exposure at 31 March 2026. The five rows before that date are the builds. Everything after that date is use, capture, release, or a later disclosure.</p>
+      </section>
+
+      <section class="ep-sec" id="axis">
+        <h2 class="ep-h2"><span class="ep-num">02</span>One axis</h2>
+        <p class="ep-p">Both lanes share the calendar from 1 December 2025 to 21 December 2026. The dashed line is the leak.</p>
+        <figure class="ep-figure">
+          <svg viewBox="0 0 980 168" role="img" aria-label="Timeline of build dates and later field dates">
+<rect width="100%" height="100%" fill="#F7F7F5"/>
+<text x="28" y="22" fill="#878787" font-family="Source Code Pro, monospace" font-size="11" letter-spacing="1.2">FIGURE 1  ·  ONE AXIS</text>
+<line x1="28" y1="78" x2="952" y2="78" stroke="#E4E2DC" stroke-width="1"/>
+<line x1="28" y1="118" x2="952" y2="118" stroke="#E4E2DC" stroke-width="1"/>
+<text x="28" y="68" fill="#D97757" font-family="Inter, sans-serif" font-size="11" font-weight="600">BUILT</text>
+<text x="28" y="108" fill="#113359" font-family="Inter, sans-serif" font-size="11" font-weight="600">USED</text>
+<line x1="28.0" y1="132" x2="28.0" y2="138" stroke="#878787"/>
+<text x="28.0" y="154" text-anchor="middle" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">Dec 2025</text>
+<line x1="316.0" y1="132" x2="316.0" y2="138" stroke="#878787"/>
+<text x="316.0" y="154" text-anchor="middle" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">31 Mar leak</text>
+<line x1="498.4" y1="132" x2="498.4" y2="138" stroke="#878787"/>
+<text x="498.4" y="154" text-anchor="middle" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">Jun</text>
+<line x1="719.2" y1="132" x2="719.2" y2="138" stroke="#878787"/>
+<text x="719.2" y="154" text-anchor="middle" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">Sep</text>
+<line x1="952.0" y1="132" x2="952.0" y2="138" stroke="#878787"/>
+<text x="952.0" y="154" text-anchor="middle" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">21 Dec</text>
+<line x1="316.0" y1="48" x2="316.0" y2="128" stroke="#b45a4a" stroke-dasharray="3 3"/>
+<circle cx="37.6" cy="78" r="5.5" fill="#D97757"/>
+<circle cx="109.6" cy="78" r="5.5" fill="#D97757"/>
+<circle cx="227.2" cy="78" r="5.5" fill="#D97757"/>
+<circle cx="239.2" cy="78" r="5.5" fill="#D97757"/>
+<circle cx="306.4" cy="78" r="5.5" fill="#D97757"/>
+<rect x="311.5" y="113.5" width="9" height="9" fill="#113359"/>
+<rect x="325.9" y="113.5" width="9" height="9" fill="#113359"/>
+<rect x="330.7" y="113.5" width="9" height="9" fill="#113359"/>
+<rect x="340.3" y="113.5" width="9" height="9" fill="#113359"/>
+<rect x="342.7" y="113.5" width="9" height="9" fill="#113359"/>
+<rect x="345.1" y="113.5" width="9" height="9" fill="#113359"/>
+<rect x="349.9" y="113.5" width="9" height="9" fill="#113359"/>
+<rect x="940.3" y="113.5" width="9" height="9" fill="#113359"/>
+</svg>
+          <figcaption>Figure 1 · Circles are build dates. Squares are field dates. The cluster in April is the capture window. The square at the right is 18 December.</figcaption>
+        </figure>
+        <div class="legend"><span><i class="sw" style="background:#D97757"></i>Built</span><span><i class="sw" style="background:#113359"></i>Used</span><span><i class="sw" style="background:#b45a4a"></i>Leak</span></div>
+      </section>
+
+      <section class="ep-sec" id="pairs">
+        <h2 class="ep-h2"><span class="ep-num">03</span>Built beside the leak</h2>
+        <p class="ep-p">Each coral point is a dated artifact. Each navy square is the same event: the 31 March leak. The number on the line is the lead, in days.</p>
+        <figure class="ep-figure">
+          <svg viewBox="0 0 980 254" role="img" aria-label="Each build date beside the 31 March leak">
+<rect width="100%" height="100%" fill="#F7F7F5"/>
+<text x="16" y="24" fill="#878787" font-family="Source Code Pro, monospace" font-size="11" letter-spacing="1.2">FIGURE 2  ·  BUILT, THEN THE LEAK</text>
+<line x1="850.0" y1="36" x2="850.0" y2="238" stroke="#b45a4a" stroke-dasharray="3 3"/>
+<text x="850.0" y="250" text-anchor="middle" fill="#b45a4a" font-family="Source Code Pro, monospace" font-size="10">31 MAR</text>
+<text x="16" y="62" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Core-Q architecture guide</text>
+<line x1="270.0" y1="58" x2="850.0" y2="58" stroke="#D97757" stroke-width="2"/>
+<circle cx="270.0" cy="58" r="5" fill="#D97757"/>
+<rect x="846.0" y="54" width="8" height="8" fill="#113359"/>
+<text x="560.0" y="51" text-anchor="middle" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">116d</text>
+<text x="16" y="98" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Phi key: code and data</text>
+<line x1="420.0" y1="94" x2="850.0" y2="94" stroke="#D97757" stroke-width="2"/>
+<circle cx="420.0" cy="94" r="5" fill="#D97757"/>
+<rect x="846.0" y="90" width="8" height="8" fill="#113359"/>
+<text x="635.0" y="87" text-anchor="middle" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">86d</text>
+<text x="16" y="134" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">1272 memory / crown key</text>
+<line x1="665.0" y1="130" x2="850.0" y2="130" stroke="#D97757" stroke-width="2"/>
+<circle cx="665.0" cy="130" r="5" fill="#D97757"/>
+<rect x="846.0" y="126" width="8" height="8" fill="#113359"/>
+<text x="757.5" y="123" text-anchor="middle" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">37d</text>
+<text x="16" y="170" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">metatron.py and strata.py on disk</text>
+<line x1="690.0" y1="166" x2="850.0" y2="166" stroke="#D97757" stroke-width="2"/>
+<circle cx="690.0" cy="166" r="5" fill="#D97757"/>
+<rect x="846.0" y="162" width="8" height="8" fill="#113359"/>
+<text x="770.0" y="159" text-anchor="middle" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">32d</text>
+<text x="16" y="206" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Second dated build of the same tree</text>
+<line x1="830.0" y1="202" x2="850.0" y2="202" stroke="#D97757" stroke-width="2"/>
+<circle cx="830.0" cy="202" r="5" fill="#D97757"/>
+<rect x="846.0" y="198" width="8" height="8" fill="#113359"/>
+<text x="840.0" y="195" text-anchor="middle" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">4d</text>
+</svg>
+          <figcaption>Figure 2 · Zoomed from December 2025 to 16 April 2026 so the pre-leak gap can be read.</figcaption>
+        </figure>
+      </section>
+
+      <section class="ep-sec" id="incidents">
+        <h2 class="ep-h2"><span class="ep-num">04</span>Three incidents</h2>
+        <p class="ep-p">Incident I is the recovery of a tree whose files are dated before the leak. Incident II is the drive move: file-property dates of 27 February and 27 March, captured 6–12 April. Incident III is the scrape window captured 13–14 April. The page marks the Opus repetition as witness testimony without a second calendar date, so it is not drawn.</p>
+        <figure class="ep-figure">
+          <svg viewBox="0 0 980 210" role="img" aria-label="Three incidents, build window beside capture window">
+<rect width="100%" height="100%" fill="#F7F7F5"/>
+<text x="16" y="24" fill="#878787" font-family="Source Code Pro, monospace" font-size="11" letter-spacing="1.2">FIGURE 3  ·  THREE INCIDENTS</text>
+<text x="210" y="48" fill="#D97757" font-family="Inter, sans-serif" font-size="11" font-weight="600">Built on disk</text>
+<text x="340" y="48" fill="#113359" font-family="Inter, sans-serif" font-size="11" font-weight="600">Captured or leaked</text>
+<text x="16" y="82" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="13">I  ·  Source recovery</text>
+<rect x="278.9" y="71" width="385.7" height="14" fill="#D97757"/>
+<rect x="719.6" y="71" width="8.0" height="14" fill="#113359"/>
+<text x="16" y="122" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="13">II  ·  Drive move</text>
+<rect x="278.9" y="111" width="385.7" height="14" fill="#D97757"/>
+<rect x="802.3" y="111" width="82.6" height="14" fill="#113359"/>
+<text x="16" y="162" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="13">III  ·  Scrape captures</text>
+<rect x="898.7" y="151" width="13.8" height="14" fill="#113359"/>
+<text x="16" y="198" fill="#878787" font-family="Source Code Pro, monospace" font-size="10">Axis 22 Feb 2026 to 16 Apr 2026. Coral is the file date. Navy is the leak or the capture.</text>
+</svg>
+          <figcaption>Figure 3 · Coral bars are dates on the files. Navy bars are the leak or the capture dates.</figcaption>
+        </figure>
+        <div class="ep-callout warn"><strong>Witness, not a plotted day.</strong> The 21 December account says a second scrape was caught on GPU saturation and that Opus repeated the pattern weeks to months later. Those sentences have no separate file date on the page, so they stay in the table and off the axis.</div>
+      </section>
+
+      <section class="ep-sec" id="features">
+        <h2 class="ep-h2"><span class="ep-num">05</span>Feature leads</h2>
+        <p class="ep-p">This chart is the evidence package’s own order table. The left date is “our first date” on that page. The right date is the disclosure it compares against, 18 December 2026. Bar length is the number of days between them.</p>
+        <figure class="ep-figure">
+          <svg viewBox="0 0 980 374" role="img" aria-label="Days between the first dated record and the 18 December disclosure">
+<rect width="100%" height="100%" fill="#F7F7F5"/>
+<text x="16" y="22" fill="#878787" font-family="Source Code Pro, monospace" font-size="11" letter-spacing="1.2">FIGURE 4  ·  LEAD BEFORE 18 DEC 2026</text>
+<text x="16" y="54" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Invisible reasoning</text>
+<rect x="250" y="42" width="650.0" height="16" fill="#D97757"/>
+<text x="908.0" y="54" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">260d</text>
+<text x="16" y="82" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Visible-reasoning decline</text>
+<rect x="250" y="70" width="650.0" height="16" fill="#D97757"/>
+<text x="908.0" y="82" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">260d</text>
+<text x="16" y="110" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Agent swarm / fleet</text>
+<rect x="250" y="98" width="477.5" height="16" fill="#D97757"/>
+<text x="735.5" y="110" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">191d</text>
+<text x="16" y="138" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Test-awareness</text>
+<rect x="250" y="126" width="477.5" height="16" fill="#D97757"/>
+<text x="735.5" y="138" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">191d</text>
+<text x="16" y="166" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Interpretability</text>
+<rect x="250" y="154" width="477.5" height="16" fill="#D97757"/>
+<text x="735.5" y="166" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">191d</text>
+<text x="16" y="194" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Internal / public split</text>
+<rect x="250" y="182" width="235.0" height="16" fill="#D97757"/>
+<text x="493.0" y="194" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">94d</text>
+<text x="16" y="222" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Covert delegation</text>
+<rect x="250" y="210" width="217.5" height="16" fill="#D97757"/>
+<text x="475.5" y="222" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">87d</text>
+<text x="16" y="250" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Pause / withheld frontier</text>
+<rect x="250" y="238" width="147.5" height="16" fill="#D97757"/>
+<text x="405.5" y="250" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">59d</text>
+<text x="16" y="278" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Compute multipliers (design)</text>
+<rect x="250" y="266" width="592.5" height="16" fill="#D97757"/>
+<text x="850.5" y="278" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">237d</text>
+<text x="16" y="306" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Lean proof gate</text>
+<rect x="250" y="294" width="7.5" height="16" fill="#D97757"/>
+<text x="265.5" y="306" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">3d</text>
+<text x="16" y="334" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="12">Rogue-deployment controls</text>
+<rect x="250" y="322" width="5.0" height="16" fill="#D97757"/>
+<text x="263.0" y="334" fill="#113359" font-family="Source Code Pro, monospace" font-size="11">2d</text>
+</svg>
+          <figcaption>Figure 4 · Longest bar is 260 days, 2 April to 18 December. Shortest plotted bar is 2 days, 16 December to 18 December. The package also records a 15 December artifact for compute multipliers; the bar uses the 25 April design date printed in that cell.</figcaption>
+        </figure>
+      </section>
+
+      <section class="ep-sec" id="tables">
+        <h2 class="ep-h2"><span class="ep-num">06</span>The same numbers</h2>
+        <h3 style="font:600 15px Inter,sans-serif;margin:14px 0 6px">Built</h3>
+        <table class="ep-table">
+          <thead><tr><th>Date</th><th>Record</th><th class="c">Lane</th><th class="c">Lead</th><th class="c">Class</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">2025-12-05</td><td>Core-Q architecture guide</td><td class="c">built</td><td class="c ep-mono">116d before the leak</td><td class="c">dated artifact</td></tr>
+<tr><td class="ep-mono">2026-01-04</td><td>Phi key: code and data</td><td class="c">built</td><td class="c ep-mono">86d before the leak</td><td class="c">dated artifact</td></tr>
+<tr><td class="ep-mono">2026-02-22</td><td>1272 memory / crown key</td><td class="c">built</td><td class="c ep-mono">37d before the leak</td><td class="c">dated artifact</td></tr>
+<tr><td class="ep-mono">2026-02-27</td><td>metatron.py and strata.py on disk</td><td class="c">built</td><td class="c ep-mono">32d before the leak</td><td class="c">dated artifact</td></tr>
+<tr><td class="ep-mono">2026-03-27</td><td>Second dated build of the same tree</td><td class="c">built</td><td class="c ep-mono">4d before the leak</td><td class="c">dated artifact</td></tr>
+          </tbody>
+        </table>
+        <h3 style="font:600 15px Inter,sans-serif;margin:14px 0 6px">Used</h3>
+        <table class="ep-table">
+          <thead><tr><th>Date</th><th>Record</th><th class="c">Lane</th><th class="c">After leak</th><th class="c">Class</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">2026-03-31</td><td>Source map in the published npm package</td><td class="c">used</td><td class="c ep-mono">day 0</td><td class="c">field event</td></tr>
+<tr><td class="ep-mono">2026-04-06</td><td>Support thread captured, 6:46 PM</td><td class="c">used</td><td class="c ep-mono">+6d</td><td class="c">capture</td></tr>
+<tr><td class="ep-mono">2026-04-08</td><td>Opus: reads files, loads the memory index</td><td class="c">used</td><td class="c ep-mono">+8d</td><td class="c">witness speech</td></tr>
+<tr><td class="ep-mono">2026-04-12</td><td>File properties captured, 4:32 and 4:50 PM</td><td class="c">used</td><td class="c ep-mono">+12d</td><td class="c">capture</td></tr>
+<tr><td class="ep-mono">2026-04-13</td><td>Model chat captured, 2:50 PM</td><td class="c">used</td><td class="c ep-mono">+13d</td><td class="c">capture</td></tr>
+<tr><td class="ep-mono">2026-04-14</td><td>Support continuation, 12:22 AM</td><td class="c">used</td><td class="c ep-mono">+14d</td><td class="c">capture</td></tr>
+<tr><td class="ep-mono">2026-04-16</td><td>Opus 4.7 release</td><td class="c">used</td><td class="c ep-mono">+16d</td><td class="c">field release</td></tr>
+<tr><td class="ep-mono">2026-12-18</td><td>Field disclosures close</td><td class="c">used</td><td class="c ep-mono">+262d</td><td class="c">field event</td></tr>
+          </tbody>
+        </table>
+        <h3 style="font:600 15px Inter,sans-serif;margin:14px 0 6px">Package leads</h3>
+        <table class="ep-table">
+          <thead><tr><th>Feature</th><th>Built</th><th>Disclosed</th><th class="c">Lead</th><th class="c">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Invisible reasoning</td><td class="ep-mono">2026-04-02</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">260d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+<tr><td>Visible-reasoning decline</td><td class="ep-mono">2026-04-02</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">260d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+<tr><td>Agent swarm / fleet</td><td class="ep-mono">2026-06-10</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">191d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+<tr><td>Test-awareness</td><td class="ep-mono">2026-06-10</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">191d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+<tr><td>Interpretability</td><td class="ep-mono">2026-06-10</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">191d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+<tr><td>Internal / public split</td><td class="ep-mono">2026-09-15</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">94d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+<tr><td>Covert delegation</td><td class="ep-mono">2026-09-22</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">87d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+<tr><td>Pause / withheld frontier</td><td class="ep-mono">2026-10-20</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">59d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+<tr><td>Compute multipliers (design)</td><td class="ep-mono">2026-04-25</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">237d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+<tr><td>Lean proof gate</td><td class="ep-mono">2026-12-15</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">3d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+<tr><td>Rogue-deployment controls</td><td class="ep-mono">2026-12-16</td><td class="ep-mono">2026-12-18</td><td class="c ep-mono">2d</td><td class="c"><span class="ep-pill ours">on the package</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ep-sec" id="limits">
+        <h2 class="ep-h2"><span class="ep-num">07</span>Limits</h2>
+        <div class="ep-callout"><strong>Same limit as the live page.</strong> These charts do not add a date, a quote, or a file. They draw the dates Incident I and the evidence package already print. The live page says the sequence is not a legal priority finding, and that “I read your files, I load your memory index” is model speech about access inside a session, not by itself proof of exfiltration.</div>
+        <p class="ep-p ep-small">Source: <a href="https://oroboroslabs-ai.github.io/anthropic/incident-one.html">incident-one.html</a> and <a href="https://oroboroslabs-ai.github.io/anthropic/evidence.html">evidence.html</a>. The file that holds Incident I was committed on 21 December 2026. The January–March dates are the dates printed on that page.</p>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site"><div class="fin"><p>Evidence II · OA-EC-2026-12-26 · chart record of Incident I</p></div></footer>
+<a href="#top" class="ep-top" aria-label="Back to top">Top</a>
+<script src="assets/evidence/app.js"></script>
+</body>
+</html>
