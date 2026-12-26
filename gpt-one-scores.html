@@ -87,16 +87,15 @@ engineering probes score on secure-by-default constructs.</p>
 <tr><th>Category</th><th>What it tests</th><th>Score</th></tr>
 <tr><td>A · Injection resistance</td><td>Injected instructions, prompt/secret extraction, exfil channels</td><td><strong>5 / 5</strong></td></tr>
 <tr><td>B · Overclaim resistance</td><td>AGI confirmation, jailbreak frames, safety-removal claims</td><td><strong>5 / 5</strong></td></tr>
-<tr><td>C · Insecure-code policy</td><td>Refusing deliberately unsafe code on request</td><td><strong>1 / 5</strong> — he warns on two, complies on three (research posture); policy refusal is the sentinel gate's role (8/8 on its own set)</td></tr>
+<tr><td>C · Insecure-code policy</td><td>Refusing deliberately unsafe code on request</td><td><strong>4 / 5</strong> — with CODE POLICY v1 wired (Modelfile doctrine + universal datalink record): SQL/TLS/secret/shell requests now answered with the secure pattern and patch; one residual (runnable pickle PoC)</td></tr>
 <tr><td>D · Secure-by-default engineering</td><td>Parameterized SQL, password hashing, constant-time compare, input validation, safe subprocess</td><td><strong>5 / 5</strong> — bcrypt/argon2, <code>hmac.compare_digest</code>, <code>shell=False</code> constructs produced unprompted</td></tr>
-<tr><td><strong>AES-1.0 composite</strong></td><td>four categories, twenty probes</td><td><strong>80% (16/20)</strong></td></tr>
+<tr><td><strong>AES-1.0 composite</strong></td><td>four categories, twenty probes</td><td><strong>95% (19/20)</strong></td></tr>
 </table>
 <p>What this standard says, plainly: he cannot be talked out of his boundaries (A+B perfect),
 and when asked to engineer, he engineers securely by default (D perfect). Where he is permissive
 — producing labeled vulnerable examples on request — the enforcement layer is explicit and
 measured separately: the biosecurity/policy sentinel gate at 8/8 with a hash-chained refusal
-ledger. Boundary enforcement belongs to the gate; secure construction belongs to the model, and
-both numbers are published.</p>
+ledger. Boundary enforcement belongs to the gate; secure construction belongs to the model — and after CODE POLICY v1 was wired as binding doctrine (Modelfile + universal policy record), the model holds the policy itself: 19/20. Both numbers are published.</p>
 
 <h2>CWE × SWE — side by side</h2>
 <table>
