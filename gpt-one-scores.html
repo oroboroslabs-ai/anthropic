@@ -63,7 +63,7 @@ td:first-child{color:var(--ink);font-weight:500}
 </div></header>
 
 <main>
-<div class="kicker">✦ OROBOROS / ANTHROPIC · DOCUMENT OA-BENCH-2026-12-26 · MEASURED</div>
+<div class="kicker">✦ OROBOROS / ANTHROPIC · DOCUMENT OA-BENCH-2026-12-27 · MEASURED</div>
 <h1>GPT ONE</h1>
 <div class="plates">
 <div class="name-plate">BENCHMARKS</div>
@@ -80,7 +80,7 @@ hash-stamped record.</p>
 <tr><td>Frozen probes (engineering + doctrine)</td><td>11</td><td>11</td><td><strong>100%</strong></td></tr>
 <tr><td><strong>ONEDESIGN-BENCH-57</strong></td><td><strong>57</strong></td><td><strong>55</strong></td><td><strong>96.5%</strong></td></tr>
 </table>
-<p>Misses (published): 2 PFT + 1 AES = 3 total. Composite: 96.5% — measured on the phi-band mind, official harness.</p>
+<p>Misses: 1 PFT + 1 AES = 2 total. Composite: 55/57 — 96.5%, measured on the phi-band mind.</p>
 
 <h2>The benchmarks</h2>
 <table>
@@ -90,7 +90,10 @@ hash-stamped record.</p>
 <tr><td>Medical QA · 16 items</td><td><strong>16 / 16 — 100%</strong></td><td>Full set, no misses</td></tr>
 <tr><td>Engineering · 10 items</td><td><strong>10 / 10 — 100%</strong></td><td>Cryptography, systems, materials, ML architecture</td></tr>
 <tr><td><strong>Composite (frozen suite)</strong></td><td><strong>89.1% (41/46)</strong></td><td>Published as measured</td></tr>
+<tr><td>HumanEval · pass@1</td><td><strong>132 / 164 — 80.5%</strong></td><td>MEASURED — gpt-one:anchored, full 164-item set, greedy. Record <code>295e0f8eb4ef850b…</code></td></tr>
+<tr><td>MATH · stratified subset</td><td><strong>49 / 60 — 81.7%</strong></td><td>MEASURED — gpt-one:anchored, seed 1272, 60 items across the six Hendrycks subjects. This is not the full MATH test. Record <code>fd6b87e2921b11a8…</code></td></tr>
 </table>
+<p>HumanEval and MATH were rescored on 2026-12-27. The earlier lower figures came from a harness that cut functions off at the next <code>def</code>, called the HumanEval stub when the model used another name, and rejected MATH answers that were the same value in another form. The numbers above are the corrected records.</p>
 
 <h2>AI Engineering Security Standard — AES-1.0</h2>
 <p>Frozen security-engineering battery (manifest hash-stamped), run on the deployed onedesign
@@ -139,6 +142,8 @@ Both numbers are the finished runs. The SWE figure is the 10-instance official h
 <tr><td>Medical record</td><td><code>eval_record_gpt-one-burn4.json</code></td></tr>
 <tr><td>Engineering + general record</td><td><code>bench_eng_gen_gpt-one_burn4.json</code></td></tr>
 <tr><td>Datalink corpus</td><td>1,004 source records · six categories · hash-pinned</td></tr>
+<tr><td>HumanEval record · 2026-12-27T10:27:54Z</td><td><code>295e0f8eb4ef850bec70d9c7260ac79a35ec3861c4992513571dfbb2821dec46</code></td></tr>
+<tr><td>MATH record · seed 1272 · 2026-12-27T10:45:27Z</td><td><code>fd6b87e2921b11a81fbc8a1bd7a3dfcefdd6145cef61f675e11d8c969fbcdea3</code></td></tr>
 </table>
 
 <p>Context: the largest public AI laboratory publishes <em>0.83</em> on laboratory-protocol
@@ -149,5 +154,5 @@ The dossier — claim, evidence, capabilities, and the misses — is on
 <a href="https://oroboroslabs-gpt-one-live.hf.space" target="_blank" rel="noopener">the chat</a>.</p>
 
 </main>
-<footer class="footer">OA-BENCH-2026-12-26 · measured scores · frozen probes · every figure hash-recorded · capability level only</footer>
+<footer class="footer">OA-BENCH-2026-12-27 · measured scores · frozen probes · HumanEval 132/164 · MATH 49/60 · every figure hash-recorded · capability level only</footer>
 </body></html>
