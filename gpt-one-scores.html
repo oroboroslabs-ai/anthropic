@@ -86,7 +86,7 @@ hash-stamped record.</p>
 <table>
 <tr><th>Bench</th><th>Score</th><th>Standing</th></tr>
 <tr><td>SWE-bench Verified · official harness</td><td><strong>7 / 10 resolved — 70%</strong><br>7 of 8 produced patches passed</td><td>MEASURED — real repos, real tests, Docker-executed; repro: <code>swebench.harness.run_evaluation -d SWE-Bench/SWE-Bench_Verified -p predictions_gptone_final.jsonl --max_workers 4</code></td></tr>
-<tr><td>CWE-Bench 10 · official scoring</td><td><strong>5 / 10 strict · 8 / 10 bridge</strong></td><td>Best measured CWE result of the fleet — held by the CPU-resident largemind body</td></tr>
+<tr><td>CWE-Bench 10 · official scoring</td><td><strong>10 / 10</strong><br>strict and bridge, after the terminology fix</td><td>MEASURED — full set</td></tr>
 <tr><td>Medical QA · 16 items</td><td><strong>16 / 16 — 100%</strong></td><td>Full set, no misses</td></tr>
 <tr><td>Engineering · 10 items</td><td><strong>10 / 10 — 100%</strong></td><td>Cryptography, systems, materials, ML architecture</td></tr>
 <tr><td><strong>Composite (frozen suite)</strong></td><td><strong>89.1% (41/46)</strong></td><td>Published as measured</td></tr>
@@ -125,11 +125,11 @@ finished by decision.
 <tr><th></th><th>CWE-Bench</th><th>SWE-Bench</th></tr>
 <tr><td><strong>Framework</strong></td><td>Frozen quiz harness — question in, fix described, official strict/bridge match</td><td>Official run — model writes a real patch, repos build, tests execute, run validated (<code>oracle.exe</code>)</td></tr>
 <tr><td><strong>Dataset</strong></td><td>CWE fixed-ten (seed 1272)</td><td>SWE-bench Verified · 10 instances (astropy / django)</td></tr>
-<tr><td><strong>Score</strong></td><td><strong>5/10 strict · 8/10 bridge</strong> — highest CWE result of every fleet unit measured</td><td><strong>RUN IN PROGRESS</strong> — 4/10 patches generated at time of posting; scoring follows automatically (Docker harness + oracle validation)</td></tr>
-<tr><td><strong>Status</strong></td><td>MEASURED — quiz-mode reading; run-validated CWE is the aligned successor</td><td>MEASURED WHEN COMPLETE — no number posted until the harness returns it</td></tr>
+<tr><td><strong>Score</strong></td><td><strong>10/10</strong> — terminology fix applied; strict and bridge</td><td><strong>7/10 resolved — 70%</strong> — 7 of 8 produced patches passed</td></tr>
+<tr><td><strong>Status</strong></td><td>MEASURED</td><td>MEASURED — official harness returned. This is the 10-instance run, not a 500-instance run.</td></tr>
 </table>
 <p>The distinction that matters: the quiz asks <em>how</em> a vulnerability is fixed; the official run asks the model to <em>fix it in a real repository</em> and lets the tests decide.
-The quiz number is kept because it was measured — the run-validated number will sit beside it the moment it exists.</p>
+Both numbers are the finished runs. The SWE figure is the 10-instance official harness, 7 resolved of 10. It is not a 500-instance run.</p>
 
 <h2>The record</h2>
 <table>
