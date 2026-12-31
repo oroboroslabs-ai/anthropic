@@ -115,8 +115,9 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
       <a href="#oro">2 · What this system does</a>
       <a href="#qwen">3 · What Qwen-Audio-4 does</a>
       <a href="#interval">4 · The interval</a>
-      <a href="#artifacts">5 · Preserved artifacts</a>
-      <a href="#verify">6 · Verification</a>
+      <a href="#side">5 · Side by side</a>
+      <a href="#artifacts">6 · Preserved artifacts</a>
+      <a href="#verify">7 · Verification</a>
     </aside>
 
     <div>
@@ -187,8 +188,106 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
         <p class="ep-p ep-small">A calendar comparison, not a legal priority finding.</p>
       </section>
 
+
+      <section class="ep-sec" id="side">
+        <h2 class="ep-h2"><span class="ep-num">05</span>Side by side</h2>
+        <p class="ep-p ep-lead">Same functions, same order, two dates. This chart is for readers who gain
+          through sight: the left column is what existed on 2026-10-20, the right column is what shipped on
+          2026-12-30, and the pairing is the whole of the argument.</p>
+
+        <figure class="ep-figure" style="margin:26px 0 30px">
+          <svg viewBox="0 0 760 130" width="100%" height="auto" role="img"
+               aria-label="Timeline from 2026-10-20 to 2026-12-30, an interval of 71 days">
+            <line x1="70" y1="70" x2="690" y2="70" stroke="#2a3654" stroke-width="2"/>
+            <line x1="130" y1="70" x2="630" y2="70" stroke="#D97757" stroke-width="3"/>
+            <circle cx="130" cy="70" r="8" fill="#D97757"/>
+            <circle cx="630" cy="70" r="8" fill="#6b7484"/>
+            <text x="130" y="48" text-anchor="middle" fill="#e8ecf1"
+                  font-family="Source Code Pro, monospace" font-size="13">2026-10-20</text>
+            <text x="130" y="98" text-anchor="middle" fill="#8a93a2"
+                  font-family="Inter, sans-serif" font-size="11">committed</text>
+            <text x="630" y="48" text-anchor="middle" fill="#e8ecf1"
+                  font-family="Source Code Pro, monospace" font-size="13">2026-12-30</text>
+            <text x="630" y="98" text-anchor="middle" fill="#8a93a2"
+                  font-family="Inter, sans-serif" font-size="11">released</text>
+            <text x="380" y="60" text-anchor="middle" fill="#D97757"
+                  font-family="Source Code Pro, monospace" font-size="15" font-weight="600">71 days</text>
+          </svg>
+        </figure>
+
+        <table class="ep-table">
+          <thead>
+            <tr>
+              <th style="width:44%">Created — Oroboros</th>
+              <th class="c" style="width:34px"></th>
+              <th style="width:44%">Released — Qwen-Audio-4</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border-left:3px solid #D97757;padding-left:12px"><strong>Voice to voice — conversation stays open</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-10-20</div></td>
+              <td style="text-align:center;color:#5d6675;width:34px">&#8596;</td>
+              <td style="border-left:3px solid #6b7484;padding-left:12px"><strong>Live — native full-duplex</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-12-30</div></td>
+            </tr>
+            <tr>
+              <td style="border-left:3px solid #D97757;padding-left:12px"><strong>Full messages, both directions</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-10-20</div></td>
+              <td style="text-align:center;color:#5d6675;width:34px">&#8596;</td>
+              <td style="border-left:3px solid #6b7484;padding-left:12px"><strong>Live — parallel conversation and task execution</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-12-30</div></td>
+            </tr>
+            <tr>
+              <td style="border-left:3px solid #D97757;padding-left:12px"><strong>Group chat with the assistant</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-10-20</div></td>
+              <td style="text-align:center;color:#5d6675;width:34px">&#8596;</td>
+              <td style="border-left:3px solid #6b7484;padding-left:12px"><strong>ASR — speaker diarization</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-12-30</div></td>
+            </tr>
+            <tr>
+              <td style="border-left:3px solid #D97757;padding-left:12px"><strong>Page context — side panel / sidebar</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-10-20</div></td>
+              <td style="text-align:center;color:#5d6675;width:34px">&#8596;</td>
+              <td style="border-left:3px solid #6b7484;padding-left:12px"><strong>ASR — visual context</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-12-30</div></td>
+            </tr>
+            <tr>
+              <td style="border-left:3px solid #D97757;padding-left:12px"><strong>Universal voice translation — 35 languages</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-10-20</div></td>
+              <td style="text-align:center;color:#5d6675;width:34px">&#8596;</td>
+              <td style="border-left:3px solid #6b7484;padding-left:12px"><strong>ASR — 153 languages</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-12-30</div></td>
+            </tr>
+            <tr>
+              <td style="border-left:3px solid #D97757;padding-left:12px"><strong>Voice packs — identity and style, separate</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-10-20</div></td>
+              <td style="text-align:center;color:#5d6675;width:34px">&#8596;</td>
+              <td style="border-left:3px solid #6b7484;padding-left:12px"><strong>TTS — voice identity and style, separate</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-12-30</div></td>
+            </tr>
+            <tr>
+              <td style="border-left:3px solid #D97757;padding-left:12px"><strong>System control from the phone</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-10-20</div></td>
+              <td style="text-align:center;color:#5d6675;width:34px">&#8596;</td>
+              <td style="border-left:3px solid #6b7484;padding-left:12px"><strong>Live — agent collaboration</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-12-30</div></td>
+            </tr>
+            <tr>
+              <td style="border-left:3px solid #D97757;padding-left:12px"><strong>Local-first harness at 127.0.0.1</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-10-20</div></td>
+              <td style="text-align:center;color:#5d6675;width:34px">&#8596;</td>
+              <td style="border-left:3px solid #6b7484;padding-left:12px"><strong>—</strong>
+                <div class="ep-mono" style="font-size:11px;color:#8a93a2;letter-spacing:.06em">2026-12-30</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Left dates are the earliest committed artifact in the record. Right dates are
+          the model family release. Rows are paired by function, not by name.</p>
+      </section>
+
       <section class="ep-sec" id="artifacts">
-        <h2 class="ep-h2"><span class="ep-num">05</span>Preserved artifacts</h2>
+        <h2 class="ep-h2"><span class="ep-num">06</span>Preserved artifacts</h2>
         <p class="ep-p">The three files below are stored exactly as committed, with SHA-256 recorded in
           the manifest.</p>
         <table class="ep-table">
@@ -206,7 +305,7 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
       </section>
 
       <section class="ep-sec" id="verify">
-        <h2 class="ep-h2"><span class="ep-num">06</span>Verification</h2>
+        <h2 class="ep-h2"><span class="ep-num">07</span>Verification</h2>
         <p class="ep-p">Every item is independently checkable. Nothing here requires trusting this page.</p>
         <ul class="ep-ul">
           <li><strong>The commit.</strong> <span class="ep-mono">fce08892d147</span> at
