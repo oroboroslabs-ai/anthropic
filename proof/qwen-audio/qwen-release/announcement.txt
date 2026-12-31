@@ -1,0 +1,19 @@
+Qwen-Audio-4 series — release announcement
+Announced: 30 December 2026 (Alibaba Cloud Model Studio listing); X post 30-31 December 2026
+Publisher: Alibaba Cloud / Qwen team
+
+Today we are releasing the Qwen-Audio-4 series, with three specialized models for real-time
+speech, recognition, and synthesis.
+
+Highlights:
+- Live: A native full-duplex model for real-time voice interaction and agent collaboration.
+  It listens and speaks at the same time, with conversation and task execution running in parallel.
+- ASR: Multimodal context-enhanced recognition in 153 languages, with real-time speaker
+  diarization, visual context, and controllable text refinement.
+- TTS: Controllable speech generation in 138 languages, with independent control of voice
+  identity and speaking style.
+
+Qwen-Audio-4 series is now available.
+- Qwen-Audio-4-Live: https://www.qwencloud.com/models/qwen-audio-4-live
+- Qwen-Audio-4-ASR:  https://www.qwencloud.com/models/qwen-audio-4-asr
+- Qwen-Audio-4-TTS:  https://www.qwencloud.com/models/qwen-audio-4-tts
