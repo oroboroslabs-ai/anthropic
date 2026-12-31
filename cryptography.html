@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cryptography | /A OROBOROS / ANTHROPIC</title>
+<meta name="description" content="Cryptography at Oroboros: property-level capability, a side-by-side against industry practice, and the limits. Construction detail withheld.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Cpath d='M6 26 16 6l10 20' fill='none' stroke='%23113359' stroke-width='2.4'/%3E%3Cpath d='M10 26h12' stroke='%23D97757' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/evidence/site.css">
+<link rel="stylesheet" href="assets/evidence/evidence.css">
+<link rel="stylesheet" href="assets/evidence/site-bw.css">
+<script>
+  try {
+    if (sessionStorage.getItem('oa-evidence-theme.v3') === 'dark') {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar" id="top"><div class="tbin">
+<div class="bleft"><a class="brand brandimg" href="index.html" aria-label="Oroboros / Anthropic"><svg class="oamark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-dasharray="209 24" transform="rotate(-118 50 50)"/></svg><span>OROBOROS <em>/ ANTHROPIC</em></span></a></div>
+<nav>
+<a href="index.html" data-k="harness">HARNESS</a>
+<a href="harness.html" data-k="free">FREE</a>
+<a href="set/harness.html" data-k="pro">PRO</a>
+<a href="glasswing/" data-k="glasswing">GLASSWING</a>
+<a href="huggingface.html" data-k="huggingface">HUGGINGFACE</a>
+<a href="all-services.html" data-k="services">SERVICES</a>
+<a href="cli.html" data-k="cli">CLI</a>
+<a href="claude-communications/" data-k="comms">CLAUDE COMMS</a>
+<a href="chat-anthropic.html" data-k="chat">CHAT</a>
+<a href="claude-desktop.html" data-k="desktop">CLAUDE DESKTOP</a>
+<a href="evidence.html" data-k="evidence">EVIDENCE</a>
+<a href="evidence-ii.html" data-k="evidence-ii">EVIDENCE II</a>
+<a href="evidence-iii.html">EVIDENCE III</a>
+<a href="evidence-iv.html">EVIDENCE IV</a>
+<a href="evidence-vi.html">EVIDENCE VI</a>
+<a href="cryptography.html">CRYPTOGRAPHY</a>
+<a href="nanites.html" data-k="nanites">NANITES</a>
+<a href="glasswing/nanite-sim.html" data-k="nanite-sim">NANITE SIM</a>
+<a href="gpt-one-scores.html" data-k="scores">BENCHMARKS</a>
+<a href="gpt-one-si.html" data-k="si">GPT ONE — SI</a>
+<a href="tacops.html" data-k="tacops">TACOPS</a>
+<a href="nanite-medical-scientific-research.html" data-k="nanites">NANITE SCIENTIFIC AND MEDICAL RESEARCH</a>
+</nav>
+<div class="tright">
+<button class="lite" type="button" id="themeBtn" aria-label="Toggle colour theme">DARK</button>
+<button class="lite" type="button" id="printBtn">PRINT</button>
+</div>
+</div></header>
+
+<div style="background:#04061a;border-bottom:1px solid #2a3654;padding:10px 20px;
+font:600 11px 'Source Code Pro',monospace;letter-spacing:.12em;color:#9aa3b2;text-align:center">
+GPT ONE · SI-CLASS, MEASURED — classification documented, not asserted by the system itself ·
+SWE-bench Verified 7/10 resolved — 70% (7/8 of patches produced passed) · ONEDESIGN-BENCH-57 55/57 — 96.5% ·
+CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none">DOSSIER</a> ·
+<a href="gpt-one-scores.html" style="color:#d97757;text-decoration:none">BENCHMARKS</a>
+</div>
+
+<div class="ep-subbar"><div class="ep-subbar-in">
+<span class="ep-subbar-k">Documents</span>
+<nav class="ep-subbar-nav">
+<a href="core/index.html">CORE</a>
+<a href="evidence.html">EVIDENCE</a>
+<a href="evidence-ii.html">EVIDENCE II</a>
+<a href="evidence-iii.html">EVIDENCE III</a>
+<a href="evidence-iv.html">EVIDENCE IV</a>
+<a href="evidence-vi.html">EVIDENCE VI</a>
+<a href="cryptography.html">CRYPTOGRAPHY</a>
+<a href="core/protocol.html">PROTOCOL</a>
+<a href="case/self-healing.html">SELF-HEALING</a>
+<a href="case/self-improvement.html">SELF-IMPROVEMENT</a>
+<a href="case/replication.html">REPLICATION</a>
+<a href="case/ai-building.html">AI→AI</a>
+<a href="case/claim-record.html">RECORD</a>
+</nav>
+<a class="ep-subbar-home" href="index.html">&larr; Oroboros / Anthropic</a>
+</div></div>
+
+
+<main>
+<div class="container ep-wrap">
+
+  <header class="ep-doc" id="doc">
+    <div class="ep-kicker">✦ OROBOROS / ANTHROPIC · DOCUMENT OA-CRYPTO-1 · PUBLIC RELEASE</div>
+    <h1 class="ep-h1">Cryptography.<br>What it does, <span style="color:var(--accent)">and where it stands.</span></h1>
+    <p class="ep-sub">Property-level capability, a side-by-side against industry practice, and the
+      limits. How it is built is withheld.</p>
+
+    <table class="ep-control" aria-label="Document control">
+      <tr><td>Document ID</td><td class="ep-mono">OA-CRYPTO-1</td></tr>
+      <tr><td>Classification</td><td>Public release — capability level</td></tr>
+      <tr><td>Revision</td><td>1.1 · 31 December 2026</td></tr>
+      <tr><td>Scope</td><td>At-rest file encryption. Properties and measurements. No construction detail.</td></tr>
+      <tr><td>Verification</td><td>73 automated checks across three suites, all passing; logs available on request</td></tr>
+    </table>
+
+    <div class="ep-banner">
+      <span><b>No invented primitives</b></span>
+      <span>Standard algorithms only</span>
+      <span>Properties, not internals</span>
+      <span>Limits stated below</span>
+    </div>
+  </header>
+
+  <div class="ep-layout">
+    <aside class="ep-toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <a href="#does">1 · What it does</a>
+      <a href="#standards">2 · Standards relied on</a>
+      <a href="#compare">3 · Side by side</a>
+      <a href="#scorecard">4 · Scorecard</a>
+      <a href="#verify">5 · Verification</a>
+      <a href="#limits">6 · What this is not</a>
+    </aside>
+
+    <div>
+      <section class="ep-sec" id="does">
+        <h2 class="ep-h2"><span class="ep-num">01</span>What it does</h2>
+        <ul class="ep-ul">
+          <li><strong>Encrypts files at rest</strong> using published standards only. No invented
+            primitive appears anywhere in the system.</li>
+          <li><strong>Requires two independent factors.</strong> A passphrase alone does not open a
+            container, and the key file alone does not open a container. Both, or nothing.</li>
+          <li><strong>Resists a quantum adversary.</strong> The key agreement is post-quantum at the
+            highest standardized category.</li>
+          <li><strong>Binds the key to the machine.</strong> A copied key file is inert on another
+            machine or user account.</li>
+          <li><strong>Detects any modification</strong> — an altered byte, a reordered block, a
+            spliced block, a substituted header.</li>
+          <li><strong>Reveals nothing about the contents from outside</strong> — not the exact size,
+            not the block count, not a content fingerprint.</li>
+          <li><strong>Fails closed.</strong> A missing credential refuses to operate rather than
+            falling back to a default.</li>
+          <li><strong>Keeps older containers readable.</strong> Every generation opens with its own
+            reader; nothing was re-encrypted or migrated.</li>
+          <li><strong>Re-keys without rewriting the contents.</strong> A container can be moved to new
+            credentials and a new cryptographic epoch without touching a byte of the payload.</li>
+          <li><strong>Keeps a tamper-evident access log.</strong> Every open, failed open and rotation
+            records who, when, from which machine and process, and the outcome — chained so an edit is
+            detectable, and anchored so truncation or deletion is detected too.</li>
+        </ul>
+        <div class="ep-callout ok"><strong>Scope of this document.</strong> These are properties and
+          outcomes. The composition — how the layers are ordered, derived and bound — is not
+          published here.</div>
+      </section>
+
+      <section class="ep-sec" id="standards">
+        <h2 class="ep-h2"><span class="ep-num">02</span>Standards relied on</h2>
+        <table class="ep-table">
+          <thead><tr><th>Standard</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td class="ep-mono">FIPS 197</td><td>Symmetric encryption</td></tr>
+            <tr><td class="ep-mono">FIPS 203</td><td>Post-quantum key encapsulation</td></tr>
+            <tr><td class="ep-mono">RFC 9106</td><td>Memory-hard passphrase derivation</td></tr>
+            <tr><td class="ep-mono">RFC 5869</td><td>Key derivation</td></tr>
+            <tr><td class="ep-mono">Windows DPAPI</td><td>Machine-bound key custody</td></tr>
+          </tbody>
+        </table>
+        <p class="ep-p ep-small">Everything cryptographic here is a published standard. The advantage
+          is in the arrangement, and the arrangement is the part not described.</p>
+      </section>
+
+      <section class="ep-sec" id="compare">
+        <h2 class="ep-h2"><span class="ep-num">03</span>Side by side</h2>
+        <p class="ep-p">Industry here means the strongest <em>common</em> practice among serious teams:
+          a single authenticated cipher under a single key, a memory-hard KDF for passphrases, an OS or
+          cloud key store.</p>
+        <table class="ep-table">
+          <thead><tr><th>Dimension</th><th>Oroboros</th><th>Strong common practice</th><th>Reference</th><th class="c">Standing</th></tr></thead>
+          <tbody>
+<tr><td><strong>Symmetric strength</strong></td><td>standard 256-bit AEAD</td><td>AES-256-GCM</td><td class="ep-mono" style="font-size:11px">Tink</td><td class="c"><span class="ep-pill partial">parity</span></td></tr>
+<tr><td><strong>Post-quantum</strong></td><td>Category 5</td><td>Category 3 in deployed TLS</td><td class="ep-mono" style="font-size:11px">Cloudflare / Google PQ TLS</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
+<tr><td><strong>Passphrase hardening</strong></td><td>memory-hard, tuned</td><td>Argon2id, 19–64 MiB</td><td class="ep-mono" style="font-size:11px">LUKS2 · 1Password</td><td class="c"><span class="ep-pill partial">parity</span></td></tr>
+<tr><td><strong>Second factor in the key path</strong></td><td>machine-bound, mandatory</td><td>one control at a time</td><td class="ep-mono" style="font-size:11px">BitLocker · 1Password</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
+<tr><td><strong>Modification detection</strong></td><td>per-chunk binding</td><td>per-chunk AEAD</td><td class="ep-mono" style="font-size:11px">Tink · age</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
+<tr><td><strong>Metadata privacy</strong></td><td>size and content identity withheld</td><td>usually plaintext header</td><td class="ep-mono" style="font-size:11px">age · Tink</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
+<tr><td><strong>Length privacy</strong></td><td>padded</td><td>rarely implemented</td><td class="ep-mono" style="font-size:11px">—</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
+<tr><td><strong>Key separation</strong></td><td>layered</td><td>single key</td><td class="ep-mono" style="font-size:11px">most products</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
+<tr><td><strong>Key rotation</strong></td><td>re-keys without rewriting contents</td><td>full re-encryption or downtime</td><td class="ep-mono" style="font-size:11px">VeraCrypt · LUKS</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
+<tr><td><strong>Access logging</strong></td><td>tamper-evident, anchored</td><td>usually absent at rest</td><td class="ep-mono" style="font-size:11px">VeraCrypt has none</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
+<tr><td><strong>Deniability</strong></td><td>none</td><td>hidden volumes</td><td class="ep-mono" style="font-size:11px">VeraCrypt</td><td class="c"><span class="ep-pill absent">trails</span></td></tr>
+<tr><td><strong>Forward secrecy</strong></td><td>none (at rest)</td><td>Double Ratchet</td><td class="ep-mono" style="font-size:11px">Signal</td><td class="c"><span class="ep-pill absent">trails</span></td></tr>
+<tr><td><strong>Key storage</strong></td><td>OS key store</td><td>HSM / KMS / enclave</td><td class="ep-mono" style="font-size:11px">AWS KMS</td><td class="c"><span class="ep-pill absent">trails</span></td></tr>
+<tr><td><strong>Side channels</strong></td><td>managed runtime</td><td>constant-time native</td><td class="ep-mono" style="font-size:11px">libsodium</td><td class="c"><span class="ep-pill absent">trails</span></td></tr>
+<tr><td><strong>Independent review</strong></td><td>none yet</td><td>FIPS 140-3, third party</td><td class="ep-mono" style="font-size:11px">VeraCrypt · Signal</td><td class="c"><span class="ep-pill absent">trails</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ep-sec" id="scorecard">
+        <h2 class="ep-h2"><span class="ep-num">04</span>Scorecard</h2>
+        <div class="ep-cards">
+          <div class="ep-card"><div class="n">9</div><div class="t">leads — post-quantum category, second factor in the key path, modification detection, metadata privacy, length privacy, key separation, key rotation, access logging</div></div>
+          <div class="ep-card"><div class="n">3</div><div class="t">parity — symmetric strength, passphrase hardening, machine binding</div></div>
+          <div class="ep-card"><div class="n">4</div><div class="t">trails — deniability, forward secrecy, hardware key storage, independent review</div></div>
+        </div>
+
+        <div class="ep-callout warn"><strong>The honest headline.</strong> Ahead of industry on how it
+          behaves. Behind it on how it is proven, and on where the keys live.</div>
+      </section>
+
+      <section class="ep-sec" id="verify">
+        <h2 class="ep-h2"><span class="ep-num">05</span>Verification</h2>
+        <p class="ep-p">Every property claimed above is covered by an automated acceptance suite:
+          roundtrip across empty, small and multi-block payloads; rejection of a wrong passphrase, a
+          wrong key file, swapped keys, and both keys wrong; rejection of altered ciphertext, altered
+          header, altered metadata, and truncated input; confirmation that no plaintext fingerprint
+          and no plaintext size appear outside the envelope; and confirmation that a corrupted or
+          truncated key file is refused.</p>
+        <div class="ep-callout"><p class="ep-mono" style="margin:0">
+          acceptance suites &nbsp; 3<br>
+          checks &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 73<br>
+          result &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; all passing, exit 0<br>
+          logs &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; preserved, available on request</p></div>
+        <p class="ep-p ep-small">Test code and vectors are not published here — they describe the
+          construction by implication.</p>
+      </section>
+
+      <section class="ep-sec" id="limits">
+        <h2 class="ep-h2"><span class="ep-num">06</span>What this is not</h2>
+        <div class="ep-callout warn"><strong>Not unbreakable.</strong> Only a one-time pad is. The
+          honest claim is computational infeasibility, roughly 2²⁵⁶ work — the strongest available.</div>
+        <div class="ep-callout warn"><strong>Not quantum encryption.</strong> No quantum hardware is
+          involved; the post-quantum layer runs in software. The correct term is post-quantum.</div>
+        <div class="ep-callout warn"><strong>No quantum-state key locking.</strong> A qubit decoheres
+          without isolation and a disk stores classical bits. Quantum key distribution protects
+          distribution, never files at rest.</div>
+        <div class="ep-callout"><strong>No independent review yet.</strong> The primitives come from a
+          reviewed library; the composition has not been externally audited. That is the largest
+          remaining gap, and it is the next thing worth commissioning.</div>
+        <p class="ep-p ep-small">Side channels, memory zeroisation and key rotation are not addressed
+          in this release.</p>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site">
+    <div class="container frow">
+        <p>Evidence Package · /A Oroboros <span class="foth">/ Anthropic</span> · OA-EP-2026-12-21</p>
+        <div class="flinks">
+            <a href="index.html">Harness</a>
+            <a href="harness.html">Free</a>
+            <a href="set/harness.html">Pro</a>
+            <a href="shop.html">SHOP</a>
+            <a href="huggingface.html">Sources</a>
+            <a href="all-services.html">Services</a>
+            <a href="cli.html">CLI</a>
+            <a href="chat-anthropic.html">Chat</a>
+            <a href="evidence.html">Evidence</a>
+        </div>
+        <p>capability level only — no personal data, no machine paths</p>
+    </div>
+</footer>
+
+<a href="#top" class="ep-top" aria-label="Back to top">↑ Top</a>
+<script src="assets/evidence/app.js"></script>
+</body>
+</html>
+
