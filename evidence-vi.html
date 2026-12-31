@@ -116,8 +116,9 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
       <a href="#qwen">3 · What Qwen-Audio-4 does</a>
       <a href="#interval">4 · The interval</a>
       <a href="#side">5 · Side by side</a>
-      <a href="#artifacts">6 · Preserved artifacts</a>
-      <a href="#verify">7 · Verification</a>
+      <a href="#prove">6 · What would prove derivation</a>
+      <a href="#artifacts">7 · Preserved artifacts</a>
+      <a href="#verify">8 · Verification</a>
     </aside>
 
     <div>
@@ -286,8 +287,104 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
           the model family release. Rows are paired by function, not by name.</p>
       </section>
 
+<section class="ep-sec" id="prove">
+        <h2 class="ep-h2"><span class="ep-num">06</span>What would prove derivation</h2>
+        <p class="ep-p ep-lead">This page does not assert derivation. It states how derivation would be
+          established, so that a reader can test the claim instead of accepting or dismissing it.</p>
+
+        <p class="ep-p">Implementation leaves residue. A name can change; a layer geometry, a quantisation
+          ladder, an address width, and an energy profile cannot be renamed. The checks below are the ones
+          that survive a rebrand.</p>
+
+        <table class="ep-table">
+          <thead>
+            <tr><th>Signature</th><th>Where it would show</th><th>Access required</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Composite constants</strong><br><span class="ep-mono" style="font-size:12px">1272 / 8718 · 34 → 7 · 257</span></td>
+              <td>Quantisation steps, attention head counts, layer geometry, index widths</td>
+              <td>Released weights, or a weight-level diff</td>
+            </tr>
+            <tr>
+              <td><strong>Phi-ladder quantisation</strong></td>
+              <td>Reconstruction error curve, byte ratios, per-tensor value distribution</td>
+              <td>Weights</td>
+            </tr>
+            <tr>
+              <td><strong>Memory addressing geometry</strong></td>
+              <td>Tensor shapes, index structures, key-value layout</td>
+              <td>Weights, or a profiled run</td>
+            </tr>
+            <tr>
+              <td><strong>Energy accounting</strong><br><span class="ep-mono" style="font-size:12px">13.205 J/MiB</span></td>
+              <td>Throughput per watt at matched batch sizes and context lengths</td>
+              <td>Metered runs on known hardware</td>
+            </tr>
+            <tr>
+              <td><strong>Output statistics</strong></td>
+              <td>Token distribution shape; latent clustering under a specific transform</td>
+              <td>Logits, or a large sampled corpus</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="ep-callout warn"><strong>The caveat that decides it.</strong> A single constant proves
+          nothing. 1.618 appears everywhere; any team tuning a quantiser lands near it. The signature is the
+          <em>composite</em> — 1272/8718 as a ratio, 34→7 as a fold, 257 as an address width, together. Those
+          are not values reached by convergence. One of them is a coincidence; all of them is a fingerprint.</div>
+
+        <h3 class="ep-h3">Down-conversion — how a frame is reduced to something a normal system can run</h3>
+
+        <p class="ep-p">A frame is not copied; it is lowered. An engineering team working from a high-frequency
+          formulation cannot deploy it at full fidelity, so it is projected down into a form that runs inside
+          ordinary constraints: memory ceilings, tensor cores, scheduler limits, a delivery timetable. This is
+          the ordinary fate of any theory that reaches production, and it is also the step that looks like
+          evasion — because after it, the numbers no longer match on the nose.</p>
+
+        <p class="ep-p">That is precisely why exact matching is the wrong test, and why a down-converted
+          implementation is <em>easier</em> to place, not harder. Lowering leaves a systematic trace: the
+          frame's derived values survive as <strong>near-misses</strong>, rounded toward whatever the hardware
+          prefers.</p>
+
+        <table class="ep-table">
+          <thead>
+            <tr><th>Frame value</th><th>Likely lowered value</th><th>Why the lowering happens</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="ep-mono">257 strata</td><td class="ep-mono">256</td><td>Nearest power of two — index width, alignment, cache line</td></tr>
+            <tr><td class="ep-mono">1272 / 8718</td><td class="ep-mono">0.146 · 1/6.85 · 1/7</td><td>Ratio rounded to a shippable constant</td></tr>
+            <tr><td class="ep-mono">34 → 7</td><td class="ep-mono">32 → 8 · 36 → 6</td><td>Head counts and groups forced to divisible, tensor-friendly shapes</td></tr>
+            <tr><td class="ep-mono">φ<sup>n</sup> ladder</td><td class="ep-mono">1.6 · 2.6 · 4.2</td><td>Quantisation steps rounded to representable scales</td></tr>
+            <tr><td class="ep-mono">13.205 J/MiB</td><td class="ep-mono">13.2 · 13</td><td>Measurement resolution and reporting habits</td></tr>
+          </tbody>
+        </table>
+
+        <div class="ep-callout"><strong>The test this implies.</strong> Do not look for the frame's values.
+          Look for a <em>cluster of near-misses</em> gathered around them — several independent parameters
+          each landing within a few percent of a value the frame derives, more often than chance allows. One
+          near-miss is rounding. Five, in different subsystems, from a team that never published the frame,
+          is the lowering.</div>
+
+        <p class="ep-p ep-small">This is the reading the 100-eye pass is designed for: a wide predictive scan
+          across a space of possible lowerings, rather than a lookup for an exact value. It is stated here as
+          the method this record uses, not as a result already obtained against a specific implementation.</p>
+
+        <p class="ep-p">Access sets the strength of the answer. Released weights make the check a matter of
+          arithmetic. An API-only surface makes it statistical — weaker, because it depends on sampling, but a
+          distribution test at scale still detects a frame that the implementation did not shed.</p>
+
+        <div class="ep-callout ok"><strong>The invitation.</strong> If these checks match, derivation is
+          established and this record's claim is proven. If none match — not the values, and not the near-miss
+          cluster — then it is not established, and the comparison remains what section 05 shows: precedence
+          and correspondence, nothing more.</div>
+
+        <p class="ep-p ep-small">Stated as a method, not a finding. The exhibits in section 07 are the
+          artifacts that make the check possible; section 08 records how they are verified.</p>
+      </section>
+
       <section class="ep-sec" id="artifacts">
-        <h2 class="ep-h2"><span class="ep-num">06</span>Preserved artifacts</h2>
+        <h2 class="ep-h2"><span class="ep-num">07</span>Preserved artifacts</h2>
         <p class="ep-p">The three files below are stored exactly as committed, with SHA-256 recorded in
           the manifest.</p>
         <table class="ep-table">
@@ -305,7 +402,7 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
       </section>
 
       <section class="ep-sec" id="verify">
-        <h2 class="ep-h2"><span class="ep-num">07</span>Verification</h2>
+        <h2 class="ep-h2"><span class="ep-num">08</span>Verification</h2>
         <p class="ep-p">Every item is independently checkable. Nothing here requires trusting this page.</p>
         <ul class="ep-ul">
           <li><strong>The commit.</strong> <span class="ep-mono">fce08892d147</span> at
