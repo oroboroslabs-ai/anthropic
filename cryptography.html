@@ -96,7 +96,7 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
       <tr><td>Classification</td><td>Public release — capability level</td></tr>
       <tr><td>Revision</td><td>1.1 · 31 December 2026</td></tr>
       <tr><td>Scope</td><td>At-rest file encryption. Properties and measurements. No construction detail.</td></tr>
-      <tr><td>Verification</td><td>73 automated checks across three suites, all passing; logs available on request</td></tr>
+      <tr><td>Verification</td><td>134 automated checks across six suites, all passing; logs available on request</td></tr>
     </table>
 
     <div class="ep-banner">
@@ -143,6 +143,13 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
           <li><strong>Keeps a tamper-evident access log.</strong> Every open, failed open and rotation
             records who, when, from which machine and process, and the outcome — chained so an edit is
             detectable, and anchored so truncation or deletion is detected too.</li>
+          <li><strong>Supervises itself.</strong> A supervisor runs on a duty cycle: it verifies the
+            log, refuses any container it has quarantined, and records its own decisions into the same
+            chain. It acts only on written rules, and stops acting rather than acting blind.</li>
+          <li><strong>Adapts its own thresholds — within hard bounds.</strong> It measures how often
+            failures and opens actually happen, then tightens or relaxes its own alert thresholds. Every
+            adjustment stays inside a fixed limit, carries the measurement that justified it, and can be
+            reset. It observes the access ledger only — never a key, a passphrase or a byte of plaintext.</li>
         </ul>
         <div class="ep-callout ok"><strong>Scope of this document.</strong> These are properties and
           outcomes. The composition — how the layers are ordered, derived and bound — is not
@@ -183,6 +190,7 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
 <tr><td><strong>Key separation</strong></td><td>layered</td><td>single key</td><td class="ep-mono" style="font-size:11px">most products</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
 <tr><td><strong>Key rotation</strong></td><td>re-keys without rewriting contents</td><td>full re-encryption or downtime</td><td class="ep-mono" style="font-size:11px">VeraCrypt · LUKS</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
 <tr><td><strong>Access logging</strong></td><td>tamper-evident, anchored</td><td>usually absent at rest</td><td class="ep-mono" style="font-size:11px">VeraCrypt has none</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
+<tr><td><strong>Adaptive supervision</strong></td><td>thresholds tuned from measured history, clamped</td><td>static thresholds</td><td class="ep-mono" style="font-size:11px">most monitors</td><td class="c"><span class="ep-pill ours">lead</span></td></tr>
 <tr><td><strong>Deniability</strong></td><td>none</td><td>hidden volumes</td><td class="ep-mono" style="font-size:11px">VeraCrypt</td><td class="c"><span class="ep-pill absent">trails</span></td></tr>
 <tr><td><strong>Forward secrecy</strong></td><td>none (at rest)</td><td>Double Ratchet</td><td class="ep-mono" style="font-size:11px">Signal</td><td class="c"><span class="ep-pill absent">trails</span></td></tr>
 <tr><td><strong>Key storage</strong></td><td>OS key store</td><td>HSM / KMS / enclave</td><td class="ep-mono" style="font-size:11px">AWS KMS</td><td class="c"><span class="ep-pill absent">trails</span></td></tr>
@@ -195,7 +203,7 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
       <section class="ep-sec" id="scorecard">
         <h2 class="ep-h2"><span class="ep-num">04</span>Scorecard</h2>
         <div class="ep-cards">
-          <div class="ep-card"><div class="n">9</div><div class="t">leads — post-quantum category, second factor in the key path, modification detection, metadata privacy, length privacy, key separation, key rotation, access logging</div></div>
+          <div class="ep-card"><div class="n">10</div><div class="t">leads — post-quantum category, second factor in the key path, modification detection, metadata privacy, length privacy, key separation, key rotation, access logging, self-supervision, adaptive thresholds</div></div>
           <div class="ep-card"><div class="n">3</div><div class="t">parity — symmetric strength, passphrase hardening, machine binding</div></div>
           <div class="ep-card"><div class="n">4</div><div class="t">trails — deniability, forward secrecy, hardware key storage, independent review</div></div>
         </div>
@@ -213,12 +221,13 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
           and no plaintext size appear outside the envelope; and confirmation that a corrupted or
           truncated key file is refused.</p>
         <div class="ep-callout"><p class="ep-mono" style="margin:0">
-          acceptance suites &nbsp; 3<br>
-          checks &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 73<br>
+          acceptance suites &nbsp; 6<br>
+          checks &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 134<br>
           result &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; all passing, exit 0<br>
           logs &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; preserved, available on request</p></div>
-        <p class="ep-p ep-small">Test code and vectors are not published here — they describe the
-          construction by implication.</p>
+        <p class="ep-p ep-small">The supervisor is covered too: a heartbeat that records itself, quarantine
+          enforced at open, and a learner that stays inside its clamps and resets to defaults on demand.
+          Test code and vectors are not published here — they describe the construction by implication.</p>
       </section>
 
       <section class="ep-sec" id="limits">
