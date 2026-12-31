@@ -374,6 +374,68 @@ CWE 10/10 · <a href="gpt-one-si.html" style="color:#d97757;text-decoration:none
           arithmetic. An API-only surface makes it statistical — weaker, because it depends on sampling, but a
           distribution test at scale still detects a frame that the implementation did not shed.</p>
 
+
+        <h3 class="ep-h3">The release pattern</h3>
+
+        <p class="ep-p">Every audio model this team published before Qwen-Audio-4 carried open weights — six
+          releases across three years. The last of them landed <strong>thirty days</strong> before the service
+          release.</p>
+
+        <table class="ep-table">
+          <thead><tr><th>Release</th><th class="c">Recorded</th><th class="c">Published form</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Qwen-Audio</strong></td>
+              <td class="ep-mono">2023-11-30</td>
+              <td class="c"><span class="ep-pill ours">open weights</span></td>
+            </tr>
+            <tr>
+              <td><strong>Qwen-Audio-Chat</strong></td>
+              <td class="ep-mono">2023-11-30</td>
+              <td class="c"><span class="ep-pill ours">open weights</span></td>
+            </tr>
+            <tr>
+              <td><strong>Qwen2-Audio-7B</strong></td>
+              <td class="ep-mono">2024-07-16</td>
+              <td class="c"><span class="ep-pill ours">open weights</span></td>
+            </tr>
+            <tr>
+              <td><strong>Qwen2-Audio-7B-Instruct</strong></td>
+              <td class="ep-mono">2024-07-31</td>
+              <td class="c"><span class="ep-pill ours">open weights</span></td>
+            </tr>
+            <tr>
+              <td><strong>Qwen-Audio-3.1-Jev</strong></td>
+              <td class="ep-mono">2026-11-30</td>
+              <td class="c"><span class="ep-pill ours">open weights</span></td>
+            </tr>
+            <tr>
+              <td><strong>Qwen-Audio-3.1-Jev-Tiny</strong></td>
+              <td class="ep-mono">2026-11-30</td>
+              <td class="c"><span class="ep-pill ours">open weights</span></td>
+            </tr>
+            <tr style="background:rgba(217,119,87,.06)">
+              <td><strong>Qwen-Audio-4 — Live / ASR / TTS</strong></td>
+              <td class="ep-mono">2026-12-30</td>
+              <td class="c"><span class="ep-pill absent">service only · no weights</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="ep-callout warn"><strong>Thirty days.</strong> This is not a policy that drifted over years.
+          Between one release and the next, the form changed from open weights to a hosted service. That is a
+          discontinuity in a documented pattern, and the pattern is the finding: it is why the weight-level
+          checks above cannot be run against this release at all.</div>
+
+        <p class="ep-p">The reading is not closed. A realtime full-duplex service is a legitimate reason to
+          withhold weights — the product is latency-bound, and the architecture is two models collaborating
+          with delegated task execution, which does not ship as a single file. That explanation is available.
+          So is the other one. This page records the sequence and the interval; it does not assign a motive.</p>
+
+        <p class="ep-p ep-small">Sources: Hugging Face model records, creation timestamps, and the vendor's
+          own model pages for the service release. Raw records preserved at
+          <span class="ep-mono">proof/qwen-audio/release-pattern.json</span>.</p>
+
         <div class="ep-callout ok"><strong>The invitation.</strong> If these checks match, derivation is
           established and this record's claim is proven. If none match — not the values, and not the near-miss
           cluster — then it is not established, and the comparison remains what section 05 shows: precedence

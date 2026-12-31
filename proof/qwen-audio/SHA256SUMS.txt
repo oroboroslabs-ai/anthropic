@@ -5,5 +5,6 @@
 2f6744b0f08dd4cbc426250d327d9d142fd7a7db21cc6c250726ece45accd3e7  proof/qwen-audio/oro-artifacts/styles.css
 40e6459097e091816bdc5f6c9e6e371431a45a3ebcd9a27b17585ea0e6c59094  proof/qwen-audio/qwen-release/announcement.txt
 e46f798f6a147e834fc42b49ee5361ef02ea5c81631f48d6c235dd1fb256b5b9  proof/qwen-audio/README.md
+f1380bc2fd1068321e63563f67a73eacb5453bd76de603f557fc7fe1b4c1f100  proof/qwen-audio/release-pattern.json
 bdaa11065eec53c5c3998ce8943015155be5f43abd9f475b52f632999cb9d650  proof/qwen-audio/sources.json
 4c70c62e4f0d408baa9073740c49186a3ee13a26b417d326b35d4cbb4365dd83  proof/qwen-audio/TIMELINE.md
